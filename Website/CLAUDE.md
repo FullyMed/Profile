@@ -120,9 +120,10 @@ top-right menu (the hero's "same line in..." switch was removed).
   Fare Finder and Prambanan Batik, which have no screenshot.
   Both wrappers carry `data-filter-group`; the filter script hides a whole group (heading
   included) when the filter leaves it empty.
-- **Experience:** `<details class="job card">` rows (first open), each with its own colour set by
-  `--c` on the `<details>` (PX Mart amber, Student Assistant blue, ELTA emerald, Game Master
-  violet) that tints its icon tile and bullets; date and chevron on the right; sticky résumé card
+- **Experience:** `<details class="job card">` rows (first open), newest first by start date, each
+  with its own colour set by `--c` on the `<details>` (Infinity Training Corporation internship
+  cyan, added 2026-12-04 from the user's proof-of-internship letter; PX Mart amber, Student
+  Assistant blue, ELTA emerald, Game Master violet) that tints its icon tile and bullets; date and chevron on the right; sticky résumé card
   (soft blue-violet tint) beside them. The rows open with a CSS height transition via
   `interpolate-size: allow-keywords` + `::details-content` (progressive: older browsers just snap
   open).
@@ -167,7 +168,7 @@ top-right menu (the hero's "same line in..." switch was removed).
 
 ## File structure
 
-The git repository root is `C:\CSIE\Profile` (`FullyMed/Profile`), one level above this folder.
+The git repository root is `C:\Profile` (`FullyMed/Profile`), one level above this folder.
 The site lives in the repo's `Website/` subfolder next to unrelated personal files (`Photos/`,
 `Schedule/`, a top-level `README.md`/`.gitignore`). Everything below is relative to `Website/`.
 
@@ -220,7 +221,13 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 - `scripts/og-image.html` - the template `Images/og-image.jpg` is rendered from (headless Edge
   screenshot). No page links to it.
 - `Maximilliano Felix_CV.pdf/.docx` and `傅忠明_CV.pdf/.docx` - English and Chinese résumés,
-  switched by the "Download Resume" language toggle in the Experience section.
+  switched by the "Download Resume" language toggle in the Experience section. Keep their
+  experience list in step with the site's Experience section (the Infinity Training internship
+  was added to both on 2026-12-04). The `.docx` is the source; the `.pdf` is exported from it with
+  Microsoft Word (`ExportAsFixedFormat`), and both are 2 pages. Section headings (`Heading1`
+  style) are set to keep with the next paragraph so one can't be left alone at the foot of page 1.
+  The résumés keep their own formal style, including "Role — Company" em dashes; the site's
+  writing rules apply to the web pages.
 - `.claude/launch.json` - local static preview server (`python -m http.server 8734`).
 
 ## Critical rule: five files move together
