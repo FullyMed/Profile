@@ -222,12 +222,21 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   screenshot). No page links to it.
 - `Maximilliano Felix_CV.pdf/.docx` and `傅忠明_CV.pdf/.docx` - English and Chinese résumés,
   switched by the "Download Resume" language toggle in the Experience section. Keep their
-  experience list in step with the site's Experience section (the Infinity Training internship
-  was added to both on 2026-12-04). The `.docx` is the source; the `.pdf` is exported from it with
+  experience and project lists in step with the site's Experience and Projects sections (the
+  Infinity Training internship and the Talent_AI, JourneySet and Three Frogs projects were added
+  to both on 2026-12-04, and Chinese is listed at basic proficiency on the site and the CVs). The `.docx` is the source; the `.pdf` is exported from it with
   Microsoft Word (`ExportAsFixedFormat`), and both are 2 pages. Section headings (`Heading1`
   style) are set to keep with the next paragraph so one can't be left alone at the foot of page 1.
   The résumés keep their own formal style, including "Role — Company" em dashes; the site's
   writing rules apply to the web pages.
+- `Maximilliano Felix_CV_ATS.pdf/.docx` and `傅忠明_CV_ATS.pdf/.docx` - ATS-friendly versions of
+  the two résumés (added 2026-12-04), for uploading to job portals. Not linked from any page.
+  Same facts as the formatted résumés, laid out for parsers: one column, no tables, text boxes or
+  header/footer, standard section headings (SUMMARY / EDUCATION / WORK EXPERIENCE / PROJECTS /
+  SKILLS; 個人簡介 / 教育背景 / 工作經歷 / 專案經歷 / 技能專長), each job as a title line then
+  "Company | Location | Dates", each project's technologies in brackets on its title line, links
+  written out as plain text, and a grouped Skills section. Both are 2 pages; the Chinese one uses
+  single line spacing because Microsoft JhengHei already has generous built-in leading. When the formatted résumés change, change these too.
 - `.claude/launch.json` - local static preview server (`python -m http.server 8734`).
 
 ## Critical rule: five files move together

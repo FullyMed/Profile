@@ -75,6 +75,7 @@ scripts/gen_favicon.py Regenerates the favicon PNG/ICO set (Pillow)
 scripts/og-image.html  Template the link-preview image is rendered from (headless Edge)
 Maximilliano Felix_CV.pdf / .docx    English résumé
 傅忠明_CV.pdf / .docx                  Chinese résumé
+*_CV_ATS.pdf / .docx                  ATS-friendly versions of both résumés (not linked)
 .claude/launch.json     Local static preview server config
 ```
 
