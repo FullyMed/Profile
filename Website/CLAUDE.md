@@ -36,8 +36,11 @@ copy should match it:
   English, and follow the same rules (no "全面展現", "Gambaran lengkap", "総合的にご紹介" style
   filler).
 - The Privacy Policy and Terms use "I", not "we" - it's a one-person site.
-- The "Builder, Educator & Cross-Cultural Communicator" tagline (hero `<h1>` and every page
-  `<title>`) is the user's brand and was deliberately kept; ask before changing it.
+- The tagline (hero, footer, every page `<title>`, `og:title`/`twitter:title` and the preview
+  image) is "Computer Science Student & Web Developer", written natively per language
+  (資訊工程學系學生・網頁開發者, Mahasiswa Ilmu Komputer & Pengembang Web, 情報工学専攻の学生・Web開発者,
+  컴퓨터공학 전공생 · 웹 개발자). The user approved it on 2026-12-04 in place of "Builder, Educator &
+  Cross-Cultural Communicator"; ask before changing it again.
 
 ## Git workflow
 
@@ -53,10 +56,11 @@ errors, map tiles load, both forms registered on Netlify). These were left open.
 the user at the start of a new session; when one is done, remove it here and in the README's
 "Open items" section.
 
-1. **Test the forms + turn on notifications (user does this).** Netlify showed 0 submissions ever
-   for both `contact` (live since 2026-09-16) and `meeting`. The user should send one test of each
-   from the live site, then enable email notifications for both in the Netlify dashboard
-   (Forms, then Form notifications) so new messages don't sit unseen.
+1. **Test the form + turn on notifications (user does this).** Netlify showed 0 submissions ever
+   for `contact` (live since 2026-09-16). The user should send one test from the live site, then
+   enable email notifications in the Netlify dashboard (Forms, then Form notifications) so new
+   messages don't sit unseen. The `meeting` form and the map were removed on 2026-12-04; once that
+   deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
 2. **Check link previews + submit the sitemap once deployed (user does this).** The Open Graph /
    hreflang / sitemap work (see "SEO metadata") was added on 2026-10-24, after the state above.
    Once it's live, paste the URL into LinkedIn's Post Inspector to check the card (it also clears
@@ -64,8 +68,9 @@ the user at the start of a new session; when one is done, remove it here and in 
    `https://maxfelix.netlify.app/sitemap.xml`.
 3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
    2026-10-24. Restore the link on the `#p-frogs` card (all 5 pages) if it comes back.
-4. **"Certifications coming soon"** is still a placeholder in the About facts card. The user may
-   fill it in, or ask to hide it. Don't invent certifications.
+4. **Certifications row removed (2026-12-04).** The "Certifications coming soon" placeholder was
+   taken out of the About facts card on all 5 pages. Add the row back only when the user has a
+   real certification to list. Don't invent certifications.
 5. **`Images/Profile_Picture.jpg` is unused** (pages use the `.webp`, and since 2026-10-24 the
    `.jpg` isn't even the current photo). Can be deleted if the user agrees.
 6. **Commit messages are all "New".** Suggestion only (the user commits themselves): short
@@ -73,8 +78,7 @@ the user at the start of a new session; when one is done, remove it here and in 
 
 ## Content decisions (confirmed with the user, 2026-09-29)
 
-- **Location is Taichung, Taiwan everywhere** - About copy, contact info, footer, and the map
-  pin/popup. Surabaya only appears where it's historically accurate (the 3 Frogs job and the
+- **Location is Taichung, Taiwan everywhere** - About copy, contact info and footer. Surabaya only appears where it's historically accurate (the 3 Frogs job and the
   Three Frogs project).
 - **No newsletter.** The footer newsletter signup was removed (it had no backend); the footer is
   brand + three link columns (Quick Links, Connect With Me, Legal). Don't re-add a signup without
@@ -107,12 +111,11 @@ top-right menu (the hero's "same line in..." switch was removed).
   `#theme-toggle` checkbox inside a `<label>`), mobile menu button. Under 380px wide the name
   text (`.brand-name`) hides and only the avatar shows, so the language button never overlaps it.
 - **Hero:** name "Maximilliano Felix 傅忠明" as the real `<h1>` at a sane size (max 4.5rem,
-  weight 600) with "Felix 傅忠明" in gradient text (`.grad-text`), tagline, one sentence in the
-  page's language, a gradient primary button + outlined secondary button, three fact chips with
+  weight 600) with "Felix 傅忠明" in the accent blue (`.accent-text`), tagline, one sentence in the
+  page's language, a solid blue primary button + outlined secondary button, three fact chips with
   coloured icons; portrait in a rounded frame on the right with a small blurred pill of social
-  icons over its bottom edge. Behind it: three blurred colour blobs (`.hero-glow`: blue, violet,
-  pink) drifting slowly over 18-26s (transform only, masked to fade out at the bottom, stopped
-  under reduced motion) plus a faint dot grid (`.hero-bg`).
+  icons over its bottom edge. Behind it: only a faint dot grid (`.hero-bg`). The three blurred
+  colour blobs (`.hero-glow`) were removed on 2026-12-04.
 - **Projects:** a 2x2 grid of `.project-card.featured` cards (screenshot in an inset rounded
   frame, title + coloured category tag, description, tech chips, links) for the four projects with
   live demos, then Three Frogs as a full-width `.featured.wide` card (its screenshot is a wide
@@ -124,21 +127,24 @@ top-right menu (the hero's "same line in..." switch was removed).
   with its own colour set by `--c` on the `<details>` (Infinity Training Corporation internship
   cyan, added 2026-12-04 from the user's proof-of-internship letter; PX Mart amber, Student
   Assistant blue, ELTA emerald, Game Master violet) that tints its icon tile and bullets; date and chevron on the right; sticky résumé card
-  (soft blue-violet tint) beside them. The rows open with a CSS height transition via
+  (soft blue tint) beside them. The rows open with a CSS height transition via
   `interpolate-size: allow-keywords` + `::details-content` (progressive: older browsers just snap
   open).
 - **About + Skills:** About paragraphs (first one larger, in ink) next to a facts card (`<dl>`);
   Skills is 5 cards of chips in a 3-column grid where "Languages & frameworks" (`.wide`) spans two;
   each card's heading has a coloured icon tile.
-- **Contact:** message form card on the left; contact-info card and meeting form card on the
-  right; map in a card below. **Footer:** small and quiet - brand, link columns, copyright.
+- **Contact:** message form card on the left; contact-info card on the right. The meeting form
+  and the Leaflet map were removed on 2026-12-04 (user approved) to keep the section short.
+  **Footer:** small and quiet - brand, link columns, copyright.
 - **Type:** Geist (Google Fonts, 400-700) for everything. 傅忠明 uses Noto Sans TC loaded with
   `&text=` for just those three characters, so the name never falls back to a mismatched system
   font. Other CJK text uses system fonts through the `--font` stack.
 - **Colour:** tokens on `:root`, swapped under `.dark` (lighter tints in dark mode).
-  - `--grad` (blue `#2563eb` to violet `#7c3aed`) for primary buttons (their gradient slides on
-    hover via `background-position`), card borders on hover, the bar under each section heading,
-    and the footer's top line. `--grad-text` (blue, violet, pink) for "Felix 傅忠明".
+  - One accent, no gradients (changed 2026-12-04 at the user's OK; the blue-violet-pink
+    gradients and hero blobs read as template-like). Primary buttons are solid `#2563eb`
+    (`#1d4ed8` on hover) in both themes for white-text contrast. `--accent` colours "Felix
+    傅忠明", the bar under each section heading and project-card borders on hover. The résumé card
+    is `--accent` mixed 7% into `--card`; the footer's top line is `--border`.
   - One hue per thing via `--c` + the `.tint` / `.tag` helpers (12% tinted background, full-colour
     icon or text): `--c-blue`, `--c-violet`, `--c-emerald`, `--c-amber`, `--c-pink`, `--c-cyan`.
     Project categories: Data violet, Web cyan, Mobile amber. Contact icons: email blue, phone
@@ -156,9 +162,7 @@ top-right menu (the hero's "same line in..." switch was removed).
     `data-open` attribute (not the `hidden` class) so they can animate both ways.
   - Hero: one staggered entrance (`[data-enter]`, 500ms, 60ms steps) after the loader lifts
     (`is-ready`). Sections: `[data-reveal]` fade-up of 12px, 500ms, once, 60ms stagger via `--i`.
-  - The hero glow's slow drift is the only looping motion (decorative, behind content, seen on
-    page load); it's off under reduced motion.
-  - Hover effects (card lift of 2px + gradient border, screenshot zoom to 1.02, link arrow
+  - Hover effects (card lift of 2px + accent border, screenshot zoom to 1.02, link arrow
     nudge) are wrapped in
     `@media (hover: hover) and (pointer: fine)` so taps on phones don't trigger them.
   - `prefers-reduced-motion`: movement is dropped, fades stay.
@@ -193,8 +197,6 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 - `netlify.toml` - deploy config (`publish = "."`, no build command) and security headers
   (CSP, X-Frame-Options, HSTS, Permissions-Policy, etc.) scoped to the exact external hosts the
   site uses.
-- `vendor/leaflet/` - self-hosted Leaflet.js + CSS + marker images (used by the contact-section
-  map instead of pulling Leaflet from a CDN not on the CSP allowlist).
 - `Images/Profile_Picture.webp` - the portrait (591x767): hero photo, header and footer avatar,
   and `og-image.jpg`. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
   lounge background), used as-is (no EXIF/GPS in it). The hero `<img>` carries
@@ -228,7 +230,9 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   Microsoft Word (`ExportAsFixedFormat`), and both are 2 pages. Section headings (`Heading1`
   style) are set to keep with the next paragraph so one can't be left alone at the foot of page 1.
   The résumés keep their own formal style, including "Role — Company" em dashes; the site's
-  writing rules apply to the web pages.
+  writing rules apply to the web pages. Their sentences got a plain-language pass on 2026-12-04
+  (no "passionate about", "ensuring", "facilitate", "bridge cultural gaps" and the like): keep new
+  bullets concrete, with a plain verb and the actual task or tool.
 - `Maximilliano Felix_CV_ATS.pdf/.docx` and `傅忠明_CV_ATS.pdf/.docx` - ATS-friendly versions of
   the two résumés (added 2026-12-04), for uploading to job portals. Not linked from any page.
   Same facts as the formatted résumés, laid out for parsers: one column, no tables, text boxes or
@@ -291,8 +295,8 @@ description to match. If a language page is added or renamed, update the hreflan
 pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 
 - **Preview image:** `Images/og-image.jpg` (1200x630, about 90 KB), one image shared by all 5
-  pages: name with the gradient on "Felix 傅忠明", tagline, URL pill, and the portrait, on the
-  hero's off-white + blurred blue/violet/pink glow. Rendered from `scripts/og-image.html` with
+  pages: name with "Felix 傅忠明" in the accent blue, tagline, URL pill, and the portrait, on the
+  hero's off-white + faint dot grid. Rendered from `scripts/og-image.html` with
   headless Edge (the command is in that file's top comment), then saved as JPEG at quality 88.
   Regenerate it if the portrait, name or tagline changes.
 - **`sitemap.xml`:** the 5 language pages, each with `xhtml:link` hreflang alternates, plus
@@ -321,9 +325,9 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
   language dropdown (also carries the current `#section` hash over when switching language),
   scroll-reveal (`IntersectionObserver` adding `.visible` to `[data-reveal]` elements, staggered
   by their `--i` style), active nav link on scroll, project filter
-  buttons, the Netlify Forms handler for both forms, the résumé language toggle, the footer
-  year, and the Leaflet map. The custom cursor, the skill-bar animation and the hero sentence
-  language switch were removed in redesigns.
+  buttons, the Netlify Forms handler for the contact form, the résumé language toggle, and the
+  footer year. The Leaflet map was removed on 2026-12-04. The custom cursor, the skill-bar
+  animation and the hero sentence language switch were removed in redesigns.
 - Every `localStorage` read/write is wrapped in `try/catch` - it throws when a browser blocks
   storage, and an uncaught throw would kill the theme toggle. Keep that for any new storage use.
 - Icon-only controls carry an `aria-label` translated per language: the theme toggle, mobile menu
@@ -336,19 +340,19 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 ## Loading states
 
 - **Initial page load:** `#page-loader` is a full-screen overlay (right after the skip link at
-  the start of `<body>`, on the page's `--bg` colour) showing a Tailwind `animate-spin` ring. A script right
-  after the Leaflet `<script src>` tag hides it - via the same `opacity-0`/`invisible` Tailwind
+  the start of `<body>`, on the page's `--bg` colour) showing a Tailwind `animate-spin` ring. The first script
+  under the `SCRIPTS` comment hides it - via the same `opacity-0`/`invisible` Tailwind
   toggle pattern `#back-to-top` uses - on `window.load`, with a 4s `setTimeout` fallback in case
   a resource stalls. Structural, identical across all 5 language pages; not used on `404.html`
   (nothing to wait for there).
-- **Form submit (contact + meeting):** each submit button (`#contact-submit`, `#meeting-submit`)
+- **Form submit:** the submit button (`#contact-submit`)
   holds a hidden `ri-loader-4-line` spinner (`#<prefix>-submit-spinner`, Tailwind `animate-spin`)
   and a label span (`#<prefix>-submit-label`). One shared `wireForm()` handler disables the
   button, reveals the spinner, and swaps the label to a "Sending…" string while the `fetch` is in
   flight, then restores everything in `.finally()` regardless of success/failure. Result text
-  goes in `#form-response` / `#meeting-response` (both `.form-response`, `role="status"`); on
+  goes in `#form-response` (`.form-response`, `role="status"`); on
   failure the handler adds `.is-error`, which turns the text red via the custom CSS. The
-  "Sending…", error, and per-form success strings are localized per language - keep that pattern
+  "Sending…", error, and success strings are localized per language - keep that pattern
   (structure identical across the 5 files, only the string literals differ) for any future
   translated/user-facing script text.
 
@@ -369,10 +373,10 @@ with the raster version.
 
 ## Legal pages
 
-`privacy.html` and `terms.html` cover the contact and meeting-request forms (Netlify Forms),
+`privacy.html` and `terms.html` cover the contact form (Netlify Forms),
 Google reCAPTCHA, and the other third-party services listed under "Content Security Policy"
 below. If a future change adds a new external service, a tracking/analytics script, or changes
-what either form collects, update `privacy.html`'s "What I Collect" / "Third-Party Services"
+what the form collects, update `privacy.html`'s "What I Collect" / "Third-Party Services"
 sections to match - these pages describe actual data handling and should stay accurate, not just present.
 This content is not legal advice and hasn't been reviewed by a lawyer.
 
@@ -380,42 +384,27 @@ This content is not legal advice and hasn't been reviewed by a lawyer.
 
 `netlify.toml` locks `script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, and
 `frame-src` down to exactly the hosts currently in use (Google Fonts, cdnjs for Remix Icon,
-Tailwind Play CDN, OpenStreetMap tiles, Google reCAPTCHA). **If you add a new external
+Tailwind Play CDN, Google reCAPTCHA). **If you add a new external
 resource - a script, stylesheet, font, image host, or API call - you must add its host to the
 matching CSP directive in `netlify.toml`, or the browser will silently block it in production**
-(it may still work in local preview if the CSP header isn't served). Prefer self-hosting under
-`vendor/` (as done for Leaflet) over expanding the CSP when practical.
-
-## Map
-
-The "Find Me" map is Leaflet (self-hosted) with OpenStreetMap's standard tiles
-(`tile.openstreetmap.org`, attribution "© OpenStreetMap contributors"), centred on Taichung.
-Dark mode doesn't swap tile sets: `.dark .leaflet-tile-pane` gets a CSS
-`invert + hue-rotate` filter. It used CARTO basemaps until 2026-10-16, when CARTO started
-returning an "API KEY REQUIRED" image for every tile (the live site's map was blank). OSM's tile
-servers reject requests without a normal browser User-Agent, so `curl` tests fail with
-"Access blocked" even though real browsers load the tiles fine - test in a browser.
+(it may still work in local preview if the CSP header isn't served). Prefer self-hosting a
+library (for example under a `vendor/` folder) over expanding the CSP when practical.
 
 ## Forms (Netlify Forms)
 
-Two Netlify Forms forms live in the Contact section, both submitted via the shared
-`fetch("/", …)` `wireForm()` handler in the "Netlify Forms" `<script>` block:
+One Netlify Forms form lives in the Contact section, submitted via the `fetch("/", …)`
+`wireForm()` handler in the "Netlify Forms" `<script>` block:
 
 - **`#contact-form`** (`name="contact"`): name, email, subject, message, privacy checkbox,
   hidden `lang`. Uses `data-netlify-recaptcha`; the handler calls `grecaptcha.reset()` after
   every submit because reCAPTCHA tokens are single-use.
-- **`#meeting-form`** (`name="meeting"`, the "Schedule a Meeting" card): name, email, `date`
-  (`min` set to today by JS), `time` slot, `meeting-type` radio (video/phone), hidden `lang`.
-  No reCAPTCHA (kept to one widget per page, on the contact form); the honeypot plus Netlify's
-  own spam filtering cover it. The radios reuse `.custom-checkbox`, with a
-  `[type="radio"]` CSS variant that renders them round.
 
-Both have `data-netlify="true"`, a hidden `form-name` input, and the `bot-field` honeypot.
+It has `data-netlify="true"`, a hidden `form-name` input, and the `bot-field` honeypot.
 Netlify detects forms from the static HTML at deploy time, so submissions only work when
 deployed on Netlify. In local preview the POST fails and the red error message shows - that's
-expected. Submissions appear in the Netlify dashboard under Forms, split by form name.
+expected. Submissions appear in the Netlify dashboard under Forms.
 
-The email `pattern` on both forms is `[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}` (no upper bound on TLD
+The email `pattern` on the form is `[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}` (no upper bound on TLD
 length, so addresses like `name@studio.photography` are accepted).
 
 ## Local preview
