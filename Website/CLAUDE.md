@@ -80,6 +80,10 @@ the user at the start of a new session; when one is done, remove it here and in 
 
 - **Location is Taichung, Taiwan everywhere** - About copy, contact info and footer. Surabaya only appears where it's historically accurate (the 3 Frogs job and the
   Three Frogs project).
+- **Prambanan Batik is a catalog and review site, not a shop** (confirmed 2026-12-05 from its
+  code). Buying happens on Shopee/Tokopedia through "Buy on" buttons that log the click; there is
+  no cart, order form or payment. The résumés said otherwise until 2026-12-05. Don't describe it
+  as e-commerce on the site or in the CVs.
 - **No newsletter.** The footer newsletter signup was removed (it had no backend); the footer is
   brand + three link columns (Quick Links, Connect With Me, Legal). Don't re-add a signup without
   a real mailing-list backend.
