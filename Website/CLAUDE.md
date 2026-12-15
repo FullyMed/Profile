@@ -62,10 +62,9 @@ the user at the start of a new session; when one is done, remove it here and in 
    messages don't sit unseen. The `meeting` form and the map were removed on 2026-12-04; once that
    deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
 2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are live (see
-   "SEO metadata") and Search Console verified the site on 2026-12-15. Still with the user: submit
-   the sitemap, check Realtime in Analytics and turn off user-provided data collection there, and
-   verify the site in Bing Webmaster Tools once its tag is deployed, then submit the sitemap there.
-   After the deploy, submit `https://maxfelix.netlify.app/sitemap.xml` in both, and check the link
+   "SEO metadata"), and Google Search Console and Bing Webmaster Tools both verified the site on
+   2026-12-15. Still with the user: submit `https://maxfelix.netlify.app/sitemap.xml` in both,
+   check Realtime in Analytics and turn off user-provided data collection there, and check the link
    preview in LinkedIn's Post Inspector (it also clears LinkedIn's cache).
 3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
    2026-10-24. Restore the link on the `#p-frogs` card (all 5 pages) if it comes back.
