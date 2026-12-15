@@ -61,9 +61,10 @@ the user at the start of a new session; when one is done, remove it here and in 
    enable email notifications in the Netlify dashboard (Forms, then Form notifications) so new
    messages don't sit unseen. The `meeting` form and the map were removed on 2026-12-04; once that
    deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
-2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are in the pages (see
-   "SEO metadata"). Once deployed, the user clicks Verify in Search Console, checks Realtime in
-   Analytics, and imports the site into Bing Webmaster Tools from Search Console.
+2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are live (see
+   "SEO metadata") and Search Console verified the site on 2026-12-15. Still with the user: submit
+   the sitemap, check Realtime in Analytics and turn off user-provided data collection there, and
+   verify the site in Bing Webmaster Tools once its tag is deployed, then submit the sitemap there.
    After the deploy, submit `https://maxfelix.netlify.app/sitemap.xml` in both, and check the link
    preview in LinkedIn's Post Inspector (it also clears LinkedIn's cache).
 3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
@@ -306,8 +307,9 @@ are `/index-xx.html`.
   `ProfilePage` and `Person`. The `Person` description is the page's hero paragraph (`.hero-line`)
   and `jobTitle` is its tagline. Only facts shown on the site go in here. There are no project
   pages, so there is no project schema.
-- **Search Console:** the `google-site-verification` tag is on `index.html` only, so that file has
-  two more lines than the other four. Removing the tag un-verifies the site.
+- **Search Console and Bing:** the `google-site-verification` and `msvalidate.01` tags are on
+  `index.html` only, so that file has three more lines than the other four. Removing a tag
+  un-verifies the site there.
 - **Analytics (added 2026-12-15):** Google Tag Manager container `GTM-WZS85S7D` is in the `<head>`
   of all 8 pages and loads GA4 property `G-TNDW19G2RZ`. Don't add a separate `gtag.js` snippet for
   that ID, or visits may count twice. Its hosts are in the CSP, without Google's ads hosts, and
