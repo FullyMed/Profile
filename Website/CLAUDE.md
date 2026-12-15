@@ -36,11 +36,11 @@ copy should match it:
   English, and follow the same rules (no "全面展現", "Gambaran lengkap", "総合的にご紹介" style
   filler).
 - The Privacy Policy and Terms use "I", not "we" - it's a one-person site.
-- The tagline (hero, footer, every page `<title>`, `og:title`/`twitter:title` and the preview
-  image) is "Computer Science Student & Web Developer", written natively per language
+- The tagline (hero, footer and the preview image) is "Computer Science Student & Web Developer", written natively per language
   (資訊工程學系學生・網頁開發者, Mahasiswa Ilmu Komputer & Pengembang Web, 情報工学専攻の学生・Web開発者,
   컴퓨터공학 전공생 · 웹 개발자). The user approved it on 2026-12-04 in place of "Builder, Educator &
-  Cross-Cultural Communicator"; ask before changing it again.
+  Cross-Cultural Communicator"; ask before changing it again. Page titles use it too, shortened on
+  the English ("CS Student & Web Developer") and Indonesian pages to stay under 60 characters.
 
 ## Git workflow
 
@@ -61,11 +61,11 @@ the user at the start of a new session; when one is done, remove it here and in 
    enable email notifications in the Netlify dashboard (Forms, then Form notifications) so new
    messages don't sit unseen. The `meeting` form and the map were removed on 2026-12-04; once that
    deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
-2. **Check link previews + submit the sitemap once deployed (user does this).** The Open Graph /
-   hreflang / sitemap work (see "SEO metadata") was added on 2026-10-24, after the state above.
-   Once it's live, paste the URL into LinkedIn's Post Inspector to check the card (it also clears
-   LinkedIn's cache), and optionally add the site to Google Search Console and submit
-   `https://maxfelix.netlify.app/sitemap.xml`.
+2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are in the pages (see
+   "SEO metadata"). Once deployed, the user clicks Verify in Search Console, checks Realtime in
+   Analytics, and imports the site into Bing Webmaster Tools from Search Console.
+   After the deploy, submit `https://maxfelix.netlify.app/sitemap.xml` in both, and check the link
+   preview in LinkedIn's Post Inspector (it also clears LinkedIn's cache).
 3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
    2026-10-24. Restore the link on the `#p-frogs` card (all 5 pages) if it comes back.
 4. **Certifications row removed (2026-12-04).** The "Certifications coming soon" placeholder was
@@ -91,6 +91,7 @@ the user at the start of a new session; when one is done, remove it here and in 
   section), not a separate cookie policy page.
 - **Tailwind stays on the Play CDN.** Its "should not be used in production" console warning is
   known and accepted - it's a warning, not an error. Don't precompile Tailwind unless asked.
+  On the 5 language pages it loads `async` since 2026-12-15 (see "Initial page load").
 
 ## Design (redesigned 2026-10-17, colour added 2026-10-19, confirmed with the user)
 
@@ -201,20 +202,25 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 - `netlify.toml` - deploy config (`publish = "."`, no build command) and security headers
   (CSP, X-Frame-Options, HSTS, Permissions-Policy, etc.) scoped to the exact external hosts the
   site uses.
-- `Images/Profile_Picture.webp` - the portrait (591x767): hero photo, header and footer avatar,
-  and `og-image.jpg`. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
+- `Images/maximilliano-felix-portrait.webp` - the portrait (591x767): hero photo, header and
+  footer avatar, JSON-LD `image`, and the link-preview image. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
   lounge background), used as-is (no EXIF/GPS in it). The hero `<img>` carries
   `width="591" height="767"` on all 5 pages; update those if the photo changes, and re-render
   the preview image. `Profile_Picture.jpg` is the older photo the previous `.webp` was converted
   from; no page references it any more.
+- Image file names are descriptive since 2026-12-15 (`Profile_Picture.webp`, `og-image.jpg` and
+  `projects/boardgames.webp` etc. were renamed). `netlify.toml` redirects the old paths; keep
+  those redirects, since old link previews still point at them.
+- `Images/projects/*-720w.webp` - half-size copies used through `srcset` on phones. Make a new one
+  (Pillow, 720px wide, quality 80) whenever a screenshot changes.
 - `Images/projects/*.webp` - 1440x900 screenshots of the live demos (BoardGames Analyzer,
   Talent_AI, JourneySet, PX Mart Finder), taken with headless Edge on 2026-10-16. Retake them if
-  a demo's look changes. `three-frogs.webp` (1440x557) is a screenshot the user supplied on
+  a demo's look changes. `three-frogs-board-game-cafe.webp` (1440x557) is a screenshot the user supplied on
   2026-10-19. Taiwan Fare Finder and Prambanan Batik have no demo or screenshot. Three Frogs'
   domain (threefrogsboardgame.com) still didn't resolve on 2026-10-19, so its card has no
   "Live Demo" link - restore it if the domain comes back.
-- `Images/og-image.jpg` - the 1200x630 link-preview image used by `og:image` / `twitter:image`
-  on all 5 language pages (see "SEO metadata").
+- `Images/maximilliano-felix-link-preview.jpg` - the 1200x630 link-preview image used by
+  `og:image` / `twitter:image` on every page (see "SEO metadata").
 - `sitemap.xml`, `robots.txt` - for search engines, at the site root (see "SEO metadata").
 - `favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`,
   `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`,
@@ -224,7 +230,7 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 - `scripts/gen_favicon.py` - regenerates the favicon PNG/ICO set from the "MF" monogram design.
   Not part of the deployed site (no build step touches it); a standalone Pillow script to rerun
   by hand if the icon needs to change.
-- `scripts/og-image.html` - the template `Images/og-image.jpg` is rendered from (headless Edge
+- `scripts/og-image.html` - the template the link-preview image is rendered from (headless Edge
   screenshot). No page links to it.
 - `Maximilliano Felix_CV.pdf/.docx` and `傅忠明_CV.pdf/.docx` - English and Chinese résumés,
   switched by the "Download Resume" language toggle in the Experience section. Keep their
@@ -278,8 +284,10 @@ _links_ to them are translated per language, but the pages themselves stay singl
 
 Each of the 5 language pages has its own `<title>` and `<meta name="description">` in `<head>`,
 written natively in that page's language (not a translation of the English tag word-for-word).
-`404.html` keeps a generic English title and `<meta name="robots" content="noindex">` instead -
-it shouldn't be indexed. When editing on-page copy that changes what a page is actually about,
+Keep titles under 60 characters and descriptions under 155. `404.html` has a generic English
+title and description plus `<meta name="robots" content="noindex">` - it shouldn't be indexed, so
+it has no canonical. `privacy.html` and `terms.html` have a canonical, and all three have the
+Open Graph / Twitter tags (no hreflang, since they exist only in English). When editing on-page copy that changes what a page is actually about,
 revisit its title/description too so they stay accurate.
 
 Right after the description, every language page has two more blocks (added 2026-10-24). Absolute
@@ -294,8 +302,22 @@ are `/index-xx.html`.
   (`en_US`, `zh_TW`, `id_ID`, `ja_JP`, `ko_KR`) plus the other four as `og:locale:alternate`,
   `og:image` + type/size/alt, and the `twitter:card` (`summary_large_image`) set.
 
-So when a page's `<title>` or description changes, update its `og:`/`twitter:` title and
-description to match. If a language page is added or renamed, update the hreflang block on all 5
+- **Structured data (added 2026-12-15):** one JSON-LD block per language page with `WebSite`,
+  `ProfilePage` and `Person`. The `Person` description is the page's hero paragraph (`.hero-line`)
+  and `jobTitle` is its tagline. Only facts shown on the site go in here. There are no project
+  pages, so there is no project schema.
+- **Search Console:** the `google-site-verification` tag is on `index.html` only, so that file has
+  two more lines than the other four. Removing the tag un-verifies the site.
+- **Analytics (added 2026-12-15):** Google Tag Manager container `GTM-WZS85S7D` is in the `<head>`
+  of all 8 pages and loads GA4 property `G-TNDW19G2RZ`. Don't add a separate `gtag.js` snippet for
+  that ID, or visits may count twice. Its hosts are in the CSP, without Google's ads hosts, and
+  `privacy.html` describes it. If the tracking changes (ads, Google signals, user-provided data),
+  update both.
+- **Crawlers:** `robots.txt` allows everyone and names Googlebot, Bingbot, GPTBot, OAI-SearchBot,
+  ChatGPT-User, PerplexityBot and ClaudeBot.
+
+So when a page's `<title>`, description or hero paragraph changes, update its `og:`/`twitter:`
+tags and JSON-LD to match, and the page's `lastmod` in `sitemap.xml`. If a language page is added or renamed, update the hreflang block on all 5
 pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 
 - **Preview image:** `Images/og-image.jpg` (1200x630, about 90 KB), one image shared by all 5
@@ -322,8 +344,7 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 - `html` and `body` use `overflow-x: clip`, **not** `hidden`. `hidden` turns `<body>` into a
   scroll container and silently breaks every `position: sticky` (the header and the résumé card)
   - this happened once during the 2026-10-16 redesign.
-- All behavior lives in `<script>` blocks at the end of `<body>`, in this order: the page loader
-  (also adds `is-ready` to `<html>`, which starts the hero entrance animation), dark-mode toggle
+- All behavior lives in `<script>` blocks at the end of `<body>`, in this order: dark-mode toggle
   (persisted to `localStorage`), header (adds `scrolled` once the page moves) + back-to-top +
   mobile menu (`data-open`, closes on link click, outside click or Escape),
   language dropdown (also carries the current `#section` hash over when switching language),
@@ -344,10 +365,13 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 ## Loading states
 
 - **Initial page load:** `#page-loader` is a full-screen overlay (right after the skip link at
-  the start of `<body>`, on the page's `--bg` colour) showing a Tailwind `animate-spin` ring. The first script
-  under the `SCRIPTS` comment hides it - via the same `opacity-0`/`invisible` Tailwind
-  toggle pattern `#back-to-top` uses - on `window.load`, with a 4s `setTimeout` fallback in case
-  a resource stalls. Structural, identical across all 5 language pages; not used on `404.html`
+  the start of `<body>`, on the page's `--bg` colour) showing a spinning ring, styled with the
+  page's own CSS. `showPage()` in `<head>` adds `is-ready` to `<html>`, which hides it and starts
+  the hero entrance animation. It runs once the `async` Tailwind script has loaded
+  (`tailwindLoaded()`, which also sets `tailwind.config`), with a 2.5s fallback. Keep this code in
+  `<head>`: Netlify injects a blocking reCAPTCHA script into the contact form, and anything below
+  the form waits for Google. Google Fonts and Remix Icon load without blocking
+  (`media="print"` + `onload`, with a `<noscript>` copy). Changed on 2026-12-15 for mobile speed. Structural, identical across all 5 language pages; not used on `404.html`
   (nothing to wait for there).
 - **Form submit:** the submit button (`#contact-submit`)
   holds a hidden `ri-loader-4-line` spinner (`#<prefix>-submit-spinner`, Tailwind `animate-spin`)

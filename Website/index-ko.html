@@ -26,7 +26,7 @@
     <meta property="og:locale:alternate" content="zh_TW" />
     <meta property="og:locale:alternate" content="id_ID" />
     <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:image" content="https://maxfelix.netlify.app/Images/og-image.jpg" />
+    <meta property="og:image" content="https://maxfelix.netlify.app/Images/maximilliano-felix-link-preview.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -34,7 +34,101 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Maximilliano Felix - 컴퓨터공학 전공생 · 웹 개발자" />
     <meta name="twitter:description" content="Maximilliano Felix(傅忠明)의 포트폴리오. 대만 타이중 Asia University에서 정보공학을 전공하는 학생으로, 웹·모바일·데이터 사이언스 프로젝트와 경력, 이력서를 볼 수 있습니다." />
-    <meta name="twitter:image" content="https://maxfelix.netlify.app/Images/og-image.jpg" />
+    <meta name="twitter:image" content="https://maxfelix.netlify.app/Images/maximilliano-felix-link-preview.jpg" />
+
+    <!-- Structured data: who I am and what this site is (search engines, AI search) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://maxfelix.netlify.app/#website",
+            "url": "https://maxfelix.netlify.app/",
+            "name": "Maximilliano Felix",
+            "alternateName": "傅忠明",
+            "inLanguage": [
+              "en",
+              "zh-Hant",
+              "id",
+              "ja",
+              "ko"
+            ],
+            "publisher": {
+              "@id": "https://maxfelix.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://maxfelix.netlify.app/index-ko.html#webpage",
+            "url": "https://maxfelix.netlify.app/index-ko.html",
+            "name": "Maximilliano Felix - 컴퓨터공학 전공생 · 웹 개발자",
+            "description": "Maximilliano Felix(傅忠明)의 포트폴리오. 대만 타이중 Asia University에서 정보공학을 전공하는 학생으로, 웹·모바일·데이터 사이언스 프로젝트와 경력, 이력서를 볼 수 있습니다.",
+            "inLanguage": "ko",
+            "isPartOf": {
+              "@id": "https://maxfelix.netlify.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://maxfelix.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://maxfelix.netlify.app/#person",
+            "name": "Maximilliano Felix",
+            "alternateName": "傅忠明",
+            "url": "https://maxfelix.netlify.app/",
+            "image": "https://maxfelix.netlify.app/Images/maximilliano-felix-portrait.webp",
+            "jobTitle": "컴퓨터공학 전공생 · 웹 개발자",
+            "description": "저는 Maximilliano Felix(傅忠明)입니다. 인도네시아 출신으로 대만 타이중 Asia University에서 정보공학을 전공합니다. 웹 앱, 모바일 앱, 데이터 사이언스 프로젝트를 만들고 인도네시아어, 영어, 중국어로 일합니다.",
+            "nationality": {
+              "@type": "Country",
+              "name": "Indonesia"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Taichung",
+              "addressCountry": "TW"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Asia University",
+              "alternateName": "亞洲大學",
+              "url": "https://www.asia.edu.tw/"
+            },
+            "knowsLanguage": [
+              "id",
+              "en",
+              "zh-Hant"
+            ],
+            "knowsAbout": [
+              "Web development",
+              "Mobile app development",
+              "Data science",
+              "Python",
+              "TypeScript",
+              "React",
+              "PHP",
+              "MySQL",
+              "Flutter"
+            ],
+            "sameAs": [
+              "https://github.com/FullyMed",
+              "https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/",
+              "https://www.instagram.com/max_pelik/"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Tag Manager: loads Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZS85S7D"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -46,29 +140,39 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <!-- Only the three characters of 傅忠明, so the name never falls back to a mismatched system font -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E5%82%85%E5%BF%A0%E6%98%8E&display=swap" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E5%82%85%E5%BF%A0%E6%98%8E&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" /><link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" /></noscript>
 
     <script>
       /* Runs before first paint: marks JS as available (for reveal styles) and applies the saved theme */
       document.documentElement.classList.add("js");
       try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
     </script>
-    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
     <script>
-      tailwind.config = {
-        darkMode: "class",
-        corePlugins: { container: false }, // the page uses its own .container below
-        theme: {
-          extend: {
-            colors: { primary: "#3b82f6" },
-            fontFamily: { sans: ["Geist", "system-ui", "sans-serif"] },
+      /* Lifts the page loader. It lives in the head because Netlify adds a blocking reCAPTCHA
+         script to the contact form, and anything below the form has to wait for it. */
+      function showPage() { document.documentElement.classList.add("is-ready"); }
+      setTimeout(showPage, 2500); // fallback in case the Tailwind script stalls
+
+      /* Called when the async Tailwind script below has loaded, so it doesn't block the first paint */
+      function tailwindLoaded() {
+        tailwind.config = {
+          darkMode: "class",
+          corePlugins: { container: false }, // the page uses its own .container below
+          theme: {
+            extend: {
+              colors: { primary: "#3b82f6" },
+              fontFamily: { sans: ["Geist", "system-ui", "sans-serif"] },
+            },
           },
-        },
-      };
+        };
+        requestAnimationFrame(function () { requestAnimationFrame(showPage); }); // after its CSS is in
+      }
     </script>
+    <script async src="https://cdn.tailwindcss.com/3.4.16" onload="tailwindLoaded()"></script>
 
     <style>
       /* ── Tokens ───────────────────────────────── */
@@ -132,6 +236,7 @@
 
       /* ── Base ─────────────────────────────────── */
       :where([class^="ri-"])::before { content: "\f3c2"; }
+      :where([class^="ri-"]) { display: inline-block; min-width: 1em; min-height: 1em; line-height: 1; }
       /* overflow-x: clip (not hidden) so position: sticky keeps working */
       html { scroll-behavior: smooth; overflow-x: clip; }
       body {
@@ -240,8 +345,10 @@
       .tag-mobile { --c: var(--c-amber); }
 
       /* ── Page loader ──────────────────────────── */
-      #page-loader { background: var(--bg); transition: opacity 300ms ease, visibility 300ms ease; }
-      .loader-ring { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border-strong); border-top-color: var(--ink); }
+      #page-loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity 300ms ease, visibility 300ms ease; }
+      .is-ready #page-loader, html:not(.js) #page-loader { opacity: 0; visibility: hidden; }
+      .loader-ring { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border-strong); border-top-color: var(--ink); animation: loader-spin 1s linear infinite; }
+      @keyframes loader-spin { to { transform: rotate(360deg); } }
 
       /* ── Header ───────────────────────────────── */
       .site-header {
@@ -554,14 +661,14 @@
     <a class="skip" href="#main">본문으로 건너뛰기</a>
 
     <!-- ═══════════ PAGE LOADER ═══════════ -->
-    <div id="page-loader" class="fixed inset-0 z-[100] flex items-center justify-center" aria-hidden="true">
-      <div class="loader-ring animate-spin"></div>
+    <div id="page-loader" aria-hidden="true">
+      <div class="loader-ring"></div>
     </div>
 
     <!-- ═══════════ HEADER ═══════════ -->
     <header id="site-header" class="site-header">
       <div class="container header-inner">
-        <a href="#home" class="brand" aria-label="Maximilliano Felix"><img src="Images/Profile_Picture.webp" alt="" width="28" height="28" /><span class="brand-name">Maximilliano Felix</span></a>
+        <a href="#home" class="brand" aria-label="Maximilliano Felix"><img src="Images/maximilliano-felix-portrait.webp" alt="" width="28" height="28" /><span class="brand-name">Maximilliano Felix</span></a>
 
         <nav class="nav" aria-label="주 메뉴">
           <a href="#projects" class="nav-link" data-section="projects">프로젝트</a>
@@ -611,7 +718,7 @@
           <div>
             <h1 class="hero-name" data-enter style="--i:0">Maximilliano <span class="accent-text">Felix <span class="hero-cjk" lang="zh-Hant">傅忠明</span></span></h1>
             <p class="hero-tag" data-enter style="--i:1">컴퓨터공학 전공생 · 웹 개발자</p>
-            <p class="hero-line" data-enter style="--i:2">웹과 모바일 앱을 만들고, 인도네시아어·영어·중국어 세 언어로 일합니다.</p>
+            <p class="hero-line" data-enter style="--i:2">저는 Maximilliano Felix(傅忠明)입니다. 인도네시아 출신으로 대만 타이중 Asia University에서 정보공학을 전공합니다. 웹 앱, 모바일 앱, 데이터 사이언스 프로젝트를 만들고 인도네시아어, 영어, 중국어로 일합니다.</p>
             <div class="hero-actions" data-enter style="--i:4">
               <a href="#projects" class="btn btn-primary">프로젝트 보기 <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
               <a href="#contact" class="btn btn-secondary">연락하기</a>
@@ -624,7 +731,7 @@
           </div>
 
           <div class="hero-photo" data-enter style="--i:2">
-            <img src="Images/Profile_Picture.webp" alt="Maximilliano Felix" width="591" height="767" fetchpriority="high" />
+            <img src="Images/maximilliano-felix-portrait.webp" alt="타이중에서 공부하는 정보공학 전공생이자 웹 개발자 Maximilliano Felix의 사진" width="591" height="767" fetchpriority="high" />
             <div class="hero-socials">
               <a href="https://github.com/FullyMed" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
               <a href="https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn"><i class="ri-linkedin-box-fill" aria-hidden="true"></i></a>
@@ -654,7 +761,7 @@
           <div class="project-grid" data-filter-group>
             <!-- BoardGames Analyzer -->
             <article id="p-boardgames" class="project-card featured card" data-category="data" data-reveal>
-              <div class="shot"><img src="Images/projects/boardgames.webp" alt="BoardGames Analyzer 화면 캡처" width="1440" height="900" loading="lazy" /></div>
+              <div class="shot"><img src="Images/projects/boardgames-analyzer-recommender.webp" srcset="Images/projects/boardgames-analyzer-recommender-720w.webp 720w, Images/projects/boardgames-analyzer-recommender.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="추천과 데이터 차트로 이동할 수 있는 BoardGames Analyzer 첫 화면" width="1440" height="900" loading="lazy" /></div>
               <div class="card-body">
                 <div class="card-top"><h3>BoardGames Analyzer</h3><span class="tag tag-data">데이터</span></div>
                 <p class="desc">세 가지 모드로 보드게임을 추천하는 시스템입니다. TF-IDF, MiniLM 임베딩, DistilBERT 감성 분석을 결합하고, 추천 이유도 함께 보여 주며, Streamlit 대시보드로 실행됩니다.</p>
@@ -668,7 +775,7 @@
 
             <!-- Talent_AI -->
             <article id="p-talent" class="project-card featured card" data-category="data" data-reveal style="--i:1">
-              <div class="shot"><img src="Images/projects/talent-ai.webp" alt="Talent_AI 화면 캡처" width="1440" height="900" loading="lazy" /></div>
+              <div class="shot"><img src="Images/projects/talent-ai-resume-screening.webp" srcset="Images/projects/talent-ai-resume-screening-720w.webp 720w, Images/projects/talent-ai-resume-screening.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="채용 공고에 맞는 지원자를 찾는 Talent_AI 첫 화면" width="1440" height="900" loading="lazy" /></div>
               <div class="card-body">
                 <div class="card-top"><h3>Talent_AI</h3><span class="tag tag-data">데이터</span></div>
                 <p class="desc">이력서를 구조화된 지원자 데이터로 바꾸고, 시맨틱 검색으로 채용 공고에 맞춰 지원자 순위를 매깁니다. 개인정보 익명화, OpenAI가 생성한 분석, 채용 담당자용 Streamlit 대시보드를 갖추고 있습니다.</p>
@@ -682,7 +789,7 @@
 
             <!-- JourneySet -->
             <article id="p-journeyset" class="project-card featured card" data-category="web" data-reveal>
-              <div class="shot"><img src="Images/projects/journeyset.webp" alt="JourneySet 화면 캡처" width="1440" height="900" loading="lazy" /></div>
+              <div class="shot"><img src="Images/projects/journeyset-weekly-planner.webp" srcset="Images/projects/journeyset-weekly-planner-720w.webp 720w, Images/projects/journeyset-weekly-planner.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="한 주 계획과 목표 관리를 소개하는 JourneySet 첫 화면" width="1440" height="900" loading="lazy" /></div>
               <div class="card-body">
                 <div class="card-top"><h3>JourneySet</h3><span class="tag tag-web">Web</span></div>
                 <p class="desc">목표 트래커와 일정 캘린더가 있는 주간 플래너입니다. 데이터는 Supabase에 저장하고, 연결이 끊기면 localStorage로 전환합니다.</p>
@@ -696,7 +803,7 @@
 
             <!-- PX Mart Finder -->
             <article id="p-pxmart" class="project-card featured card" data-category="web" data-reveal style="--i:1">
-              <div class="shot"><img src="Images/projects/px-mart-finder.webp" alt="PX Mart Finder 화면 캡처" width="1440" height="900" loading="lazy" /></div>
+              <div class="shot"><img src="Images/projects/px-mart-finder-product-search.webp" srcset="Images/projects/px-mart-finder-product-search-720w.webp 720w, Images/projects/px-mart-finder-product-search.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="상품 검색창과 카테고리 목록이 있는 PX Mart Finder 첫 화면" width="1440" height="900" loading="lazy" /></div>
               <div class="card-body">
                 <div class="card-top"><h3>PX Mart Finder</h3><span class="tag tag-web">Web</span></div>
                 <p class="desc">대만 PX Mart(全聯) 한 지점에서 상품을 찾는 프로토타입입니다. 동의어를 지원하는 퍼지 검색, 상품별 통로와 진열대 위치, 휴대폰에서도 쓸 수 있는 2개 언어 화면을 제공합니다.</p>
@@ -710,7 +817,7 @@
 
             <!-- Three Frogs (wide: its screenshot is a 2.6:1 banner) -->
             <article id="p-frogs" class="project-card featured wide card" data-category="web" data-reveal>
-              <div class="shot"><img src="Images/projects/three-frogs.webp" alt="Three Frogs 화면 캡처" width="1440" height="557" loading="lazy" /></div>
+              <div class="shot"><img src="Images/projects/three-frogs-board-game-cafe.webp" srcset="Images/projects/three-frogs-board-game-cafe-720w.webp 720w, Images/projects/three-frogs-board-game-cafe.webp 1440w" sizes="(min-width: 1280px) 1200px, calc(100vw - 58px)" alt="테이블 예약과 게임 보기 버튼이 있는 보드게임 카페 Three Frogs 첫 화면" width="1440" height="557" loading="lazy" /></div>
               <div class="card-body">
                 <div class="card-top"><h3>Three Frogs</h3><span class="tag tag-web">Web</span></div>
                 <p class="desc">수라바야에 있는 보드게임 카페를 위해 만든 웹사이트입니다. 고객은 약 218종의 보드게임을 둘러보고, 계정을 만들고, 테이블을 예약할 수 있으며, 예약 가능 시간과 취소 제한은 서버에서 관리합니다.</p>
@@ -988,7 +1095,7 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="#home" class="brand"><img src="Images/Profile_Picture.webp" alt="" width="28" height="28" loading="lazy" />Maximilliano Felix</a>
+            <a href="#home" class="brand"><img src="Images/maximilliano-felix-portrait.webp" alt="" width="28" height="28" loading="lazy" />Maximilliano Felix</a>
             <p>컴퓨터공학 전공생 · 웹 개발자</p>
           </div>
           <nav aria-label="빠른 링크">
@@ -1031,22 +1138,6 @@
     </a>
 
     <!-- ═══ SCRIPTS ═══ -->
-    <script>
-      /* ── Page loader ── */
-      (function () {
-        const loader = document.getElementById("page-loader");
-        let done = false;
-        function hide() {
-          if (done) return;
-          done = true;
-          if (loader) loader.classList.add("opacity-0", "invisible");
-          document.documentElement.classList.add("is-ready");
-        }
-        window.addEventListener("load", hide);
-        setTimeout(hide, 4000); // fallback in case a resource stalls
-      })();
-    </script>
-
     <script>
       /* ── Theme toggle (the saved theme is already applied by the <head> script) ── */
       (function () {

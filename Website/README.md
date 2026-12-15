@@ -27,10 +27,11 @@ written as plain HTML, CSS, and JavaScript with no build step or framework.
   English/Chinese résumé download; About with grouped skills; and Contact with a message form and
   contact details.
 - SEO: each language page has its own `<title>` and meta description, written in that language,
-  a canonical URL, and `hreflang` links to the other four. `sitemap.xml` and `robots.txt` sit at
-  the site root.
-- Link previews: Open Graph and Twitter card tags on every language page, so a shared link shows
-  the page's title, description, and a 1200x630 preview image (`Images/og-image.jpg`).
+  a canonical URL, `hreflang` links to the other four, and structured data (JSON-LD) saying who I
+  am. `sitemap.xml` and `robots.txt` sit at the site root; `robots.txt` names the search and AI
+  crawlers that are welcome.
+- Link previews: Open Graph and Twitter card tags on every page, so a shared link shows
+  the page's title, description, and a 1200x630 preview image (`Images/maximilliano-felix-link-preview.jpg`).
 - Loading states: a full-screen spinner covers the page while it loads, and the contact form's
   submit button shows a spinner and disables itself while sending.
 - Legal: the footer and the contact form on every language page link to the
@@ -62,8 +63,8 @@ index-ko.html          한국어
 privacy.html            Privacy Policy (English-only utility page)
 terms.html              Terms of Use (English-only utility page)
 netlify.toml           Deploy config + security headers (CSP, HSTS, etc.)
-Images/                 Portrait (Profile_Picture.webp), link-preview image (og-image.jpg)
-Images/projects/        Screenshots of the live project demos (.webp)
+Images/                 Portrait and link-preview image
+Images/projects/        Project screenshots (.webp), each with a 720px copy for phones
 sitemap.xml, robots.txt For search engines
 favicon.svg, favicon.ico, favicon-*.png,
 android-chrome-*.png, apple-touch-icon.png,
@@ -105,8 +106,8 @@ Left to do as of 2026-10-24 (details in `CLAUDE.md`, "Open items"):
 - Send a test message through the contact form on the live site and turn on Netlify form email
   notifications. It had not received a submission yet. After the 2026-12-04 deploy, delete the
   old `meeting` form from the Netlify dashboard.
-- Once the link-preview and search-engine changes are live, check the preview card with
-  LinkedIn's Post Inspector, and optionally submit `sitemap.xml` in Google Search Console.
+- After the deploy, verify the site in Google Search Console, submit `sitemap.xml` there and in
+  Bing Webmaster Tools, and check the preview card with LinkedIn's Post Inspector.
 - Restore the Three Frogs "Live Demo" link if threefrogsboardgame.com comes back.
 - Delete the unused `Images/Profile_Picture.jpg`.
 
