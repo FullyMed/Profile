@@ -106,8 +106,8 @@ Left to do as of 2026-10-24 (details in `CLAUDE.md`, "Open items"):
 - Send a test message through the contact form on the live site and turn on Netlify form email
   notifications. It had not received a submission yet. After the 2026-12-04 deploy, delete the
   old `meeting` form from the Netlify dashboard.
-- Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools (both verified
-  2026-12-15), and check the preview card with LinkedIn's Post Inspector.
+- Request indexing in Google Search Console for the last 2 language pages, and check the preview
+  card with LinkedIn's Post Inspector.
 - Restore the Three Frogs "Live Demo" link if threefrogsboardgame.com comes back.
 - Delete the unused `Images/Profile_Picture.jpg`.
 

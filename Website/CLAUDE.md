@@ -63,9 +63,10 @@ the user at the start of a new session; when one is done, remove it here and in 
    deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
 2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are live (see
    "SEO metadata"), and Google Search Console and Bing Webmaster Tools both verified the site on
-   2026-12-15. Still with the user: submit `https://maxfelix.netlify.app/sitemap.xml` in both,
-   check Realtime in Analytics and turn off user-provided data collection there, and check the link
-   preview in LinkedIn's Post Inspector (it also clears LinkedIn's cache).
+   2026-12-15. On 2026-12-16 both read the sitemap (7 URLs), Google had the home page indexed, and
+   Analytics Realtime showed visits. Still with the user: request indexing in Search Console for
+   the last 2 language pages (daily limit reached), and check the link preview in LinkedIn's Post
+   Inspector (it also clears LinkedIn's cache).
 3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
    2026-10-24. Restore the link on the `#p-frogs` card (all 5 pages) if it comes back.
 4. **Certifications row removed (2026-12-04).** The "Certifications coming soon" placeholder was
@@ -313,7 +314,9 @@ are `/index-xx.html`.
   of all 8 pages and loads GA4 property `G-TNDW19G2RZ`. Don't add a separate `gtag.js` snippet for
   that ID, or visits may count twice. Its hosts are in the CSP, without Google's ads hosts, and
   `privacy.html` describes it. If the tracking changes (ads, Google signals, user-provided data),
-  update both.
+  update both. User-provided data (detecting emails, phone numbers, names and addresses) was
+  turned off in the container on 2026-12-16 (version 2), and Google signals is off. Keep both off.
+  Settings changed in Tag Manager only go live after they are published there.
 - **Crawlers:** `robots.txt` allows everyone and names Googlebot, Bingbot, GPTBot, OAI-SearchBot,
   ChatGPT-User, PerplexityBot and ClaudeBot.
 
