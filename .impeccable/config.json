@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-18T09:57:43.285Z",
+        "reason": "Project design notes: Website/CLAUDE.md Design > Type specifies Geist for everything, in the section marked confirmed with the user"
+      }
+    ]
+  }
+}

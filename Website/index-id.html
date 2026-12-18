@@ -367,9 +367,11 @@
         .header-actions { gap: 0; }
         .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
       }
+      /* 380-399px phones: smaller name, so it clears the language button */
+      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
       /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
       @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
+      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
       .nav { display: none; gap: 4px; }
       @media (min-width: 1024px) { .nav { display: flex; } }
       .nav-link {
@@ -879,12 +881,12 @@
                   <span class="job-place">Infinity Training Corporation, Taichung, Taiwan</span>
                 </summary>
                 <div class="job-panel">
-                  <p>Magang liburan musim panas di perusahaan pelatihan bahasa Inggris untuk korporat di Taichung. Saya menyiapkan materi ajar untuk semester baru dan membantu pendiri dengan pekerjaan kantor.</p>
+                  <p>Magang liburan musim panas di perusahaan pelatihan bahasa Inggris untuk korporat di Taichung. Saya ikut menyiapkan materi ajar untuk semester baru dan membantu pendiri dengan pekerjaan kantor.</p>
                   <ul>
-                    <li>Menyiapkan, mengetik, dan merapikan materi ajar bahasa Inggris, lembar kerja, dan handout kelas untuk semester baru</li>
-                    <li>Membantu pendiri dengan administrasi harian: menyortir dokumen, memperbarui data, dan mengatur jadwal</li>
-                    <li>Merapikan folder kursus digital, dokumen pelatihan, dan spreadsheet</li>
-                    <li>Mengoreksi dokumen dan membantu komunikasi bahasa Inggris-Mandarin bila diperlukan</li>
+                    <li>Ikut menyiapkan, mengetik, memformat, dan menata materi ajar bahasa Inggris, lembar kerja, dan handout kelas untuk semester baru</li>
+                    <li>Membantu pendiri dengan administrasi harian: menyortir dokumen, memperbarui data, mengatur jadwal, dan menindaklanjuti urusan kantor rutin</li>
+                    <li>Merapikan folder kursus digital, dokumen pelatihan, dan spreadsheet agar materi ajar mudah dicari</li>
+                    <li>Mengerjakan tugas operasional sehari-hari, mengoreksi dokumen, dan membantu komunikasi bahasa Inggris-Mandarin bila diperlukan</li>
                   </ul>
                   <ul class="chips"><li>Materi Ajar</li><li>Administrasi Kantor</li><li>Spreadsheet</li><li>Dukungan Inggris-Mandarin</li></ul>
                 </div>
@@ -936,7 +938,7 @@
                 <div class="job-panel">
                   <p>Membantu pengajaran di kelas berbahasa Inggris di SD dan SMP di Taichung.</p>
                   <ul>
-                    <li>Memandu kegiatan di kelas berbahasa Inggris untuk siswa SD dan SMP</li>
+                    <li>Merancang dan memandu kegiatan di kelas berbahasa Inggris untuk siswa SD dan SMP</li>
                     <li>Mengenalkan negara dan budaya lain kepada siswa lewat basket dan board game</li>
                   </ul>
                   <ul class="chips"><li>Pengajaran Bahasa Inggris</li><li>Fasilitasi Pelajaran</li><li>Kegiatan Lintas Budaya</li></ul>

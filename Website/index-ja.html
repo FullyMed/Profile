@@ -367,9 +367,11 @@
         .header-actions { gap: 0; }
         .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
       }
+      /* 380-399px phones: smaller name, so it clears the language button */
+      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
       /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
       @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
+      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
       .nav { display: none; gap: 4px; }
       @media (min-width: 1024px) { .nav { display: flex; } }
       .nav-link {
@@ -879,12 +881,12 @@
                   <span class="job-place">Infinity Training Corporation, Taichung, Taiwan</span>
                 </summary>
                 <div class="job-panel">
-                  <p>台中の企業向け英語研修会社で、夏休みにインターンをしました。新学期の教材を準備し、代表の事務作業を手伝いました。</p>
+                  <p>台中の企業向け英語研修会社で、夏休みにインターンをしました。新学期の教材づくりと、代表の事務作業を手伝いました。</p>
                   <ul>
-                    <li>新学期に使う英語の教材、ワークシート、授業プリントの作成・入力・レイアウト</li>
-                    <li>代表の日常事務をサポート（書類の整理、記録の更新、スケジュール調整）</li>
-                    <li>授業用のデジタルフォルダ、研修資料、スプレッドシートを整理</li>
-                    <li>書類の校正と、必要に応じて英語・中国語でのサポート</li>
+                    <li>新学期に使う英語の教材、ワークシート、授業プリントの準備・入力・レイアウト・整理を補助</li>
+                    <li>代表の日常事務をサポート（書類の整理、記録の更新、スケジュール調整、定例業務のフォローアップ）</li>
+                    <li>教材を探しやすいように、授業用のデジタルフォルダ、研修資料、スプレッドシートを整理</li>
+                    <li>日々の運営業務、書類の校正、必要に応じた英語・中国語でのサポート</li>
                   </ul>
                   <ul class="chips"><li>教材作成</li><li>事務サポート</li><li>スプレッドシート</li><li>英中バイリンガル対応</li></ul>
                 </div>
@@ -936,7 +938,7 @@
                 <div class="job-panel">
                   <p>台中の小学校・中学校で、英語で行う授業をサポートしています。</p>
                   <ul>
-                    <li>小中学生向けの英語の授業でアクティビティを進行</li>
+                    <li>小中学生向けの英語の授業でアクティビティを企画・進行</li>
                     <li>バスケットボールやボードゲームを通じて、ほかの国や文化を生徒に紹介</li>
                   </ul>
                   <ul class="chips"><li>英語指導</li><li>授業運営</li><li>異文化交流活動</li></ul>

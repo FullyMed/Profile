@@ -367,9 +367,11 @@
         .header-actions { gap: 0; }
         .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
       }
+      /* 380-399px phones: smaller name, so it clears the language button */
+      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
       /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
       @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
+      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
       .nav { display: none; gap: 4px; }
       @media (min-width: 1024px) { .nav { display: flex; } }
       .nav-link {
@@ -879,12 +881,12 @@
                   <span class="job-place">無限管理顧問有限公司，台中，台灣</span>
                 </summary>
                 <div class="job-panel">
-                  <p>暑假在台中一家企業英語培訓公司實習，準備新學期的教材，並協助負責人處理辦公室事務。</p>
+                  <p>暑假在台中一家企業英語培訓公司實習，協助準備新學期的教材，也幫負責人處理辦公室事務。</p>
                   <ul>
-                    <li>撰寫、打字和排版新學期的英語講義、課堂練習單和教材</li>
-                    <li>協助負責人處理日常行政：文件歸檔、資料更新和排程</li>
-                    <li>整理數位課程資料夾、培訓文件和試算表</li>
-                    <li>校對文件，需要時協助中英文溝通</li>
+                    <li>協助撰寫、編排和整理新學期的英語講義、課堂練習單和培訓教材</li>
+                    <li>協助負責人處理日常行政：文件歸檔、資料更新、排程協調和例行事務追蹤</li>
+                    <li>整理數位課程資料夾、培訓文件和試算表，方便查找教學資源</li>
+                    <li>處理日常營運事務、校對文件，需要時協助中英文溝通</li>
                   </ul>
                   <ul class="chips"><li>教材準備</li><li>行政事務</li><li>試算表</li><li>中英雙語支援</li></ul>
                 </div>
@@ -936,7 +938,7 @@
                 <div class="job-panel">
                   <p>在台中的國小和國中，協助全英語課程的教學。</p>
                   <ul>
-                    <li>在國小和國中的全英語課堂上帶領活動</li>
+                    <li>為國小和國中的全英語課堂設計並帶領活動</li>
                     <li>用籃球和桌遊帶學生認識其他國家和文化</li>
                   </ul>
                   <ul class="chips"><li>英語教學</li><li>課程引導</li><li>跨文化活動</li></ul>

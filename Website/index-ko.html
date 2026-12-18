@@ -367,9 +367,11 @@
         .header-actions { gap: 0; }
         .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
       }
+      /* 380-399px phones: smaller name, so it clears the language button */
+      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
       /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
       @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
+      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
       .nav { display: none; gap: 4px; }
       @media (min-width: 1024px) { .nav { display: flex; } }
       .nav-link {
@@ -879,12 +881,12 @@
                   <span class="job-place">Infinity Training Corporation, Taichung, Taiwan</span>
                 </summary>
                 <div class="job-panel">
-                  <p>타이중의 기업 영어 교육 회사에서 여름 인턴십을 했습니다. 새 학기 교재를 준비하고 대표의 사무 업무를 도왔습니다.</p>
+                  <p>타이중의 기업 영어 교육 회사에서 여름 인턴십을 했습니다. 새 학기 교재 준비와 대표의 사무 업무를 도왔습니다.</p>
                   <ul>
-                    <li>새 학기 영어 교재, 워크시트, 수업 자료 작성·입력·편집</li>
-                    <li>대표의 일상 행정 업무 지원(서류 정리, 기록 업데이트, 일정 조율)</li>
-                    <li>디지털 강의 폴더, 교육 문서, 스프레드시트 정리</li>
-                    <li>문서 교정과 필요할 때 영어·중국어 소통 지원</li>
+                    <li>새 학기 영어 교재, 워크시트, 수업 자료의 준비·입력·편집·정리 보조</li>
+                    <li>대표의 일상 행정 업무 지원(서류 정리, 기록 업데이트, 일정 조율, 일반 사무 후속 처리)</li>
+                    <li>교육 자료를 쉽게 찾을 수 있도록 디지털 강의 폴더, 교육 문서, 스프레드시트 정리</li>
+                    <li>일상 운영 업무 처리, 문서 교정, 필요할 때 영어·중국어 소통 지원</li>
                   </ul>
                   <ul class="chips"><li>교재 준비</li><li>사무 행정</li><li>스프레드시트</li><li>영중 이중언어 지원</li></ul>
                 </div>
@@ -936,7 +938,7 @@
                 <div class="job-panel">
                   <p>타이중의 초등학교와 중학교에서 영어로 진행하는 수업을 지원합니다.</p>
                   <ul>
-                    <li>초·중학생 대상 영어 수업에서 활동 진행</li>
+                    <li>초·중학생 대상 영어 수업에서 활동 기획 및 진행</li>
                     <li>농구와 보드게임으로 학생들에게 다른 나라와 문화 소개</li>
                   </ul>
                   <ul class="chips"><li>영어 교육</li><li>수업 진행</li><li>문화 교류 활동</li></ul>

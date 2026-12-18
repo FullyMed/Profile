@@ -49,33 +49,24 @@ offer to commit ("want me to commit this?") unless the user explicitly asks in t
 finished changes in the working tree and summarize what changed so they can review and commit.
 Pushing to `main` auto-deploys to Netlify (see "Deployment"), so deploys are the user's call too.
 
-## Open items (as of 2026-10-24)
+## Open items (as of 2026-12-18)
 
-State on that date: everything was committed, pushed and live on Netlify, and checked (no console
-errors, map tiles load, both forms registered on Netlify). These were left open. Raise them with
-the user at the start of a new session; when one is done, remove it here and in the README's
-"Open items" section.
+Done on the user's word, 2026-12-18: the contact form was tested on the live site with email alerts
+on, and Google indexing is finished for all language pages. These are left. Raise them with the user
+at the start of a new session; when one is done, remove it here and in the README's "Open items"
+section.
 
-1. **Test the form + turn on notifications (user does this).** Netlify showed 0 submissions ever
-   for `contact` (live since 2026-09-16). The user should send one test from the live site, then
-   enable email notifications in the Netlify dashboard (Forms, then Form notifications) so new
-   messages don't sit unseen. The `meeting` form and the map were removed on 2026-12-04; once that
-   deploy is live, the old `meeting` form can be deleted from the Netlify dashboard.
-2. **Search Console, Analytics and Bing (started 2026-12-15).** The tags are live (see
-   "SEO metadata"), and Google Search Console and Bing Webmaster Tools both verified the site on
-   2026-12-15. On 2026-12-16 both read the sitemap (7 URLs), Google had the home page indexed, and
-   Analytics Realtime showed visits. Still with the user: request indexing in Search Console for
-   the last 2 language pages (daily limit reached), and check the link preview in LinkedIn's Post
-   Inspector (it also clears LinkedIn's cache).
-3. **Three Frogs "Live Demo" link.** threefrogsboardgame.com was still a non-existent domain on
-   2026-10-24. Restore the link on the `#p-frogs` card (all 5 pages) if it comes back.
-4. **Certifications row removed (2026-12-04).** The "Certifications coming soon" placeholder was
+1. **Old `meeting` form.** The user wants it deleted from Netlify (Forms, then meeting). Checked
+   2026-12-18: 0 submissions, on no live page. The Netlify connector can't delete one form; don't use
+   its "disable forms" switch, which would also stop the contact form.
+2. **Certifications row removed (2026-12-04).** The "Certifications coming soon" placeholder was
    taken out of the About facts card on all 5 pages. Add the row back only when the user has a
    real certification to list. Don't invent certifications.
-5. **`Images/Profile_Picture.jpg` is unused** (pages use the `.webp`, and since 2026-10-24 the
-   `.jpg` isn't even the current photo). Can be deleted if the user agrees.
-6. **Commit messages are all "New".** Suggestion only (the user commits themselves): short
+3. **Commit messages are all "New".** Suggestion only (the user commits themselves): short
    descriptive messages would make history easier to search and undo.
+
+Dropped by the user on 2026-12-18, don't raise again: the LinkedIn preview check, deleting the unused
+`Images/Profile_Picture.jpg`, and the Three Frogs demo link (still restore it if asked).
 
 ## Content decisions (confirmed with the user, 2026-09-29)
 
@@ -116,6 +107,8 @@ top-right menu (the hero's "same line in..." switch was removed).
   mobile menu holds just the section links), moon/sun theme button (a visually hidden
   `#theme-toggle` checkbox inside a `<label>`), mobile menu button. Under 380px wide the name
   text (`.brand-name`) hides and only the avatar shows, so the language button never overlaps it.
+  From 380 to 399px the name drops to 13px for the same reason, and the avatar has `flex-shrink: 0`
+  so it stays round (both 2026-12-18).
 - **Hero:** name "Maximilliano Felix 傅忠明" as the real `<h1>` at a sane size (max 4.5rem,
   weight 600) with "Felix 傅忠明" in the accent blue (`.accent-text`), tagline, one sentence in the
   page's language, a solid blue primary button + outlined secondary button, three fact chips with
@@ -131,7 +124,9 @@ top-right menu (the hero's "same line in..." switch was removed).
   included) when the filter leaves it empty.
 - **Experience:** `<details class="job card">` rows (first open), newest first by start date, each
   with its own colour set by `--c` on the `<details>` (Infinity Training Corporation internship
-  cyan, added 2026-12-04 from the user's proof-of-internship letter; PX Mart amber, Student
+  cyan, added 2026-12-04 from the user's proof-of-internship letter and matched to its duties on
+  2026-12-18, so keep "helped prepare"; in Chinese the letter's
+  own words are 協助撰寫 and 文件歸檔, and the company is 無限管理顧問有限公司; PX Mart amber, Student
   Assistant blue, ELTA emerald, Game Master violet) that tints its icon tile and bullets; date and chevron on the right; sticky résumé card
   (soft blue tint) beside them. The rows open with a CSS height transition via
   `interpolate-size: allow-keywords` + `::details-content` (progressive: older browsers just snap
@@ -243,7 +238,11 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   The résumés keep their own formal style, including "Role — Company" em dashes; the site's
   writing rules apply to the web pages. Their sentences got a plain-language pass on 2026-12-04
   (no "passionate about", "ensuring", "facilitate", "bridge cultural gaps" and the like): keep new
-  bullets concrete, with a plain verb and the actual task or tool.
+  bullets concrete, with a plain verb and the actual task or tool. Since 2026-12-18 the header has a
+  second line linking the portfolio, GitHub and LinkedIn, the technical skills lines match the ATS versions, and the
+  Chinese one has 36pt top and bottom margins so it stays at 2 pages.
+  Confirmed by the user on 2026-12-18: the CV name is "Maximilliano Felix Gunawan" (no Polandouw),
+  Chinese stays "basic", and ELTA activities are both designed and led.
 - `Maximilliano Felix_CV_ATS.pdf/.docx` and `傅忠明_CV_ATS.pdf/.docx` - ATS-friendly versions of
   the two résumés (added 2026-12-04), for uploading to job portals. Not linked from any page.
   Same facts as the formatted résumés, laid out for parsers: one column, no tables, text boxes or
@@ -251,7 +250,10 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   SKILLS; 個人簡介 / 教育背景 / 工作經歷 / 專案經歷 / 技能專長), each job as a title line then
   "Company | Location | Dates", each project's technologies in brackets on its title line, links
   written out as plain text, and a grouped Skills section. Both are 2 pages; the Chinese one uses
-  single line spacing because Microsoft JhengHei already has generous built-in leading. When the formatted résumés change, change these too.
+  single line spacing because Microsoft JhengHei already has generous built-in leading, and 36pt top
+  and bottom margins (since 2026-12-18) so it stays at 2 pages. When exporting PDFs by script, open
+  each file once before the real export: the first Chinese file Word opens can be laid out with
+  the wrong font metrics and page count. When the formatted résumés change, change these too.
 - `.claude/launch.json` - local static preview server (`python -m http.server 8734`).
 
 ## Critical rule: five files move together

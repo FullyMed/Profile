@@ -370,9 +370,11 @@
         .header-actions { gap: 0; }
         .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
       }
+      /* 380-399px phones: smaller name, so it clears the language button */
+      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
       /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
       @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
+      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
       .nav { display: none; gap: 4px; }
       @media (min-width: 1024px) { .nav { display: flex; } }
       .nav-link {
@@ -882,12 +884,12 @@
                   <span class="job-place">Infinity Training Corporation, Taichung, Taiwan</span>
                 </summary>
                 <div class="job-panel">
-                  <p>A summer internship at a corporate English training company in Taichung. I got teaching materials ready for the new semester and helped the founder with office work.</p>
+                  <p>A summer internship at a corporate English training company in Taichung. I helped get teaching materials ready for the new semester and helped the founder with office work.</p>
                   <ul>
-                    <li>Prepared, typed, and formatted English teaching materials, worksheets, and class handouts for the new semester</li>
-                    <li>Helped the founder with daily admin: sorting documents, updating records, and scheduling tasks</li>
-                    <li>Organized digital course folders, training documents, and spreadsheets</li>
-                    <li>Proofread documents and helped with English-Chinese communication when needed</li>
+                    <li>Helped prepare, type, format, and organize English teaching materials, worksheets, and class handouts for the new semester</li>
+                    <li>Helped the founder with daily admin: sorting documents, updating records, scheduling tasks, and following up on routine office items</li>
+                    <li>Organized digital course folders, training documents, and spreadsheets so teaching resources were easy to find</li>
+                    <li>Handled day-to-day operations tasks, proofread documents, and helped with English-Chinese communication when needed</li>
                   </ul>
                   <ul class="chips"><li>Teaching Materials</li><li>Office Administration</li><li>Spreadsheets</li><li>English-Chinese Support</li></ul>
                 </div>
@@ -939,7 +941,7 @@
                 <div class="job-panel">
                   <p>Teaching support in English-medium classes at elementary and junior high schools in Taichung.</p>
                   <ul>
-                    <li>Lead activities in English-medium lessons for elementary and junior high students</li>
+                    <li>Design and lead activities in English-medium lessons for elementary and junior high students</li>
                     <li>Use basketball and board games to teach students about other countries and cultures</li>
                   </ul>
                   <ul class="chips"><li>English Teaching</li><li>Lesson Facilitation</li><li>Cross-Cultural Activities</li></ul>
