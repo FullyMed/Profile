@@ -19,6 +19,12 @@ No em dashes (Unicode U+2014) anywhere in this project - not in page copy, not i
 user had every em dash in the project removed on 2026-09-29; don't reintroduce them in new
 content or edits.
 
+Since 2026-12-18 this also covers the résumés, en dashes, and spaced hyphens used as dashes, in
+anything a visitor or employer reads. Write date ranges with a word ("May 2025 to Present",
+2025年5月至今, "sampai"; 〜 in Japanese and ~ in Korean) and use " | " between a name and a title or
+company. Run the Humanizer and Stop Slop skills on every new or edited piece of copy, résumés
+included.
+
 All site copy (the 5 language pages, `privacy.html`, `terms.html`, `404.html`) and `README.md`
 got a plain-writing pass on 2026-10-15 using the Humanizer and Stop Slop skills. New or edited
 copy should match it:
@@ -235,13 +241,13 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   to both on 2026-12-04, and Chinese is listed at basic proficiency on the site and the CVs). The `.docx` is the source; the `.pdf` is exported from it with
   Microsoft Word (`ExportAsFixedFormat`), and both are 2 pages. Section headings (`Heading1`
   style) are set to keep with the next paragraph so one can't be left alone at the foot of page 1.
-  The résumés keep their own formal style, including "Role — Company" em dashes; the site's
-  writing rules apply to the web pages. Their sentences got a plain-language pass on 2026-12-04
+  The résumés keep their own formal style ("Role | Company, City (dates)"), but follow the same
+  no-dash rule. Their sentences got a plain-language pass on 2026-12-04
   (no "passionate about", "ensuring", "facilitate", "bridge cultural gaps" and the like): keep new
   bullets concrete, with a plain verb and the actual task or tool. Since 2026-12-18 the header has a
   second line linking the portfolio, GitHub and LinkedIn, the technical skills lines match the ATS versions, and the
   Chinese one has 36pt top and bottom margins so it stays at 2 pages.
-  Confirmed by the user on 2026-12-18: the CV name is "Maximilliano Felix Gunawan" (no Polandouw),
+  Confirmed by the user on 2026-12-18: the CV name is "Maximilliano Felix Gunawan Polandouw",
   Chinese stays "basic", and ELTA activities are both designed and led.
 - `Maximilliano Felix_CV_ATS.pdf/.docx` and `傅忠明_CV_ATS.pdf/.docx` - ATS-friendly versions of
   the two résumés (added 2026-12-04), for uploading to job portals. Not linked from any page.
