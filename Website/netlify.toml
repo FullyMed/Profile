@@ -8,17 +8,14 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Lock down where the page may load resources from. Hosts listed
-    # match exactly what the site uses today: Google Fonts, the Remix
-    # Icon CSS + font on cdnjs, the Tailwind Play CDN, and Google
-    # reCAPTCHA (script + challenge iframe) for the contact form, and
-    # Google Tag Manager + Analytics 4 (hosts from Google's CSP guide,
-    # without the ads ones).
-    # Everything else is same-origin. 'unsafe-inline' / 'unsafe-eval'
-    # are required by the Tailwind Play CDN and the inline
-    # <script>/<style> blocks; they can be dropped later if Tailwind
-    # is precompiled to a static file.
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://www.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com; frame-src https://www.google.com https://recaptcha.net https://www.recaptcha.net; connect-src 'self' https://*.google.com https://www.googletagmanager.com https://*.google-analytics.com; upgrade-insecure-requests"
+    # Lock down where the page may load resources from. Fonts, icons,
+    # styles and Three.js are served from this site. The only outside
+    # hosts are Google reCAPTCHA (script + challenge iframe) for the
+    # contact form, and Google Tag Manager + Analytics 4 (hosts from
+    # Google's CSP guide, without the ads ones).
+    # 'unsafe-inline' is needed by the inline Tag Manager snippet and by
+    # the styles reCAPTCHA adds.
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://www.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com; frame-src https://www.google.com https://recaptcha.net https://www.recaptcha.net; connect-src 'self' https://*.google.com https://www.googletagmanager.com https://*.google-analytics.com; upgrade-insecure-requests"
 
     # Clickjacking protection for older browsers that ignore CSP frame-ancestors
     X-Frame-Options = "DENY"
@@ -33,7 +30,13 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
     # Turn off browser features this site never uses
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# The font files never change under the same name, so browsers may keep them
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Images renamed on 2026-12-15; keep old links (shared previews, image search) working
 [[redirects]]

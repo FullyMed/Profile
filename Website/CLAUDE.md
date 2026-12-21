@@ -9,8 +9,9 @@ config, a new asset), update both files in the same change - don't let them drif
 ## What this is
 
 A static, multi-language personal portfolio site for Maximilliano Felix (傅忠明), deployed on
-Netlify. There is no build step, no framework, and no package manager - every page is a
-self-contained HTML file styled with the Tailwind Play CDN.
+Netlify. There is no build step, no framework, and no package manager. Every page is plain HTML that
+shares one stylesheet (`css/site.css`) and, on the 5 language pages, plain JavaScript modules in
+`js/`. Three.js is self-hosted in `vendor/`.
 
 ## Writing style
 
@@ -87,95 +88,70 @@ Dropped by the user on 2026-12-18, don't raise again: the LinkedIn preview check
   a real mailing-list backend.
 - **"Cookies" footer link points to `privacy.html#cookies`** (the Privacy Policy's Cookies
   section), not a separate cookie policy page.
-- **Tailwind stays on the Play CDN.** Its "should not be used in production" console warning is
-  known and accepted - it's a warning, not an error. Don't precompile Tailwind unless asked.
-  On the 5 language pages it loads `async` since 2026-12-15 (see "Initial page load").
+- **No Tailwind, Google Fonts or icon CDN** (since the 2026-12-21 redesign). Styles, fonts, icons and
+  Three.js are all served from this folder. Don't bring a CDN back without asking.
 
-## Design (redesigned 2026-10-17, colour added 2026-10-19, confirmed with the user)
+## Design (dark 3D redesign, 2026-12-21, approved by the user)
 
-**Direction: calm & refined** (the user's pick, in the spirit of Linear / Vercel / emilkowal.ski),
-built with Emil Kowalski's `emil-design-eng` and `animate` skills. It replaced a 2026-10-16
-"name as a monument" design (huge condensed type, stark white) that the user found ugly - the
-two things they disliked most were **huge squashed text** and **a stark, empty page**. Don't bring
-either back. Earlier user choices still hold: blue accent kept, skills as grouped lists without
-percentages, real screenshots of the live demos. On 2026-10-19 the user asked for **colour, not
-just black and white - gradients welcome**, and for the language choice to live only in the
-top-right menu (the hero's "same line in..." switch was removed).
+The user asked for a futuristic, premium look: dark page, iridescent purple-blue light, frosted glass
+panels, very large headlines and lots of space, and nothing that looks like a generic AI template.
+They approved the hero first, then asked for the whole site in that design with **the content left
+as it was**. It replaced the light "calm & refined" design of 2026-10-17. Older dislikes still
+hold: no squashed (condensed) type, no stark empty pages, no gradient buttons or gradient text, no
+blurred colour blobs.
 
-- **Layout:** a centred `.container` (max 1280px; Tailwind's own `container` plugin is switched off
-  in `tailwind.config` via `corePlugins: { container: false }` because it silently overrode this
-  rule and grew to 1536px on big screens), soft off-white page (`--bg`), content in white
-  rounded `.card`s (20px radius, 1px `--border`, very soft `--shadow`). Pills (999px radius) for
-  buttons, chips, tags and the segmented controls.
-- **Header:** sticky, translucent with `backdrop-filter` blur, gains a bottom border once scrolled
-  (`.scrolled`). Avatar + name on the left, pill nav links (active one tinted blue), the language
-  menu (`#lang-dropdown`, visible at **every** width - it is the only language switcher; the
-  mobile menu holds just the section links), moon/sun theme button (a visually hidden
-  `#theme-toggle` checkbox inside a `<label>`), mobile menu button. Under 380px wide the name
-  text (`.brand-name`) hides and only the avatar shows, so the language button never overlaps it.
-  From 380 to 399px the name drops to 13px for the same reason, and the avatar has `flex-shrink: 0`
-  so it stays round (both 2026-12-18).
-- **Hero:** name "Maximilliano Felix 傅忠明" as the real `<h1>` at a sane size (max 4.5rem,
-  weight 600) with "Felix 傅忠明" in the accent blue (`.accent-text`), tagline, one sentence in the
-  page's language, a solid blue primary button + outlined secondary button, three fact chips with
-  coloured icons; portrait in a rounded frame on the right with a small blurred pill of social
-  icons over its bottom edge. Behind it: only a faint dot grid (`.hero-bg`). The three blurred
-  colour blobs (`.hero-glow`) were removed on 2026-12-04.
-- **Projects:** a 2x2 grid of `.project-card.featured` cards (screenshot in an inset rounded
-  frame, title + coloured category tag, description, tech chips, links) for the four projects with
-  live demos, then Three Frogs as a full-width `.featured.wide` card (its screenshot is a wide
-  banner, shown whole), then a "More projects" list of `.project-card.compact` rows for Taiwan
-  Fare Finder and Prambanan Batik, which have no screenshot.
-  Both wrappers carry `data-filter-group`; the filter script hides a whole group (heading
-  included) when the filter leaves it empty.
-- **Experience:** `<details class="job card">` rows (first open), newest first by start date, each
-  with its own colour set by `--c` on the `<details>` (Infinity Training Corporation internship
-  cyan, added 2026-12-04 from the user's proof-of-internship letter and matched to its duties on
-  2026-12-18, so keep "helped prepare"; in Chinese the letter's
-  own words are 協助撰寫 and 文件歸檔, and the company is 無限管理顧問有限公司; PX Mart amber, Student
-  Assistant blue, ELTA emerald, Game Master violet) that tints its icon tile and bullets; date and chevron on the right; sticky résumé card
-  (soft blue tint) beside them. The rows open with a CSS height transition via
-  `interpolate-size: allow-keywords` + `::details-content` (progressive: older browsers just snap
-  open).
-- **About + Skills:** About paragraphs (first one larger, in ink) next to a facts card (`<dl>`);
-  Skills is 5 cards of chips in a 3-column grid where "Languages & frameworks" (`.wide`) spans two;
-  each card's heading has a coloured icon tile.
-- **Contact:** message form card on the left; contact-info card on the right. The meeting form
-  and the Leaflet map were removed on 2026-12-04 (user approved) to keep the section short.
-  **Footer:** small and quiet - brand, link columns, copyright.
-- **Type:** Geist (Google Fonts, 400-700) for everything. 傅忠明 uses Noto Sans TC loaded with
-  `&text=` for just those three characters, so the name never falls back to a mismatched system
-  font. Other CJK text uses system fonts through the `--font` stack.
-- **Colour:** tokens on `:root`, swapped under `.dark` (lighter tints in dark mode).
-  - One accent, no gradients (changed 2026-12-04 at the user's OK; the blue-violet-pink
-    gradients and hero blobs read as template-like). Primary buttons are solid `#2563eb`
-    (`#1d4ed8` on hover) in both themes for white-text contrast. `--accent` colours "Felix
-    傅忠明", the bar under each section heading and project-card borders on hover. The résumé card
-    is `--accent` mixed 7% into `--card`; the footer's top line is `--border`.
-  - One hue per thing via `--c` + the `.tint` / `.tag` helpers (12% tinted background, full-colour
-    icon or text): `--c-blue`, `--c-violet`, `--c-emerald`, `--c-amber`, `--c-pink`, `--c-cyan`.
-    Project categories: Data violet, Web cyan, Mobile amber. Contact icons: email blue, phone
-    emerald, location pink.
-  - Accent blue (`#2563eb` / `#60a5fa`) for links on hover, the active nav link and active
-    filter/résumé pill, focus rings. `#3b82f6` stays the favicon/`theme-color`.
-- **Motion (Emil's rules - keep to them):**
-  - Easing tokens: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for anything entering or
-    responding, `--ease-in-out` for on-screen movement. Never `ease-in`, never `transition: all`,
-    only `transform`/`opacity` (plus colours) are animated.
-  - Press feedback: `.btn`/`.icon-btn`/segmented buttons scale to 0.97/0.94/0.96 on `:active`
-    in 160ms.
-  - Popovers (`.popover`: language menu, mobile menu) open from their trigger
-    (`transform-origin` top right / top center) with `scale(0.96)` + fade in 180ms, driven by a
-    `data-open` attribute (not the `hidden` class) so they can animate both ways.
-  - Hero: one staggered entrance (`[data-enter]`, 500ms, 60ms steps) after the loader lifts
-    (`is-ready`). Sections: `[data-reveal]` fade-up of 12px, 500ms, once, 60ms stagger via `--i`.
-  - Hover effects (card lift of 2px + accent border, screenshot zoom to 1.02, link arrow
-    nudge) are wrapped in
-    `@media (hover: hover) and (pointer: fine)` so taps on phones don't trigger them.
-  - `prefers-reduced-motion`: movement is dropped, fades stay.
-- **Screenshots for review:** `shots.mjs`-style headless captures at 1440 and 390 in both themes
-  were checked on 2026-10-17 and again (colour pass, plus 360px phones) on 2026-10-19. The taste-skill inspector's "no shadows / no borders / square
-  corners" house rules belonged to the previous design and **no longer apply**.
+**The idea:** 明, the last character of the user's Chinese name, means bright and is 日 (sun) beside 月
+(moon). It stands in the hero as two pieces of glass in front of an eclipse-like light. The `.caption`
+under the hero says so. That caption is the only sentence the redesign added (5 languages).
+
+- **One dark theme.** There is no light mode and no theme toggle.
+- **Type:** Mona Sans (variable, self-hosted), headlines at weight 650+ and slightly **wide**
+  (`font-stretch` 108 to 112%). 傅忠明 uses a three-character Noto Sans TC. Other CJK text uses system
+  fonts through `--cjk`, which changes by page language.
+- **Colour:** `--bg`, `--light`, `--ink`, `--ink-2` on `:root`. The chosen project swaps `--bg` and
+  `--light` for the whole page (`:root[data-project='p-...']`), and both are registered with `@property` so
+  they fade. Body text was measured at 10.8:1 or better on all seven grounds.
+- **Panels:** `.panel` is frosted glass. The `lite` tier swaps the blur for a near-solid fill.
+- **Header:** name, section links, language menu (`#lang-dropdown`, the only language switcher).
+  Under 760px the links move to `#mobile-menu`.
+- **Projects (the interactive picker):** `#picks` lists the 7 projects as big text buttons. Choosing one
+  shows its `article.project`, changes the page colours and builds that project's glass shape in
+  `.slot[data-slot=work]`. The script turns the list into ARIA tabs (arrow keys, Home, End). The filter
+  pills hide picks of other categories. `#p-talent` style links open that project. Without JavaScript all
+  7 articles show in a row.
+- **Experience:** one panel of `details.job` rows (first open, newest first) and the résumé card.
+  Infinity Training wording comes from the user's proof-of-internship letter: keep "helped prepare"; in
+  Chinese 協助撰寫, 文件歸檔 and 無限管理顧問有限公司.
+- **About, Skills, Contact:** portrait with the light behind it, a facts list, skill chips by group,
+  the message form with contact details beside it, and the glass 明 again at the end. There is no
+  meeting form and no map (removed 2026-12-04).
+- **Motion:** the hero camera flies between 日 and 月 into Projects, then rolls slowly as you scroll.
+  Glass, light and particles react to the pointer. The name scrambles through Latin and Chinese
+  characters once on load and on hover (`[data-scramble]`). The two hero buttons are magnetic
+  (`[data-magnetic]`, spring). Everything else follows Emil Kowalski's rules: `--ease-out`, under
+  300ms, only transform/opacity/colour, no `transition: all`, press feedback on buttons, hover effects
+  behind `(hover: hover) and (pointer: fine)`.
+- **Reduced motion:** no flight, scramble, magnetic pull or drifting. The scene is a still picture that
+  is only redrawn on scroll or when another project is chosen.
+
+### Adding or changing a project
+
+1. `index.html` and the 4 translations: a `.pick` button in `#picks` (`data-pick`, `data-category`) and an
+   `article.project` with the same id.
+2. `js/shapes.js`: an entry in `PROJECTS` with a shape builder, `ground` and three `film` colours.
+3. `css/site.css`: the `:root[data-project='p-...']` line. Its `--bg` must equal `ground`.
+4. The counts in the Projects intro sentence ("Four have live demos, ... all seven"), and both résumés.
+
+### The 3D scene (`js/scene.js`)
+
+- Loaded with `import()` after the text is on screen, so it never blocks reading. `main.js` shows
+  `Images/hero-still-{wide,tall}.webp` instead when WebGL is missing or lost.
+- Three detail tiers, `high`, `mid`, `lite`, guessed from cores, memory, pointer and data saver. It steps
+  down when frames are slow. Force one with `?tier=lite` in the address.
+- `.slot[data-slot]` elements tell the scene where the glass goes in the layout, so moving a slot in the CSS
+  moves the shape.
+- The canvas pauses when the tab is hidden.
+- If the hero glass changes, retake both stills and the link-preview image.
 
 ## File structure
 
@@ -183,30 +159,34 @@ The git repository root is `C:\Profile` (`FullyMed/Profile`), one level above th
 The site lives in the repo's `Website/` subfolder next to unrelated personal files (`Photos/`,
 `Schedule/`, a top-level `README.md`/`.gitignore`). Everything below is relative to `Website/`.
 
-- `index.html` - canonical English page. **Source of truth for structure, styling, and behavior.**
+- `index.html` - canonical English page. **Source of truth for structure.**
 - `index-zh.html`, `index-id.html`, `index-ja.html`, `index-ko.html` - Chinese, Indonesian,
-  Japanese, Korean translations. These are **structural duplicates** of `index.html`: identical
-  line count, identical element `id`s, identical CSS and `<script>` blocks - only visible text
-  differs.
+  Japanese, Korean translations. **Structural duplicates** of `index.html`: identical elements,
+  `id`s, classes and `data-*` attributes. Only visible text differs.
+- `css/site.css` - every style on the site, including the utility pages (`.doc`, `.lost`).
+- `js/main.js` - header, headline scramble, magnetic buttons, menus, project picker and filters, résumé
+  toggle, contact form, lazy loading of the 3D scene.
+- `js/scene.js`, `js/shapes.js`, `js/solid.js`, `js/glyphs.js` - the 3D scene, the project shapes and
+  colours, the bevelled-glass geometry helper, and the outlines of 日 and 月.
+- `vendor/three.min.js` - Three.js 0.188.0 (MIT), only the parts used (about 148 KB gzipped).
+  `scripts/three-entry.mjs` lists them and says how to rebuild it.
+- `fonts/` - Mona Sans (Latin) and a three-character Noto Sans TC, both SIL Open Font License.
 - `404.html` - custom not-found page. Netlify auto-serves any file named `404.html` at the
-  publish root for unmatched routes (no config needed in `netlify.toml`). Self-contained and
+  publish root for unmatched routes (no config needed in `netlify.toml`). Netlify shows it at any
+  address, so every path in it starts with a slash. It shows the still picture, not the 3D scene, and is
   intentionally single-language (English) with links home in each of the 5 languages - it isn't
   part of the "5 files move together" rule below and doesn't need a translated duplicate.
-- `privacy.html`, `terms.html` - Privacy Policy and Terms of Use. Same "utility page" treatment
-  as `404.html`: intentionally English-only, self-contained (their own minimal header/footer,
-  not the full site header/nav/reveal machinery), set in the same Geist font, and they
-  read the shared `theme` localStorage
-  key in a tiny `<head>` script (before first paint, so dark mode doesn't flash light) so the
-  dark-mode preference carries over from the main site. Linked from the footer ("Privacy Policy" /
-  "Terms" / "Cookies" -> `privacy.html#cookies`) and the contact form's privacy-policy checkbox on
-  all 5 language pages - those link labels are translated per page, but the two target pages
-  themselves are not.
+- `privacy.html`, `terms.html` - Privacy Policy and Terms of Use. Same "utility page" treatment as
+  `404.html`: English only, own small header and footer, `css/site.css`, no 3D and no `main.js`.
+  Linked from the footer ("Privacy Policy" / "Terms" / "Cookies" -> `privacy.html#cookies`) and the
+  contact form's privacy checkbox on all 5 language pages. Those link labels are translated, the two
+  pages are not.
 - `netlify.toml` - deploy config (`publish = "."`, no build command) and security headers
   (CSP, X-Frame-Options, HSTS, Permissions-Policy, etc.) scoped to the exact external hosts the
   site uses.
-- `Images/maximilliano-felix-portrait.webp` - the portrait (591x767): hero photo, header and
-  footer avatar, JSON-LD `image`, and the link-preview image. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
-  lounge background), used as-is (no EXIF/GPS in it). The hero `<img>` carries
+- `Images/maximilliano-felix-portrait.webp` - the portrait (591x767): the About photo, JSON-LD
+  `image`, and the link-preview image. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
+  lounge background), used as-is (no EXIF/GPS in it). The About `<img>` carries
   `width="591" height="767"` on all 5 pages; update those if the photo changes, and re-render
   the preview image. `Profile_Picture.jpg` is the older photo the previous `.webp` was converted
   from; no page references it any more.
@@ -221,6 +201,8 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   2026-10-19. Taiwan Fare Finder and Prambanan Batik have no demo or screenshot. Three Frogs'
   domain (threefrogsboardgame.com) still didn't resolve on 2026-10-19, so its card has no
   "Live Demo" link - restore it if the domain comes back.
+- `Images/hero-still-wide.webp`, `Images/hero-still-tall.webp` - pictures of the hero scene, used when
+  3D isn't available, on `404.html` and in the link-preview template.
 - `Images/maximilliano-felix-link-preview.jpg` - the 1200x630 link-preview image used by
   `og:image` / `twitter:image` on every page (see "SEO metadata").
 - `sitemap.xml`, `robots.txt` - for search engines, at the site root (see "SEO metadata").
@@ -232,6 +214,8 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 - `scripts/gen_favicon.py` - regenerates the favicon PNG/ICO set from the "MF" monogram design.
   Not part of the deployed site (no build step touches it); a standalone Pillow script to rerun
   by hand if the icon needs to change.
+- `scripts/make-glyphs.mjs`, `scripts/three-entry.mjs` - how `js/glyphs.js` and `vendor/three.min.js`
+  were made. Run by hand, not part of the site.
 - `scripts/og-image.html` - the template the link-preview image is rendered from (headless Edge
   screenshot). No page links to it.
 - `Maximilliano Felix_CV.pdf/.docx` and `傅忠明_CV.pdf/.docx` - English and Chinese résumés,
@@ -264,13 +248,10 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
 
 ## Critical rule: five files move together
 
-Because the 4 translated pages are byte-for-byte structural copies of `index.html`, **any change
-to markup structure, CSS, or `<script>` behavior must be applied to all 5 files**, not just
-`index.html`. Only the human-readable text content should differ between them. If you only need
-to change copy/wording, edit just the relevant language file(s). If you change layout, styling,
-add/remove a section, or touch any `<script>` block, replicate the exact same change across all 5
-- check `id`/`class`/`data-*` attributes stay identical so the shared JS keeps working on every
-variant.
+The 4 translated pages are structural copies of `index.html`, so **any change to the markup must be
+applied to all 5 files**: a new section, element, `id`, class or `data-*` attribute. `css/` and `js/`
+are shared, so styling and behaviour change in one place. If you only change wording, edit just the
+relevant language file(s).
 
 There is no templating system generating these from a shared source, and this is intentional and
 permanent - the user has confirmed the 4 translated pages are meant to stay hand-maintained,
@@ -312,7 +293,7 @@ are `/index-xx.html`.
   `og:image` + type/size/alt, and the `twitter:card` (`summary_large_image`) set.
 
 - **Structured data (added 2026-12-15):** one JSON-LD block per language page with `WebSite`,
-  `ProfilePage` and `Person`. The `Person` description is the page's hero paragraph (`.hero-line`)
+  `ProfilePage` and `Person`. The `Person` description is the page's hero paragraph (`.lead`)
   and `jobTitle` is its tagline. Only facts shown on the site go in here. There are no project
   pages, so there is no project schema.
 - **Search Console and Bing:** the `google-site-verification` and `msvalidate.01` tags are on
@@ -332,11 +313,10 @@ So when a page's `<title>`, description or hero paragraph changes, update its `o
 tags and JSON-LD to match, and the page's `lastmod` in `sitemap.xml`. If a language page is added or renamed, update the hreflang block on all 5
 pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 
-- **Preview image:** `Images/og-image.jpg` (1200x630, about 90 KB), one image shared by all 5
-  pages: name with "Felix 傅忠明" in the accent blue, tagline, URL pill, and the portrait, on the
-  hero's off-white + faint dot grid. Rendered from `scripts/og-image.html` with
-  headless Edge (the command is in that file's top comment), then saved as JPEG at quality 88.
-  Regenerate it if the portrait, name or tagline changes.
+- **Preview image:** `Images/maximilliano-felix-link-preview.jpg` (1200x630, about 76 KB), one image
+  for all pages: portrait, name, tagline and address over the glass 明. Rendered from
+  `scripts/og-image.html` (its top comment says how) and saved as JPEG at quality 88. Regenerate it if
+  the portrait, name, tagline or hero glass changes.
 - **`sitemap.xml`:** the 5 language pages, each with `xhtml:link` hreflang alternates, plus
   `privacy.html` and `terms.html`. Bump `<lastmod>` when a page's content changes meaningfully.
 - **`robots.txt`:** allows everything and points to the sitemap. `404.html` stays out of the
@@ -344,57 +324,26 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 
 ## Styling & scripts
 
-- Tailwind is loaded via `<script src="https://cdn.tailwindcss.com/3.4.16">` with an inline
-  `tailwind.config` in `<head>` (dark mode via `class`, Geist as `sans`). There is
-  no compiled Tailwind build - don't introduce one without being asked. The design itself is
-  mostly custom CSS on the tokens described under "Design", in the single `<style>` block in
-  `<head>`; Tailwind utilities are used for small layout jobs and the `hidden`/`sr-only`/
-  `opacity-0`/`invisible` toggles the scripts rely on.
-- A tiny script at the top of `<head>` (before Tailwind) adds `js` to `<html>` (the reveal styles
-  only hide content when it's present, so nothing stays invisible without JS) and applies the
-  saved dark theme before first paint.
-- `html` and `body` use `overflow-x: clip`, **not** `hidden`. `hidden` turns `<body>` into a
-  scroll container and silently breaks every `position: sticky` (the header and the résumé card)
-  - this happened once during the 2026-10-16 redesign.
-- All behavior lives in `<script>` blocks at the end of `<body>`, in this order: dark-mode toggle
-  (persisted to `localStorage`), header (adds `scrolled` once the page moves) + back-to-top +
-  mobile menu (`data-open`, closes on link click, outside click or Escape),
-  language dropdown (also carries the current `#section` hash over when switching language),
-  scroll-reveal (`IntersectionObserver` adding `.visible` to `[data-reveal]` elements, staggered
-  by their `--i` style), active nav link on scroll, project filter
-  buttons, the Netlify Forms handler for the contact form, the résumé language toggle, and the
-  footer year. The Leaflet map was removed on 2026-12-04. The custom cursor, the skill-bar
-  animation and the hero sentence language switch were removed in redesigns.
-- Every `localStorage` read/write is wrapped in `try/catch` - it throws when a browser blocks
-  storage, and an uncaught throw would kill the theme toggle. Keep that for any new storage use.
-- Icon-only controls carry an `aria-label` translated per language: the theme toggle, mobile menu
-  button (plus `aria-expanded`), language button (plus `aria-expanded`), and back-to-top link.
-  Social links are text links in the footer ("GitHub", "LinkedIn", ...). The project filter
-  and résumé toggle buttons keep `aria-pressed` in sync with their `active` state.
-- No `id` collisions or globals beyond what's already there - keep new script blocks
-  self-scoped (IIFE) like the existing ones.
+- One small script at the top of `<head>` adds `js` to `<html>`. Styles that hide or stack things check
+  for it, so the page is complete without JavaScript.
+- `html`/`body` use `overflow-x: clip`, **not** `hidden`, which would break `position: sticky`.
+- `js/main.js` is a module loaded with `async` just **above** the contact form. Keep it there: Netlify
+  injects a blocking reCAPTCHA script into the form, and anything below waits for Google. Code that needs
+  the form, the footer or all sections goes in `whenRead()`.
+- Icons are an inline SVG `.sprite` (from Remix Icon) at the top of `<body>`, used with
+  `<svg class="icon"><use href="#i-..." /></svg>`. To add one, add a `<symbol>` on all 5 pages.
+- Icon-only controls have an `aria-label` translated per language. Menu buttons keep `aria-expanded` in
+  step, filter and résumé buttons keep `aria-pressed`. Escape closes menus and returns focus.
+- The language menu keeps the current `#section` when switching.
+- The site stores nothing in the browser itself (the old theme setting is gone).
 
 ## Loading states
 
-- **Initial page load:** `#page-loader` is a full-screen overlay (right after the skip link at
-  the start of `<body>`, on the page's `--bg` colour) showing a spinning ring, styled with the
-  page's own CSS. `showPage()` in `<head>` adds `is-ready` to `<html>`, which hides it and starts
-  the hero entrance animation. It runs once the `async` Tailwind script has loaded
-  (`tailwindLoaded()`, which also sets `tailwind.config`), with a 2.5s fallback. Keep this code in
-  `<head>`: Netlify injects a blocking reCAPTCHA script into the contact form, and anything below
-  the form waits for Google. Google Fonts and Remix Icon load without blocking
-  (`media="print"` + `onload`, with a `<noscript>` copy). Changed on 2026-12-15 for mobile speed. Structural, identical across all 5 language pages; not used on `404.html`
-  (nothing to wait for there).
-- **Form submit:** the submit button (`#contact-submit`)
-  holds a hidden `ri-loader-4-line` spinner (`#<prefix>-submit-spinner`, Tailwind `animate-spin`)
-  and a label span (`#<prefix>-submit-label`). One shared `wireForm()` handler disables the
-  button, reveals the spinner, and swaps the label to a "Sending…" string while the `fetch` is in
-  flight, then restores everything in `.finally()` regardless of success/failure. Result text
-  goes in `#form-response` (`.form-response`, `role="status"`); on
-  failure the handler adds `.is-error`, which turns the text red via the custom CSS. The
-  "Sending…", error, and success strings are localized per language - keep that pattern
-  (structure identical across the 5 files, only the string literals differ) for any future
-  translated/user-facing script text.
+- **Page:** no loader. Text shows at once, and the canvas fades in when the scene is ready.
+- **Form submit:** the button (`#contact-submit`) disables itself, shows a spinner and swaps its label to
+  the "Sending" text, then restores itself. The result goes in `#form-response` (`role="status"`), red via
+  `.is-error` on failure. The three messages are per-language attributes on the form
+  (`data-sending`, `data-error`, `data-success`).
 
 ## Favicons
 
@@ -423,8 +372,8 @@ This content is not legal advice and hasn't been reviewed by a lawyer.
 ## Content Security Policy
 
 `netlify.toml` locks `script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, and
-`frame-src` down to exactly the hosts currently in use (Google Fonts, cdnjs for Remix Icon,
-Tailwind Play CDN, Google reCAPTCHA). **If you add a new external
+`frame-src` down to exactly the hosts currently in use (Google reCAPTCHA, Google Tag Manager and
+Analytics). Everything else comes from the site itself. **If you add a new external
 resource - a script, stylesheet, font, image host, or API call - you must add its host to the
 matching CSP directive in `netlify.toml`, or the browser will silently block it in production**
 (it may still work in local preview if the CSP header isn't served). Prefer self-hosting a
@@ -432,8 +381,8 @@ library (for example under a `vendor/` folder) over expanding the CSP when pract
 
 ## Forms (Netlify Forms)
 
-One Netlify Forms form lives in the Contact section, submitted via the `fetch("/", …)`
-`wireForm()` handler in the "Netlify Forms" `<script>` block:
+One Netlify Forms form lives in the Contact section, submitted via `fetch("/")` in
+`js/main.js`:
 
 - **`#contact-form`** (`name="contact"`): name, email, subject, message, privacy checkbox,
   hidden `lang`. Uses `data-netlify-recaptcha`; the handler calls `grecaptcha.reset()` after
@@ -449,7 +398,8 @@ length, so addresses like `name@studio.photography` are accepted).
 
 ## Local preview
 
-No build step is needed; any static file server works. The configured one:
+No build step is needed, but the pages need a server (opened as files, the scripts won't load). Any
+static one works. The configured one:
 
 ```bash
 python -m http.server 8734

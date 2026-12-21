@@ -136,753 +136,232 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <meta name="theme-color" content="#3b82f6" />
+    <meta name="theme-color" content="#05060f" />
+    <meta name="color-scheme" content="dark" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <!-- Only the three characters of 傅忠明, so the name never falls back to a mismatched system font -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E5%82%85%E5%BF%A0%E6%98%8E&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" /><link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" /></noscript>
-
-    <script>
-      /* Runs before first paint: marks JS as available (for reveal styles) and applies the saved theme */
-      document.documentElement.classList.add("js");
-      try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
-    </script>
-    <script>
-      /* Lifts the page loader. It lives in the head because Netlify adds a blocking reCAPTCHA
-         script to the contact form, and anything below the form has to wait for it. */
-      function showPage() { document.documentElement.classList.add("is-ready"); }
-      setTimeout(showPage, 2500); // fallback in case the Tailwind script stalls
-
-      /* Called when the async Tailwind script below has loaded, so it doesn't block the first paint */
-      function tailwindLoaded() {
-        tailwind.config = {
-          darkMode: "class",
-          corePlugins: { container: false }, // the page uses its own .container below
-          theme: {
-            extend: {
-              colors: { primary: "#3b82f6" },
-              fontFamily: { sans: ["Geist", "system-ui", "sans-serif"] },
-            },
-          },
-        };
-        requestAnimationFrame(function () { requestAnimationFrame(showPage); }); // after its CSS is in
-      }
-    </script>
-    <script async src="https://cdn.tailwindcss.com/3.4.16" onload="tailwindLoaded()"></script>
-
-    <style>
-      /* ── Tokens ───────────────────────────────── */
-      :root {
-        --bg: #f6f6f7;
-        --card: #ffffff;
-        --surface: #efeff1;
-        --border: rgba(24, 24, 27, 0.08);
-        --border-strong: rgba(24, 24, 27, 0.16);
-        --ink: #18181b;
-        --muted: #5f5f69;
-        --accent: #2563eb;
-        --accent-soft: rgba(37, 99, 235, 0.08);
-        --btn: #18181b;
-        --btn-ink: #ffffff;
-        --btn-hover: #2c2c31;
-        --dot: rgba(24, 24, 27, 0.07);
-        --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 32px -16px rgba(24, 24, 27, 0.12);
-
-        /* Colour: one blue accent, plus one hue per category */
-        --c-blue: #2563eb;
-        --c-violet: #7c3aed;
-        --c-emerald: #059669;
-        --c-amber: #d97706;
-        --c-pink: #db2777;
-        --c-cyan: #0891b2;
-
-        --font: "Geist", "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Hiragino Sans",
-          "Apple SD Gothic Neo", "Microsoft JhengHei", "Malgun Gothic", "Yu Gothic UI", sans-serif;
-        --r-lg: 20px;
-        --r-md: 12px;
-        --r-sm: 8px;
-        --header-h: 64px;
-
-        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-        interpolate-size: allow-keywords;
-      }
-      .dark {
-        --bg: #111113;
-        --card: #18181b;
-        --surface: #202024;
-        --border: rgba(255, 255, 255, 0.08);
-        --border-strong: rgba(255, 255, 255, 0.16);
-        --ink: #f4f4f5;
-        --muted: #a1a1aa;
-        --accent: #60a5fa;
-        --accent-soft: rgba(96, 165, 250, 0.1);
-        --btn: #f4f4f5;
-        --btn-ink: #18181b;
-        --btn-hover: #ffffff;
-        --dot: rgba(255, 255, 255, 0.06);
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-        --c-blue: #60a5fa;
-        --c-violet: #a78bfa;
-        --c-emerald: #34d399;
-        --c-amber: #fbbf24;
-        --c-pink: #f472b6;
-        --c-cyan: #22d3ee;
-      }
-
-      /* ── Base ─────────────────────────────────── */
-      :where([class^="ri-"])::before { content: "\f3c2"; }
-      :where([class^="ri-"]) { display: inline-block; min-width: 1em; min-height: 1em; line-height: 1; }
-      /* overflow-x: clip (not hidden) so position: sticky keeps working */
-      html { scroll-behavior: smooth; overflow-x: clip; }
-      body {
-        font-family: var(--font);
-        font-size: 16px;
-        line-height: 1.6;
-        color: var(--ink);
-        background: var(--bg);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: clip;
-        -webkit-tap-highlight-color: transparent;
-        transition: background-color 200ms ease, color 200ms ease;
-      }
-      h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
-      p, li, dd { text-wrap: pretty; }
-      ::selection { background: var(--accent); color: #fff; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-      section[id], [id^="p-"] { scroll-margin-top: calc(var(--header-h) + 24px); }
-      .container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
-      @media (min-width: 768px) { .container { padding-inline: 32px; } }
-      .section { padding-block: clamp(72px, 9vw, 120px); }
-      .section-head { max-width: 40rem; }
-      .section-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 600; line-height: 1.15; }
-      .section-head h2::after { content: ""; display: block; width: 40px; height: 4px; margin-top: 14px; border-radius: 999px; background: var(--accent); }
-      .section-head p { margin-top: 12px; color: var(--muted); font-size: 1.0625rem; }
-      .muted { color: var(--muted); }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--r-lg);
-        box-shadow: var(--shadow);
-      }
-      .skip {
-        position: absolute; left: 16px; top: -100px; z-index: 80;
-        background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: var(--r-sm);
-      }
-      .skip:focus { top: 12px; }
-
-      /* ── Buttons & links ──────────────────────── */
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        height: 44px; padding: 0 18px; border-radius: 999px;
-        font-weight: 500; font-size: 15px; white-space: nowrap;
-        transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
-      }
-      .btn:active { transform: scale(0.97); }
-      .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-      .btn-primary {
-        background: #2563eb; color: #fff; box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.6);
-        transition: transform 160ms var(--ease-out), background-color 200ms ease;
-      }
-      .btn-secondary { background: var(--card); color: var(--ink); border: 1px solid var(--border-strong); }
-      @media (hover: hover) and (pointer: fine) {
-        .btn-primary:hover { background: #1d4ed8; }
-        .btn-secondary:hover { border-color: var(--ink); }
-      }
-      .text-link {
-        display: inline-flex; align-items: center; gap: 4px;
-        font-weight: 500; color: var(--ink);
-        transition: color 200ms ease;
-      }
-      .text-link i { transition: transform 200ms var(--ease-out); }
-      @media (hover: hover) and (pointer: fine) {
-        .text-link:hover { color: var(--accent); }
-        .text-link:hover i { transform: translate(2px, -2px); }
-      }
-      .icon-btn {
-        width: 40px; height: 40px; border-radius: 999px;
-        display: inline-flex; align-items: center; justify-content: center;
-        color: var(--muted); cursor: pointer; position: relative;
-        transition: transform 160ms var(--ease-out), color 200ms ease, background-color 200ms ease;
-      }
-      .icon-btn:active { transform: scale(0.94); }
-      @media (hover: hover) and (pointer: fine) { .icon-btn:hover { color: var(--ink); background: var(--surface); } }
-
-      /* Segmented control (filters, résumé toggle, hero language switch) */
-      .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface); }
-      .seg button {
-        height: 34px; padding: 0 14px; border-radius: 999px;
-        font-size: 14px; font-weight: 500; color: var(--muted);
-        transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out);
-      }
-      .seg button:active { transform: scale(0.96); }
-      @media (hover: hover) and (pointer: fine) { .seg button:hover { color: var(--ink); } }
-      .seg button.active, .seg button[aria-pressed="true"] {
-        color: var(--accent); background: var(--card);
-        box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08), 0 0 0 1px var(--border);
-      }
-
-      /* Tinted icon tile / tag: set --c on the element */
-      .tint { background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent)); }
-      .accent-text { color: var(--accent); }
-
-      /* Small pills */
-      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .chips li {
-        font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 999px;
-        background: var(--surface); color: var(--muted);
-      }
-      .tag {
-        font-size: 12px; font-weight: 500; line-height: 1; padding: 5px 9px; border-radius: 999px;
-        background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent));
-      }
-      .tag-data { --c: var(--c-violet); }
-      .tag-web { --c: var(--c-cyan); }
-      .tag-mobile { --c: var(--c-amber); }
-
-      /* ── Page loader ──────────────────────────── */
-      #page-loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity 300ms ease, visibility 300ms ease; }
-      .is-ready #page-loader, html:not(.js) #page-loader { opacity: 0; visibility: hidden; }
-      .loader-ring { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border-strong); border-top-color: var(--ink); animation: loader-spin 1s linear infinite; }
-      @keyframes loader-spin { to { transform: rotate(360deg); } }
-
-      /* ── Header ───────────────────────────────── */
-      .site-header {
-        position: sticky; top: 0; z-index: 50; height: var(--header-h);
-        background: color-mix(in srgb, var(--bg) 82%, transparent);
-        -webkit-backdrop-filter: saturate(180%) blur(12px);
-        backdrop-filter: saturate(180%) blur(12px);
-        border-bottom: 1px solid transparent;
-        transition: border-color 200ms ease;
-      }
-      .site-header.scrolled { border-bottom-color: var(--border); }
-      .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; min-width: 0; }
-      @media (max-width: 420px) {
-        .site-header .brand { font-size: 15px; gap: 8px; }
-        .header-actions { gap: 0; }
-        .lang-btn { padding: 0 8px 0 10px; gap: 4px; }
-      }
-      /* 380-399px phones: smaller name, so it clears the language button */
-      @media (max-width: 399px) { .site-header .brand { font-size: 13px; gap: 6px; } }
-      /* Very narrow phones: the avatar alone, so the language button never overlaps the name */
-      @media (max-width: 379px) { .site-header .brand-name { display: none; } }
-      .brand img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; object-fit: cover; object-position: 50% 25%; }
-      .nav { display: none; gap: 4px; }
-      @media (min-width: 1024px) { .nav { display: flex; } }
-      .nav-link {
-        padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted);
-        transition: color 200ms ease, background-color 200ms ease;
-      }
-      @media (hover: hover) and (pointer: fine) { .nav-link:hover { color: var(--ink); } }
-      .nav-link.active { color: var(--accent); background: var(--accent-soft); }
-      .header-actions { display: flex; align-items: center; gap: 4px; }
-      .lang-btn { width: auto; padding: 0 10px 0 12px; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink); background: var(--card); border: 1px solid var(--border); }
-      .lang-btn .ri-arrow-down-s-line { color: var(--muted); transition: transform 200ms var(--ease-out); }
-      .lang-btn[aria-expanded="true"] .ri-arrow-down-s-line { transform: rotate(180deg); }
-
-      /* Theme toggle: a real checkbox, drawn as a moon/sun icon button */
-      .theme-toggle input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
-      .theme-toggle .ri-sun-line { display: none; }
-      .dark .theme-toggle .ri-sun-line { display: inline; }
-      .dark .theme-toggle .ri-moon-line { display: none; }
-      .theme-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-      /* Popovers scale out of their trigger */
-      .popover {
-        opacity: 0; visibility: hidden; transform: scale(0.96) translateY(-4px);
-        transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
-      }
-      .popover[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
-      .lang-menu {
-        position: absolute; right: 0; top: calc(100% + 8px); width: 176px; padding: 6px; z-index: 60;
-        transform-origin: top right;
-        background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-        box-shadow: 0 12px 32px -8px rgba(24, 24, 27, 0.2);
-      }
-      .lang-menu a {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--muted);
-        transition: background-color 150ms ease, color 150ms ease;
-      }
-      @media (hover: hover) and (pointer: fine) { .lang-menu a:hover { background: var(--surface); color: var(--ink); } }
-      .lang-menu a[aria-current="page"] { color: var(--ink); font-weight: 500; }
-      .lang-menu a[aria-current="page"]::after { content: "\eb7b"; font-family: remixicon; color: var(--accent); }
-      .mobile-menu {
-        position: absolute; left: 12px; right: 12px; top: calc(var(--header-h) - 4px); padding: 8px; z-index: 60;
-        transform-origin: top center;
-        background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-        box-shadow: 0 16px 40px -12px rgba(24, 24, 27, 0.25);
-      }
-      .mobile-menu > a { display: block; padding: 12px 14px; border-radius: 10px; font-size: 17px; font-weight: 500; }
-      .mobile-menu > a:active { background: var(--surface); }
-      @media (min-width: 1024px) { .mobile-menu, #mobile-menu-button { display: none !important; } }
-
-      /* ── Hero ─────────────────────────────────── */
-      .hero { position: relative; padding-block: clamp(40px, 7vw, 96px) clamp(24px, 4vw, 48px); }
-      .hero-bg {
-        position: absolute; inset: 0; z-index: -1; pointer-events: none;
-        background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-        background-size: 22px 22px;
-        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
-        mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
-      }
-      .hero-grid { display: grid; gap: 48px; align-items: center; }
-      @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; } }
-      .hero-name { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; }
-      .hero-cjk { font-family: "Noto Sans TC", var(--font); font-weight: 600; letter-spacing: 0; }
-      .hero-tag { margin-top: 16px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 500; letter-spacing: -0.01em; }
-      .hero-line { margin-top: 12px; max-width: 34rem; font-size: 1.0625rem; color: var(--muted); }
-      .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-      .hero-facts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
-      .hero-facts li {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 6px 12px 6px 10px; border-radius: 999px;
-        background: var(--card); border: 1px solid var(--border); font-size: 13px; color: var(--muted);
-      }
-      .hero-facts li:nth-child(1) i { color: var(--c-pink); }
-      .hero-facts li:nth-child(2) i { color: var(--c-blue); }
-      .hero-facts li:nth-child(3) i { color: var(--c-violet); }
-      .hero-photo { position: relative; max-width: 420px; justify-self: center; width: 100%; }
-      @media (min-width: 900px) { .hero-photo { justify-self: end; } }
-      .hero-photo img {
-        width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
-        border-radius: 28px; border: 1px solid var(--border); background: var(--surface);
-        box-shadow: 0 30px 70px -30px rgba(24, 24, 27, 0.35);
-      }
-      .hero-socials { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
-        background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-        border: 1px solid var(--border); }
-      .hero-socials a { width: 36px; height: 36px; }
-
-      /* Hero entrance: plays once, after the loader lifts */
-      .js [data-enter] { opacity: 0; transform: translateY(8px); }
-      .is-ready [data-enter] { animation: enter 500ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
-      @keyframes enter { to { opacity: 1; transform: none; } }
-
-      /* ── Projects ─────────────────────────────── */
-      .filters { margin-top: 28px; }
-      .project-grid { margin-top: 28px; display: grid; gap: 20px; }
-      @media (min-width: 768px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      .project-card.featured { display: flex; flex-direction: column; overflow: hidden; transition: border-color 200ms ease, transform 300ms var(--ease-out); }
-      .shot { margin: 8px 8px 0; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); aspect-ratio: 16 / 10; }
-      .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 400ms var(--ease-out); }
-      @media (hover: hover) and (pointer: fine) {
-        .project-card.featured:hover, .project-card.compact:hover {
-          border-color: var(--accent);
-        }
-        .project-card.featured:hover { transform: translateY(-2px); }
-        .project-card.featured:hover .shot img { transform: scale(1.02); }
-      }
-      .project-card.featured.wide { grid-column: 1 / -1; }
-      .project-card.featured.wide .shot { aspect-ratio: 1440 / 557; }
-      .project-card.featured.wide .shot img { object-position: center; }
-      @media (min-width: 768px) { .project-card.featured.wide .desc { max-width: 46rem; } }
-      .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .card-top h3 { font-size: 1.1875rem; font-weight: 600; }
-      .card-body .desc { margin-top: 8px; color: var(--muted); font-size: 15px; }
-      .card-body .chips { margin-top: 16px; }
-      .card-links { margin-top: auto; padding-top: 20px; display: flex; gap: 20px; font-size: 15px; }
-      .more-head { margin-top: 56px; font-size: 1.125rem; font-weight: 600; }
-      .project-rows { margin-top: 16px; display: grid; gap: 12px; }
-      .project-card.compact { padding: 20px 22px; display: grid; gap: 12px; }
-      @media (min-width: 768px) {
-        .project-card.compact { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto; gap: 24px; align-items: start; }
-      }
-      .project-card.compact h3 { font-size: 1.0625rem; font-weight: 600; }
-      .project-card.compact .tag { margin-top: 8px; display: inline-block; }
-      .project-card.compact .desc { color: var(--muted); font-size: 15px; }
-      .project-card.compact .chips { margin-top: 12px; }
-      .all-link { margin-top: 32px; }
-
-      /* ── Experience ───────────────────────────── */
-      .exp-grid { margin-top: 36px; display: grid; gap: 24px; align-items: start; }
-      @media (min-width: 1024px) { .exp-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; } }
-      .jobs { display: grid; gap: 12px; }
-      .job { overflow: hidden; }
-      .job summary {
-        list-style: none; cursor: pointer; padding: 20px 22px;
-        display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 14px; align-items: center;
-        transition: background-color 200ms ease;
-      }
-      .job-icon { grid-row: 1 / span 2; grid-column: 1; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-      .job summary::-webkit-details-marker { display: none; }
-      @media (hover: hover) and (pointer: fine) { .job summary:hover { background: color-mix(in srgb, var(--surface) 50%, transparent); } }
-      .job-role { grid-column: 2; font-weight: 600; font-size: 1.0625rem; }
-      .job-place { grid-column: 2; color: var(--muted); font-size: 15px; }
-      .job-date {
-        grid-row: 1 / span 2; grid-column: 3; display: inline-flex; align-items: center; gap: 10px;
-        font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
-      }
-      .job-date::after {
-        content: "\ea4e"; font-family: remixicon; font-size: 18px; color: var(--muted);
-        transition: transform 250ms var(--ease-out);
-      }
-      .job[open] .job-date::after { transform: rotate(180deg); }
-      @media (max-width: 639px) {
-        .job-date { grid-row: 3; grid-column: 2; }
-        .job summary { grid-template-columns: auto minmax(0, 1fr); }
-      }
-      .job::details-content { block-size: 0; overflow: hidden; transition: block-size 280ms var(--ease-out), content-visibility 280ms allow-discrete; }
-      .job[open]::details-content { block-size: auto; }
-      .job-panel { padding: 0 22px 22px 76px; font-size: 15px; }
-      @media (max-width: 639px) { .job-panel { padding-left: 22px; } }
-      .job-panel > p { color: var(--muted); }
-      .job-panel ul { margin-top: 12px; display: grid; gap: 8px; }
-      .job-panel ul li { position: relative; padding-left: 18px; }
-      .job-panel ul li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 999px; background: var(--c, var(--accent)); }
-      .job-panel ul.chips { display: flex; gap: 6px; margin-top: 16px; }
-      .job-panel ul.chips li { padding-left: 10px; }
-      .job-panel ul.chips li::before { content: none; }
-      .resume-card {
-        padding: 24px; position: sticky; top: calc(var(--header-h) + 24px);
-        background: color-mix(in srgb, var(--accent) 7%, var(--card));
-      }
-      .resume-card h3 { font-size: 1.125rem; font-weight: 600; }
-      .resume-card p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-      .resume-card .seg { margin-top: 18px; }
-      .resume-card .btn { margin-top: 14px; width: 100%; }
-
-      /* ── About + Skills ───────────────────────── */
-      .about-grid { margin-top: 36px; display: grid; gap: 24px; align-items: start; }
-      @media (min-width: 1024px) { .about-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; } }
-      .about-text p { font-size: 1.0625rem; color: var(--muted); }
-      .about-text p:first-child { font-size: 1.25rem; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
-      .about-text p + p { margin-top: 16px; }
-      .facts { padding: 8px 22px; }
-      .facts > div { padding: 14px 0; display: grid; gap: 2px; }
-      .facts > div + div { border-top: 1px solid var(--border); }
-      .facts dt { font-size: 13px; color: var(--muted); }
-      .facts dd { font-size: 15px; font-weight: 500; }
-      .skills-head { margin-top: 72px; font-size: 1.375rem; font-weight: 600; }
-      .skill-groups { margin-top: 20px; display: grid; gap: 16px; }
-      @media (min-width: 640px) { .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (min-width: 1024px) { .skill-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } .skill-group.wide { grid-column: span 2; } }
-      .skill-group { padding: 20px 22px; }
-      .skill-group h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-      .group-icon { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-      .skill-group .chips { margin-top: 12px; }
-
-      /* ── Contact ──────────────────────────────── */
-      .contact-grid { margin-top: 36px; display: grid; gap: 20px; align-items: start; }
-      @media (min-width: 1024px) { .contact-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
-      .contact-side { display: grid; gap: 20px; }
-      .form-card { padding: clamp(20px, 3vw, 28px); }
-      .form-card h3, .info-card h3 { font-size: 1.125rem; font-weight: 600; }
-      .form-stack { margin-top: 20px; display: grid; gap: 16px; }
-      .form-row { display: grid; gap: 16px; }
-      @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
-      .field-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
-      .form-input {
-        width: 100%; height: 44px; padding: 0 14px;
-        border: 1px solid var(--border-strong); border-radius: var(--r-md);
-        font-size: 16px; color: var(--ink); background: var(--bg);
-        outline: none; transition: border-color 200ms ease, box-shadow 200ms ease;
-      }
-      textarea.form-input { height: auto; padding: 12px 14px; }
-      .form-input::placeholder { color: var(--muted); opacity: 0.75; }
-      .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-      .dark .form-input { color-scheme: dark; }
-      .form-response { margin-top: 12px; font-size: 14px; font-weight: 500; color: #15803d; }
-      .dark .form-response { color: #4ade80; }
-      .form-response.is-error { color: #dc2626; }
-      .dark .form-response.is-error { color: #f87171; }
-      .custom-checkbox {
-        appearance: none; -webkit-appearance: none; width: 18px; height: 18px; flex-shrink: 0;
-        border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--bg);
-        cursor: pointer; position: relative; transition: border-color 150ms ease, background-color 150ms ease;
-      }
-      .custom-checkbox:checked { background: var(--accent); border-color: var(--accent); }
-      .custom-checkbox:checked::after {
-        content: ""; position: absolute; left: 4.5px; top: 1.5px; width: 5px; height: 9px;
-        border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
-      }
-      .info-card { padding: clamp(20px, 3vw, 28px); }
-      .info-list { margin-top: 16px; display: grid; gap: 14px; }
-      .info-list > div { display: flex; gap: 12px; align-items: flex-start; }
-      .info-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-      .info-list dt { font-size: 13px; color: var(--muted); }
-      .info-list dd { font-size: 15px; font-weight: 500; }
-      .info-list a { transition: color 200ms ease; }
-      @media (hover: hover) and (pointer: fine) { .info-list a:hover { color: var(--accent); } }
-
-      /* ── Footer ───────────────────────────────── */
-      .footer { position: relative; padding-block: 48px 32px; }
-      .footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--border); }
-      .footer-grid { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      @media (min-width: 900px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-      .footer-brand { grid-column: 1 / -1; }
-      @media (min-width: 900px) { .footer-brand { grid-column: auto; } }
-      .footer-brand p { margin-top: 10px; color: var(--muted); font-size: 14px; max-width: 22rem; }
-      .footer h2 { font-size: 13px; font-weight: 500; color: var(--muted); }
-      .footer ul { margin-top: 12px; display: grid; gap: 8px; font-size: 14px; }
-      .footer ul a { transition: color 200ms ease; }
-      @media (hover: hover) and (pointer: fine) { .footer ul a:hover { color: var(--accent); } }
-      .footer-base { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
-
-      /* ── Back to top ──────────────────────────── */
-      #back-to-top {
-        position: fixed; z-index: 40; width: 44px; height: 44px; border-radius: 999px;
-        right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-        display: flex; align-items: center; justify-content: center;
-        background: var(--card); color: var(--ink); border: 1px solid var(--border-strong);
-        box-shadow: 0 8px 24px -10px rgba(24, 24, 27, 0.3);
-        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms;
-      }
-      #back-to-top.opacity-0 { transform: translateY(8px); }
-      #back-to-top:active { transform: scale(0.94); }
-
-      /* ── Scroll reveal: once, gentle, staggered ── */
-      .js [data-reveal] {
-        opacity: 0; transform: translateY(12px);
-        transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
-        transition-delay: calc(var(--i, 0) * 60ms);
-      }
-      .js [data-reveal].visible { opacity: 1; transform: none; }
-      /* once revealed, cards drop the stagger delay so hover feels instant */
-      .js .project-card.featured[data-reveal].visible { transition: opacity 500ms var(--ease-out), border-color 200ms ease, transform 300ms var(--ease-out); transition-delay: 0ms; }
-
-      /* ── Reduced motion: keep fades, drop movement ── */
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .js [data-reveal], .js [data-enter] { transform: none !important; }
-        .is-ready [data-enter] { animation: fade 300ms ease forwards; }
-        @keyframes fade { to { opacity: 1; } }
-        .popover { transform: none !important; }
-        .project-card.featured:hover, .project-card.featured:hover .shot img { transform: none !important; }
-      }
-    </style>
+    <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/noto-sans-tc-name.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="modulepreload" href="js/main.js" />
+    <script>document.documentElement.classList.add("js");</script>
   </head>
 
   <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-    <!-- ═══════════ PAGE LOADER ═══════════ -->
-    <div id="page-loader" aria-hidden="true">
-      <div class="loader-ring"></div>
+    <!-- Icons (Remix Icon), used through <use> -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 19H21V21H3V19ZM13 13.1716L19.0711 7.1005L20.4853 8.51472L12 17L3.51472 8.51472L4.92893 7.1005L11 13.1716V2H13V13.1716Z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.8995L16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995ZM12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 15C9.79086 15 8 13.2091 8 11C8 8.79086 9.79086 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15Z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z" /></symbol>
+      <symbol id="i-spin" viewBox="0 0 24 24"><path d="M18.364 5.63604L16.9497 7.05025C15.683 5.7835 13.933 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12H21C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C14.4853 3 16.7353 4.00736 18.364 5.63604Z" /></symbol>
+      <symbol id="i-lang" viewBox="0 0 24 24"><path d="M18.5 10L22.9 21H20.745L19.544 18H15.454L14.255 21H12.101L16.5 10H18.5ZM10 2V4H16V6L14.0322 6.0006C13.2425 8.36616 11.9988 10.5057 10.4115 12.301C11.1344 12.9457 11.917 13.5176 12.7475 14.0079L11.9969 15.8855C10.9237 15.2781 9.91944 14.5524 8.99961 13.7249C7.21403 15.332 5.10914 16.5553 2.79891 17.2734L2.26257 15.3442C4.2385 14.7203 6.04543 13.6737 7.59042 12.3021C6.46277 11.0281 5.50873 9.57985 4.76742 8.00028L7.00684 8.00037C7.57018 9.03885 8.23979 10.0033 8.99967 10.877C10.2283 9.46508 11.2205 7.81616 11.9095 6.00101L2 6V4H8V2H10ZM17.5 12.8852L16.253 16H18.745L17.5 12.8852Z" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.25361 18.4944L7.97834 18.917C9.18909 19.623 10.5651 20 12.001 20C16.4193 20 20.001 16.4183 20.001 12C20.001 7.58172 16.4193 4 12.001 4C7.5827 4 4.00098 7.58172 4.00098 12C4.00098 13.4363 4.37821 14.8128 5.08466 16.0238L5.50704 16.7478L4.85355 19.1494L7.25361 18.4944ZM2.00516 22L3.35712 17.0315C2.49494 15.5536 2.00098 13.8345 2.00098 12C2.00098 6.47715 6.47813 2 12.001 2C17.5238 2 22.001 6.47715 22.001 12C22.001 17.5228 17.5238 22 12.001 22C10.1671 22 8.44851 21.5064 6.97086 20.6447L2.00516 22ZM8.39232 7.30833C8.5262 7.29892 8.66053 7.29748 8.79459 7.30402C8.84875 7.30758 8.90265 7.31384 8.95659 7.32007C9.11585 7.33846 9.29098 7.43545 9.34986 7.56894C9.64818 8.24536 9.93764 8.92565 10.2182 9.60963C10.2801 9.76062 10.2428 9.95633 10.125 10.1457C10.0652 10.2428 9.97128 10.379 9.86248 10.5183C9.74939 10.663 9.50599 10.9291 9.50599 10.9291C9.50599 10.9291 9.40738 11.0473 9.44455 11.1944C9.45903 11.25 9.50521 11.331 9.54708 11.3991C9.57027 11.4368 9.5918 11.4705 9.60577 11.4938C9.86169 11.9211 10.2057 12.3543 10.6259 12.7616C10.7463 12.8783 10.8631 12.9974 10.9887 13.108C11.457 13.5209 11.9868 13.8583 12.559 14.1082L12.5641 14.1105C12.6486 14.1469 12.692 14.1668 12.8157 14.2193C12.8781 14.2457 12.9419 14.2685 13.0074 14.2858C13.0311 14.292 13.0554 14.2955 13.0798 14.2972C13.2415 14.3069 13.335 14.2032 13.3749 14.1555C14.0984 13.279 14.1646 13.2218 14.1696 13.2222V13.2238C14.2647 13.1236 14.4142 13.0888 14.5476 13.097C14.6085 13.1007 14.6691 13.1124 14.7245 13.1377C15.2563 13.3803 16.1258 13.7587 16.1258 13.7587L16.7073 14.0201C16.8047 14.0671 16.8936 14.1778 16.8979 14.2854C16.9005 14.3523 16.9077 14.4603 16.8838 14.6579C16.8525 14.9166 16.7738 15.2281 16.6956 15.3913C16.6406 15.5058 16.5694 15.6074 16.4866 15.6934C16.3743 15.81 16.2909 15.8808 16.1559 15.9814C16.0737 16.0426 16.0311 16.0714 16.0311 16.0714C15.8922 16.159 15.8139 16.2028 15.6484 16.2909C15.391 16.428 15.1066 16.5068 14.8153 16.5218C14.6296 16.5313 14.4444 16.5447 14.2589 16.5347C14.2507 16.5342 13.6907 16.4482 13.6907 16.4482C12.2688 16.0742 10.9538 15.3736 9.85034 14.402C9.62473 14.2034 9.4155 13.9885 9.20194 13.7759C8.31288 12.8908 7.63982 11.9364 7.23169 11.0336C7.03043 10.5884 6.90299 10.1116 6.90098 9.62098C6.89729 9.01405 7.09599 8.4232 7.46569 7.94186C7.53857 7.84697 7.60774 7.74855 7.72709 7.63586C7.85348 7.51651 7.93392 7.45244 8.02057 7.40811C8.13607 7.34902 8.26293 7.31742 8.39232 7.30833Z" /></symbol>
+      <symbol id="i-line" viewBox="0 0 24 24"><path d="M18.6635 10.8404C18.6635 11.1279 18.4293 11.3654 18.1385 11.3654H16.676V12.3029H18.1385C18.4293 12.3029 18.6635 12.5387 18.6635 12.8279C18.6635 13.1145 18.4293 13.352 18.1385 13.352H16.1501C15.8626 13.352 15.6276 13.1145 15.6276 12.8279V8.85202C15.6276 8.56452 15.8626 8.32702 16.1526 8.32702H18.141C18.4293 8.32702 18.6635 8.56452 18.6635 8.85202C18.6635 9.14286 18.4293 9.37702 18.1385 9.37702H16.676V10.3145H18.1385C18.4293 10.3145 18.6635 10.552 18.6635 10.8404ZM14.566 13.3245C14.5126 13.342 14.4551 13.3504 14.4001 13.3504C14.2243 13.3504 14.0743 13.2754 13.9751 13.142L11.9393 10.3779V12.8279C11.9393 13.1145 11.7068 13.352 11.4135 13.352C11.1251 13.352 10.8918 13.1145 10.8918 12.8279V8.85202C10.8918 8.62702 11.036 8.42702 11.2501 8.35619C11.3001 8.33702 11.3635 8.32869 11.4118 8.32869C11.5743 8.32869 11.7243 8.41536 11.8243 8.54036L13.876 11.3154V8.85202C13.876 8.56452 14.111 8.32702 14.401 8.32702C14.6885 8.32702 14.926 8.56452 14.926 8.85202V12.8279C14.926 13.0529 14.781 13.2529 14.566 13.3245ZM9.61598 13.352C9.32848 13.352 9.09348 13.1145 9.09348 12.8279V8.85202C9.09348 8.56452 9.32848 8.32702 9.61848 8.32702C9.90681 8.32702 10.1418 8.56452 10.1418 8.85202V12.8279C10.1418 13.1145 9.90681 13.352 9.61598 13.352ZM8.08681 13.352H6.09848C5.81098 13.352 5.57348 13.1145 5.57348 12.8279V8.85202C5.57348 8.56452 5.81098 8.32702 6.09848 8.32702C6.38848 8.32702 6.62348 8.56452 6.62348 8.85202V12.3029H8.08681C8.37681 12.3029 8.61098 12.5387 8.61098 12.8279C8.61098 13.1145 8.37598 13.352 8.08681 13.352ZM12.001 2.57202C6.48848 2.57202 2.00098 6.21452 2.00098 10.6904C2.00098 14.6995 5.55931 18.0587 10.3635 18.697C10.6893 18.7654 11.1326 18.912 11.2451 19.1887C11.3451 19.4395 11.311 19.827 11.2768 20.0887L11.1401 20.9387C11.1026 21.1895 10.9401 21.927 12.0143 21.4762C13.0901 21.027 17.7776 18.0779 19.8776 15.6637C21.3143 14.0895 22.001 12.477 22.001 10.6904C22.001 6.21452 17.5135 2.57202 12.001 2.57202Z" /></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z" /></symbol>
+    </svg>
+
+    <!-- 3D scene. Decorative: everything it says is also in the text. -->
+    <div class="stage" id="stage" aria-hidden="true">
+      <noscript>
+        <picture>
+          <source media="(max-width: 1080px)" srcset="Images/hero-still-tall.webp" />
+          <img src="Images/hero-still-wide.webp" alt="" />
+        </picture>
+      </noscript>
     </div>
 
     <!-- ═══════════ HEADER ═══════════ -->
-    <header id="site-header" class="site-header">
-      <div class="container header-inner">
-        <a href="#home" class="brand" aria-label="Maximilliano Felix"><img src="Images/maximilliano-felix-portrait.webp" alt="" width="28" height="28" /><span class="brand-name">Maximilliano Felix</span></a>
-
-        <nav class="nav" aria-label="주 메뉴">
-          <a href="#projects" class="nav-link" data-section="projects">프로젝트</a>
-          <a href="#experience" class="nav-link" data-section="experience">경력</a>
-          <a href="#about" class="nav-link" data-section="about">소개</a>
-          <a href="#contact" class="nav-link" data-section="contact">연락처</a>
-        </nav>
-
-        <div class="header-actions">
-          <div class="relative" id="lang-dropdown">
-            <button id="lang-dropdown-btn" type="button" class="icon-btn lang-btn" aria-label="언어 변경" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown-menu">
-              <i class="ri-translate-2" aria-hidden="true"></i> KO <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
-            </button>
-            <div id="lang-dropdown-menu" class="lang-menu popover" data-open="false">
-              <a href="index.html" class="lang-option" lang="en">English</a>
-              <a href="index-zh.html" class="lang-option" lang="zh-Hant">中文</a>
-              <a href="index-id.html" class="lang-option" lang="id">Indonesia</a>
-              <a href="index-ja.html" class="lang-option" lang="ja">日本語</a>
-              <a href="index-ko.html" class="lang-option" lang="ko" aria-current="page">한국어</a>
-            </div>
-          </div>
-
-          <label class="icon-btn theme-toggle">
-            <input type="checkbox" id="theme-toggle" aria-label="다크 모드 전환" />
-            <i class="ri-moon-line ri-lg" aria-hidden="true"></i><i class="ri-sun-line ri-lg" aria-hidden="true"></i>
-          </label>
-
-          <button id="mobile-menu-button" type="button" class="icon-btn" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="mobile-menu">
-            <i class="ri-menu-line ri-lg" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-menu" class="mobile-menu popover" data-open="false">
+    <header class="bar" id="bar">
+      <a class="brand" href="#home">Maximilliano Felix</a>
+      <nav class="nav" aria-label="주 메뉴">
         <a href="#projects">프로젝트</a>
         <a href="#experience">경력</a>
         <a href="#about">소개</a>
         <a href="#contact">연락처</a>
+      </nav>
+      <div class="bar-end">
+        <div class="menu-wrap" id="lang-dropdown">
+          <button type="button" class="bar-btn" id="lang-dropdown-btn" aria-label="언어 변경" aria-expanded="false" aria-controls="lang-dropdown-menu"><svg class="icon" aria-hidden="true"><use href="#i-lang" /></svg><span>KO</span></button>
+          <div class="popover" id="lang-dropdown-menu" data-open="false">
+            <a href="index.html" class="lang-option" lang="en">English</a>
+            <a href="index-zh.html" class="lang-option" lang="zh-Hant">中文</a>
+            <a href="index-id.html" class="lang-option" lang="id">Indonesia</a>
+            <a href="index-ja.html" class="lang-option" lang="ja">日本語</a>
+            <a href="index-ko.html" class="lang-option" lang="ko" aria-current="page">한국어</a>
+          </div>
+        </div>
+        <div class="menu-wrap menu-small">
+          <button type="button" class="bar-btn" id="mobile-menu-button" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+          <nav class="popover" id="mobile-menu" data-open="false" aria-label="주 메뉴">
+            <a href="#projects">프로젝트</a>
+            <a href="#experience">경력</a>
+            <a href="#about">소개</a>
+            <a href="#contact">연락처</a>
+          </nav>
+        </div>
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <!-- ═══════════ HERO ═══════════ -->
-      <section id="home" class="hero">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div>
-            <h1 class="hero-name" data-enter style="--i:0">Maximilliano <span class="accent-text">Felix <span class="hero-cjk" lang="zh-Hant">傅忠明</span></span></h1>
-            <p class="hero-tag" data-enter style="--i:1">컴퓨터공학 전공생 · 웹 개발자</p>
-            <p class="hero-line" data-enter style="--i:2">저는 Maximilliano Felix(傅忠明)입니다. 인도네시아 출신으로 대만 타이중 Asia University에서 정보공학을 전공합니다. 웹 앱, 모바일 앱, 데이터 사이언스 프로젝트를 만들고 인도네시아어, 영어, 중국어로 일합니다.</p>
-            <div class="hero-actions" data-enter style="--i:4">
-              <a href="#projects" class="btn btn-primary">프로젝트 보기 <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
-              <a href="#contact" class="btn btn-secondary">연락하기</a>
-            </div>
-            <ul class="hero-facts" data-enter style="--i:5">
-              <li><i class="ri-map-pin-line" aria-hidden="true"></i>대만 타이중</li>
-              <li><i class="ri-graduation-cap-line" aria-hidden="true"></i>Asia University, 2027년 졸업 예정</li>
-              <li><i class="ri-translate-2" aria-hidden="true"></i>인도네시아어, 영어, 중국어</li>
-            </ul>
-          </div>
-
-          <div class="hero-photo" data-enter style="--i:2">
-            <img src="Images/maximilliano-felix-portrait.webp" alt="타이중에서 공부하는 정보공학 전공생이자 웹 개발자 Maximilliano Felix의 사진" width="591" height="767" fetchpriority="high" />
-            <div class="hero-socials">
-              <a href="https://github.com/FullyMed" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
-              <a href="https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn"><i class="ri-linkedin-box-fill" aria-hidden="true"></i></a>
-              <a href="https://wa.me/886987007213" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
-              <a href="https://line.me/ti/p/~zhongm1ng" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LINE"><i class="ri-line-fill" aria-hidden="true"></i></a>
-              <a href="https://www.instagram.com/max_pelik/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a>
-            </div>
+      <section class="hero" id="home">
+        <div class="hero-text">
+          <h1 id="headline"><span data-scramble>Maximilliano</span> <span class="line"><span data-scramble>Felix</span> <span class="han" lang="zh-Hant" data-scramble>傅忠明</span></span></h1>
+          <p class="role">컴퓨터공학 전공생 · 웹 개발자</p>
+          <p class="lead">저는 Maximilliano Felix(傅忠明)입니다. 인도네시아 출신으로 대만 타이중 Asia University에서 정보공학을 전공합니다. 웹 앱, 모바일 앱, 데이터 사이언스 프로젝트를 만들고 인도네시아어, 영어, 중국어로 일합니다.</p>
+          <div class="actions">
+            <a class="btn btn-main" data-magnetic href="#contact"><span>연락하기</span></a>
+            <a class="btn btn-glass" data-magnetic href="Maximilliano%20Felix_CV.pdf" download="Maximilliano Felix_CV.pdf"><span>이력서 다운로드</span></a>
           </div>
         </div>
+        <p class="caption">제 중국어 이름의 마지막 글자 <span class="han-text" lang="zh-Hant">明</span>은 밝다는 뜻입니다. 해를 뜻하는 <span class="han-text" lang="zh-Hant">日</span>과 달을 뜻하는 <span class="han-text" lang="zh-Hant">月</span>을 나란히 써서 만듭니다.</p>
       </section>
 
       <!-- ═══════════ PROJECTS ═══════════ -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <h2>프로젝트</h2>
+      <section class="work" id="projects" aria-labelledby="projects-title">
+        <div class="head">
+          <div>
+            <h2 id="projects-title">프로젝트</h2>
             <p>4개는 라이브 데모가 있고, 7개 모두 코드는 GitHub에 있습니다.</p>
           </div>
-
-          <div class="filters seg" role="group" aria-label="프로젝트 필터" data-reveal style="--i:1">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">전체</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">웹 개발</button>
-            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">앱 개발</button>
-            <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">데이터 사이언스</button>
+          <div class="seg" id="filters" role="group" aria-label="프로젝트 필터">
+            <button type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" data-filter="web" aria-pressed="false">웹 개발</button>
+            <button type="button" data-filter="mobile" aria-pressed="false">앱 개발</button>
+            <button type="button" data-filter="data" aria-pressed="false">데이터 사이언스</button>
           </div>
-
-          <div class="project-grid" data-filter-group>
-            <!-- BoardGames Analyzer -->
-            <article id="p-boardgames" class="project-card featured card" data-category="data" data-reveal>
-              <div class="shot"><img src="Images/projects/boardgames-analyzer-recommender.webp" srcset="Images/projects/boardgames-analyzer-recommender-720w.webp 720w, Images/projects/boardgames-analyzer-recommender.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="추천과 데이터 차트로 이동할 수 있는 BoardGames Analyzer 첫 화면" width="1440" height="900" loading="lazy" /></div>
-              <div class="card-body">
-                <div class="card-top"><h3>BoardGames Analyzer</h3><span class="tag tag-data">데이터</span></div>
-                <p class="desc">세 가지 모드로 보드게임을 추천하는 시스템입니다. TF-IDF, MiniLM 임베딩, DistilBERT 감성 분석을 결합하고, 추천 이유도 함께 보여 주며, Streamlit 대시보드로 실행됩니다.</p>
-                <ul class="chips"><li>Python</li><li>Streamlit</li><li>scikit-learn</li><li>HuggingFace</li></ul>
-                <div class="card-links">
-                  <a href="https://boardgamediscovery.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-link">라이브 데모 <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                  <a href="https://github.com/FullyMed/My_Projects/tree/main/Data_Science/BoardGames_Analyzer" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Talent_AI -->
-            <article id="p-talent" class="project-card featured card" data-category="data" data-reveal style="--i:1">
-              <div class="shot"><img src="Images/projects/talent-ai-resume-screening.webp" srcset="Images/projects/talent-ai-resume-screening-720w.webp 720w, Images/projects/talent-ai-resume-screening.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="채용 공고에 맞는 지원자를 찾는 Talent_AI 첫 화면" width="1440" height="900" loading="lazy" /></div>
-              <div class="card-body">
-                <div class="card-top"><h3>Talent_AI</h3><span class="tag tag-data">데이터</span></div>
-                <p class="desc">이력서를 구조화된 지원자 데이터로 바꾸고, 시맨틱 검색으로 채용 공고에 맞춰 지원자 순위를 매깁니다. 개인정보 익명화, OpenAI가 생성한 분석, 채용 담당자용 Streamlit 대시보드를 갖추고 있습니다.</p>
-                <ul class="chips"><li>Python</li><li>spaCy</li><li>FAISS</li><li>OpenAI</li></ul>
-                <div class="card-links">
-                  <a href="https://my-projects-zeta-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">라이브 데모 <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                  <a href="https://github.com/FullyMed/My_Projects/tree/main/Data_Science/Talent_AI" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- JourneySet -->
-            <article id="p-journeyset" class="project-card featured card" data-category="web" data-reveal>
-              <div class="shot"><img src="Images/projects/journeyset-weekly-planner.webp" srcset="Images/projects/journeyset-weekly-planner-720w.webp 720w, Images/projects/journeyset-weekly-planner.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="한 주 계획과 목표 관리를 소개하는 JourneySet 첫 화면" width="1440" height="900" loading="lazy" /></div>
-              <div class="card-body">
-                <div class="card-top"><h3>JourneySet</h3><span class="tag tag-web">Web</span></div>
-                <p class="desc">목표 트래커와 일정 캘린더가 있는 주간 플래너입니다. 데이터는 Supabase에 저장하고, 연결이 끊기면 localStorage로 전환합니다.</p>
-                <ul class="chips"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li></ul>
-                <div class="card-links">
-                  <a href="https://journeyset.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">라이브 데모 <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                  <a href="https://github.com/FullyMed/My_Projects/tree/main/Website/JourneySet" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- PX Mart Finder -->
-            <article id="p-pxmart" class="project-card featured card" data-category="web" data-reveal style="--i:1">
-              <div class="shot"><img src="Images/projects/px-mart-finder-product-search.webp" srcset="Images/projects/px-mart-finder-product-search-720w.webp 720w, Images/projects/px-mart-finder-product-search.webp 1440w" sizes="(min-width: 1280px) 590px, (min-width: 768px) 46vw, calc(100vw - 58px)" alt="상품 검색창과 카테고리 목록이 있는 PX Mart Finder 첫 화면" width="1440" height="900" loading="lazy" /></div>
-              <div class="card-body">
-                <div class="card-top"><h3>PX Mart Finder</h3><span class="tag tag-web">Web</span></div>
-                <p class="desc">대만 PX Mart(全聯) 한 지점에서 상품을 찾는 프로토타입입니다. 동의어를 지원하는 퍼지 검색, 상품별 통로와 진열대 위치, 휴대폰에서도 쓸 수 있는 2개 언어 화면을 제공합니다.</p>
-                <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Fuse.js</li></ul>
-                <div class="card-links">
-                  <a href="https://px-mart-finder.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-link">라이브 데모 <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                  <a href="https://github.com/FullyMed/My_Projects/tree/main/Website/PX_Mart_Finder" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Three Frogs (wide: its screenshot is a 2.6:1 banner) -->
-            <article id="p-frogs" class="project-card featured wide card" data-category="web" data-reveal>
-              <div class="shot"><img src="Images/projects/three-frogs-board-game-cafe.webp" srcset="Images/projects/three-frogs-board-game-cafe-720w.webp 720w, Images/projects/three-frogs-board-game-cafe.webp 1440w" sizes="(min-width: 1280px) 1200px, calc(100vw - 58px)" alt="테이블 예약과 게임 보기 버튼이 있는 보드게임 카페 Three Frogs 첫 화면" width="1440" height="557" loading="lazy" /></div>
-              <div class="card-body">
-                <div class="card-top"><h3>Three Frogs</h3><span class="tag tag-web">Web</span></div>
-                <p class="desc">수라바야에 있는 보드게임 카페를 위해 만든 웹사이트입니다. 고객은 약 218종의 보드게임을 둘러보고, 계정을 만들고, 테이블을 예약할 수 있으며, 예약 가능 시간과 취소 제한은 서버에서 관리합니다.</p>
-                <ul class="chips"><li>PHP</li><li>MySQL</li><li>jQuery</li></ul>
-                <div class="card-links">
-                  <a href="https://github.com/FullyMed/My_Projects/tree/main/Website/Three%20Frogs" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div data-filter-group>
-            <h3 class="more-head" data-reveal>다른 프로젝트</h3>
-            <div class="project-rows">
-              <!-- Taiwan Fare Finder -->
-              <article id="p-fare" class="project-card compact card" data-category="mobile" data-reveal>
-                <div><h3>Taiwan Fare Finder</h3><span class="tag tag-mobile">모바일</span></div>
-                <div>
-                  <p class="desc">TDX API의 실시간 데이터로 대만의 대중교통 요금(고속철도, TRA, MRT, 버스, YouBike)을 비교하는 Flutter 앱입니다. 오프라인 캐시와 다국어를 지원합니다.</p>
-                  <ul class="chips"><li>Flutter</li><li>Dart</li><li>TDX API</li></ul>
-                </div>
-                <a href="https://github.com/FullyMed/My_Projects/tree/main/App/Taiwan_Fare_Finder" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              </article>
-
-              <!-- Prambanan Batik -->
-              <article id="p-batik" class="project-card compact card" data-category="web" data-reveal style="--i:1">
-                <div><h3>Prambanan Batik</h3><span class="tag tag-web">Web</span></div>
-                <div>
-                  <p class="desc">인도네시아 바틱 상품 카탈로그 겸 리뷰 사이트입니다. 관리자 패널, CSV 일괄 가져오기, SEO용 sitemap과 robots.txt, 로그인 무차별 대입 공격 방지 기능이 있습니다.</p>
-                  <ul class="chips"><li>PHP</li><li>MySQL</li><li>Vanilla JS</li></ul>
-                </div>
-                <a href="https://github.com/FullyMed/My_Projects/tree/main/Website/Prambanan_Batik" target="_blank" rel="noopener noreferrer" class="text-link">GitHub <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-              </article>
-
+        </div>
+        <div class="work-grid">
+          <div class="work-list">
+            <div class="picks" id="picks" aria-labelledby="projects-title">
+              <button type="button" class="pick" data-pick="p-boardgames" data-category="data">BoardGames Analyzer</button>
+              <button type="button" class="pick" data-pick="p-talent" data-category="data">Talent_AI</button>
+              <button type="button" class="pick" data-pick="p-journeyset" data-category="web">JourneySet</button>
+              <button type="button" class="pick" data-pick="p-pxmart" data-category="web">PX Mart Finder</button>
+              <button type="button" class="pick" data-pick="p-frogs" data-category="web">Three Frogs</button>
+              <button type="button" class="pick" data-pick="p-fare" data-category="mobile">Taiwan Fare Finder</button>
+              <button type="button" class="pick" data-pick="p-batik" data-category="web">Prambanan Batik</button>
             </div>
+            <p class="all"><a class="link-out" href="https://github.com/FullyMed/My_Projects" target="_blank" rel="noopener noreferrer">GitHub에서 전체 보기 <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></p>
           </div>
+          <!-- The glass shape of the chosen project is drawn here -->
+          <div class="slot" data-slot="work" aria-hidden="true"></div>
+          <div class="work-detail">
+            <article id="p-boardgames" class="project panel" data-category="data">
+              <div class="shot"><img src="Images/projects/boardgames-analyzer-recommender.webp" srcset="Images/projects/boardgames-analyzer-recommender-720w.webp 720w, Images/projects/boardgames-analyzer-recommender.webp 1440w" sizes="(min-width: 1081px) 38vw, calc(100vw - 40px)" alt="추천과 데이터 차트로 이동할 수 있는 BoardGames Analyzer 첫 화면" width="1440" height="900" loading="lazy" /></div>
+              <div class="project-body">
+                <h3>BoardGames Analyzer <span class="kind">데이터</span></h3>
+                <p>세 가지 모드로 보드게임을 추천하는 시스템입니다. TF-IDF, MiniLM 임베딩, DistilBERT 감성 분석을 결합하고, 추천 이유도 함께 보여 주며, Streamlit 대시보드로 실행됩니다.</p>
+                <ul class="chips"><li>Python</li><li>Streamlit</li><li>scikit-learn</li><li>HuggingFace</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://boardgamediscovery.streamlit.app/" target="_blank" rel="noopener noreferrer">라이브 데모 <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Data_Science/BoardGames_Analyzer" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
 
-          <p class="all-link" data-reveal>
-            <a href="https://github.com/FullyMed/My_Projects" target="_blank" rel="noopener noreferrer" class="text-link">GitHub에서 전체 보기 <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-          </p>
+            <article id="p-talent" class="project panel" data-category="data">
+              <div class="shot"><img src="Images/projects/talent-ai-resume-screening.webp" srcset="Images/projects/talent-ai-resume-screening-720w.webp 720w, Images/projects/talent-ai-resume-screening.webp 1440w" sizes="(min-width: 1081px) 38vw, calc(100vw - 40px)" alt="채용 공고에 맞는 지원자를 찾는 Talent_AI 첫 화면" width="1440" height="900" loading="lazy" /></div>
+              <div class="project-body">
+                <h3>Talent_AI <span class="kind">데이터</span></h3>
+                <p>이력서를 구조화된 지원자 데이터로 바꾸고, 시맨틱 검색으로 채용 공고에 맞춰 지원자 순위를 매깁니다. 개인정보 익명화, OpenAI가 생성한 분석, 채용 담당자용 Streamlit 대시보드를 갖추고 있습니다.</p>
+                <ul class="chips"><li>Python</li><li>spaCy</li><li>FAISS</li><li>OpenAI</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://my-projects-zeta-three.vercel.app/" target="_blank" rel="noopener noreferrer">라이브 데모 <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Data_Science/Talent_AI" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article id="p-journeyset" class="project panel" data-category="web">
+              <div class="shot"><img src="Images/projects/journeyset-weekly-planner.webp" srcset="Images/projects/journeyset-weekly-planner-720w.webp 720w, Images/projects/journeyset-weekly-planner.webp 1440w" sizes="(min-width: 1081px) 38vw, calc(100vw - 40px)" alt="한 주 계획과 목표 관리를 소개하는 JourneySet 첫 화면" width="1440" height="900" loading="lazy" /></div>
+              <div class="project-body">
+                <h3>JourneySet <span class="kind">Web</span></h3>
+                <p>목표 트래커와 일정 캘린더가 있는 주간 플래너입니다. 데이터는 Supabase에 저장하고, 연결이 끊기면 localStorage로 전환합니다.</p>
+                <ul class="chips"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://journeyset.vercel.app/" target="_blank" rel="noopener noreferrer">라이브 데모 <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Website/JourneySet" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article id="p-pxmart" class="project panel" data-category="web">
+              <div class="shot"><img src="Images/projects/px-mart-finder-product-search.webp" srcset="Images/projects/px-mart-finder-product-search-720w.webp 720w, Images/projects/px-mart-finder-product-search.webp 1440w" sizes="(min-width: 1081px) 38vw, calc(100vw - 40px)" alt="상품 검색창과 카테고리 목록이 있는 PX Mart Finder 첫 화면" width="1440" height="900" loading="lazy" /></div>
+              <div class="project-body">
+                <h3>PX Mart Finder <span class="kind">Web</span></h3>
+                <p>대만 PX Mart(全聯) 한 지점에서 상품을 찾는 프로토타입입니다. 동의어를 지원하는 퍼지 검색, 상품별 통로와 진열대 위치, 휴대폰에서도 쓸 수 있는 2개 언어 화면을 제공합니다.</p>
+                <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Fuse.js</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://px-mart-finder.netlify.app/" target="_blank" rel="noopener noreferrer">라이브 데모 <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Website/PX_Mart_Finder" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article id="p-frogs" class="project panel" data-category="web">
+              <div class="shot"><img src="Images/projects/three-frogs-board-game-cafe.webp" srcset="Images/projects/three-frogs-board-game-cafe-720w.webp 720w, Images/projects/three-frogs-board-game-cafe.webp 1440w" sizes="(min-width: 1081px) 38vw, calc(100vw - 40px)" alt="테이블 예약과 게임 보기 버튼이 있는 보드게임 카페 Three Frogs 첫 화면" width="1440" height="557" loading="lazy" /></div>
+              <div class="project-body">
+                <h3>Three Frogs <span class="kind">Web</span></h3>
+                <p>수라바야에 있는 보드게임 카페를 위해 만든 웹사이트입니다. 고객은 약 218종의 보드게임을 둘러보고, 계정을 만들고, 테이블을 예약할 수 있으며, 예약 가능 시간과 취소 제한은 서버에서 관리합니다.</p>
+                <ul class="chips"><li>PHP</li><li>MySQL</li><li>jQuery</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Website/Three%20Frogs" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article id="p-fare" class="project panel" data-category="mobile">
+              <div class="project-body">
+                <h3>Taiwan Fare Finder <span class="kind">모바일</span></h3>
+                <p>TDX API의 실시간 데이터로 대만의 대중교통 요금(고속철도, TRA, MRT, 버스, YouBike)을 비교하는 Flutter 앱입니다. 오프라인 캐시와 다국어를 지원합니다.</p>
+                <ul class="chips"><li>Flutter</li><li>Dart</li><li>TDX API</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/App/Taiwan_Fare_Finder" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article id="p-batik" class="project panel" data-category="web">
+              <div class="project-body">
+                <h3>Prambanan Batik <span class="kind">Web</span></h3>
+                <p>인도네시아 바틱 상품 카탈로그 겸 리뷰 사이트입니다. 관리자 패널, CSV 일괄 가져오기, SEO용 sitemap과 robots.txt, 로그인 무차별 대입 공격 방지 기능이 있습니다.</p>
+                <ul class="chips"><li>PHP</li><li>MySQL</li><li>Vanilla JS</li></ul>
+                <div class="links">
+                  <a class="link-out" href="https://github.com/FullyMed/My_Projects/tree/main/Website/Prambanan_Batik" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <!-- ═══════════ EXPERIENCE ═══════════ -->
-      <section id="experience" class="section">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <h2>경력</h2>
-            <p>대만과 인도네시아에서 일한 경력을 최근 순으로 정리했습니다.</p>
-          </div>
-
-          <div class="exp-grid">
-            <div class="jobs">
-              <details class="job card" open data-reveal style="--c: var(--c-cyan)">
+      <section class="exp" id="experience" aria-labelledby="experience-title">
+        <div class="head">
+          <h2 id="experience-title">경력</h2>
+          <p>대만과 인도네시아에서 일한 경력을 최근 순으로 정리했습니다.</p>
+        </div>
+        <div class="exp-grid">
+          <div class="jobs panel">
+              <details class="job" open>
                 <summary>
-                  <span class="job-icon tint" aria-hidden="true"><i class="ri-presentation-line"></i></span>
                   <span class="job-role">영어 교육·운영 보조 인턴</span>
                   <span class="job-date">2026년 7월 ~ 8월</span>
                   <span class="job-place">Infinity Training Corporation, Taichung, Taiwan</span>
+                  <svg class="icon job-mark" aria-hidden="true"><use href="#i-down" /></svg>
                 </summary>
                 <div class="job-panel">
                   <p>타이중의 기업 영어 교육 회사에서 여름 인턴십을 했습니다. 새 학기 교재 준비와 대표의 사무 업무를 도왔습니다.</p>
-                  <ul>
+                  <ul class="points">
                     <li>새 학기 영어 교재, 워크시트, 수업 자료의 준비·입력·편집·정리 보조</li>
                     <li>대표의 일상 행정 업무 지원(서류 정리, 기록 업데이트, 일정 조율, 일반 사무 후속 처리)</li>
                     <li>교육 자료를 쉽게 찾을 수 있도록 디지털 강의 폴더, 교육 문서, 스프레드시트 정리</li>
@@ -891,34 +370,32 @@
                   <ul class="chips"><li>교재 준비</li><li>사무 행정</li><li>스프레드시트</li><li>영중 이중언어 지원</li></ul>
                 </div>
               </details>
-
-              <details class="job card" data-reveal style="--c: var(--c-amber); --i:1">
+              <details class="job">
                 <summary>
-                  <span class="job-icon tint" aria-hidden="true"><i class="ri-store-2-line"></i></span>
                   <span class="job-role">파트타임 직원</span>
                   <span class="job-date">2025년 5월 ~ 현재</span>
                   <span class="job-place">PX Mart (Wufeng), Taichung, Taiwan</span>
+                  <svg class="icon job-mark" aria-hidden="true"><use href="#i-down" /></svg>
                 </summary>
                 <div class="job-panel">
                   <p>우펑(霧峰)의 PX Mart 슈퍼마켓에서 배달 주문 처리와 상품 진열을 맡고 있습니다.</p>
-                  <ul>
+                  <ul class="points">
                     <li>FoodPanda, Uber Eats, PX Mart 앱 배달 주문 상품을 골라 포장</li>
                     <li>상품 진열과 재고 보충</li>
                   </ul>
                   <ul class="chips"><li>주문 처리</li><li>재고 관리</li><li>매장 운영</li></ul>
                 </div>
               </details>
-
-              <details class="job card" data-reveal style="--c: var(--c-blue); --i:2">
+              <details class="job">
                 <summary>
-                  <span class="job-icon tint" aria-hidden="true"><i class="ri-building-4-line"></i></span>
                   <span class="job-role">학생 조교</span>
                   <span class="job-date">2024년 5월 ~ 현재</span>
                   <span class="job-place">International College, Asia University</span>
+                  <svg class="icon job-mark" aria-hidden="true"><use href="#i-down" /></svg>
                 </summary>
                 <div class="job-panel">
                   <p>국제대학 사무실에서 행정과 번역을 맡고 있으며, 주로 유학생이 대만에서 생활하는 데 필요한 서류 처리를 돕습니다.</p>
-                  <ul>
+                  <ul class="points">
                     <li>유학생의 거류증(ARC)과 취업 허가 신청 지원</li>
                     <li>학업이나 행정 문제가 생기면 유학생과 학과 사이에서 연락 담당</li>
                     <li>교직원과 학생을 위해 중국어, 영어, 인도네시아어 간 번역</li>
@@ -927,34 +404,32 @@
                   <ul class="chips"><li>행정 지원</li><li>3개 언어 통번역</li><li>거류증·취업 허가</li><li>학생 서비스</li></ul>
                 </div>
               </details>
-
-              <details class="job card" data-reveal style="--c: var(--c-emerald); --i:3">
+              <details class="job">
                 <summary>
-                  <span class="job-icon tint" aria-hidden="true"><i class="ri-book-open-line"></i></span>
                   <span class="job-role">ELTA 영어 교육 보조교사</span>
                   <span class="job-date">2024년 4월 ~ 현재</span>
                   <span class="job-place">타이중 초등학교 / 중학교</span>
+                  <svg class="icon job-mark" aria-hidden="true"><use href="#i-down" /></svg>
                 </summary>
                 <div class="job-panel">
                   <p>타이중의 초등학교와 중학교에서 영어로 진행하는 수업을 지원합니다.</p>
-                  <ul>
+                  <ul class="points">
                     <li>초·중학생 대상 영어 수업에서 활동 기획 및 진행</li>
                     <li>농구와 보드게임으로 학생들에게 다른 나라와 문화 소개</li>
                   </ul>
                   <ul class="chips"><li>영어 교육</li><li>수업 진행</li><li>문화 교류 활동</li></ul>
                 </div>
               </details>
-
-              <details class="job card" data-reveal style="--c: var(--c-violet); --i:4">
+              <details class="job">
                 <summary>
-                  <span class="job-icon tint" aria-hidden="true"><i class="ri-gamepad-line"></i></span>
                   <span class="job-role">게임 마스터</span>
                   <span class="job-date">2023년 5월 ~ 8월</span>
                   <span class="job-place">3 Frogs, Surabaya, Indonesia</span>
+                  <svg class="icon job-mark" aria-hidden="true"><use href="#i-down" /></svg>
                 </summary>
                 <div class="job-panel">
                   <p>인도네시아 수라바야의 보드게임 카페에서 게임 안내와 계산을 맡았습니다.</p>
-                  <ul>
+                  <ul class="points">
                     <li>현지 손님과 관광객에게 인도네시아어와 영어로 보드게임 규칙 설명</li>
                     <li>카페의 많은 보드게임을 익혀 처음 하는 사람에게 단계별로 안내</li>
                     <li>계산대와 POS 시스템 담당</li>
@@ -962,131 +437,111 @@
                   <ul class="chips"><li>이중언어 커뮤니케이션</li><li>고객 응대</li><li>POS 운영</li></ul>
                 </div>
               </details>
-            </div>
-
-            <aside class="resume-card card" data-reveal style="--i:1">
-              <h3>이력서</h3>
-              <p>PDF, 영어 또는 중국어.</p>
-              <div id="resume-lang-toggle" class="seg" role="group" aria-label="이력서">
-                <button type="button" class="filter-btn active" data-lang="en" aria-pressed="true">English</button>
-                <button type="button" class="filter-btn" data-lang="zh" aria-pressed="false">中文</button>
-              </div>
-              <a id="resume-download" href="Maximilliano%20Felix_CV.pdf" download="Maximilliano Felix_CV.pdf" class="btn btn-primary">
-                <i class="ri-download-line" aria-hidden="true"></i> 이력서 다운로드
-              </a>
-            </aside>
           </div>
+          <aside class="resume panel" aria-labelledby="resume-title">
+            <h3 id="resume-title">이력서</h3>
+            <p>PDF, 영어 또는 중국어.</p>
+            <div class="seg" id="resume-lang-toggle" role="group" aria-label="이력서">
+              <button type="button" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+            </div>
+            <a class="btn btn-main" id="resume-download" href="Maximilliano%20Felix_CV.pdf" download="Maximilliano Felix_CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg><span>이력서 다운로드</span></a>
+          </aside>
         </div>
       </section>
 
       <!-- ═══════════ ABOUT ═══════════ -->
-      <section id="about" class="section">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <h2>소개</h2>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="head">
+          <h2 id="about-title">소개</h2>
+        </div>
+        <div class="about-grid">
+          <div class="portrait" data-slot="about">
+            <img src="Images/maximilliano-felix-portrait.webp" alt="타이중에서 공부하는 정보공학 전공생이자 웹 개발자 Maximilliano Felix의 사진" width="591" height="767" loading="lazy" />
           </div>
-          <div class="about-grid">
-            <div class="about-text">
-              <p data-reveal>대만 타이중의 Asia University에서 정보공학을 공부하고 있습니다. 인도네시아 출신이고, 지금까지 한 일은 대부분 인도네시아어, 영어, 중국어를 오가는 일이었습니다.</p>
-              <p data-reveal style="--i:1">학교에서는 국제대학 학생 조교로 일하며 영어와 중국어로 유학생들의 서류 처리를 돕습니다. ELTA 교육 조교로 현지 학교 수업도 지원하고, PX Mart에서 아르바이트도 하고 있습니다.</p>
-              <p data-reveal style="--i:2">시간이 날 때는 대만 교통 요금 검색 앱이나 보드게임 추천 시스템 같은 개인 앱을 만듭니다. 기술이나 교육 분야에서 일하고 계시다면 편하게 연락 주세요.</p>
-            </div>
-            <dl class="facts card" data-reveal style="--i:1">
-              <div><dt>거주지</dt><dd>대만 타이중</dd></div>
-              <div><dt>학력</dt><dd>정보공학 학사<br /><span class="muted">Asia University, 2027년 졸업 예정</span></dd></div>
-              <div><dt>언어</dt><dd>인도네시아어(모국어)<br />영어(고급)<br />중국어(기초)</dd></div>
-              <div><dt>관심사</dt><dd>인공지능, 투자 및 트레이딩, 교육</dd></div>
-            </dl>
+          <div class="about-text">
+            <p>대만 타이중의 Asia University에서 정보공학을 공부하고 있습니다. 인도네시아 출신이고, 지금까지 한 일은 대부분 인도네시아어, 영어, 중국어를 오가는 일이었습니다.</p>
+            <p>학교에서는 국제대학 학생 조교로 일하며 영어와 중국어로 유학생들의 서류 처리를 돕습니다. ELTA 교육 조교로 현지 학교 수업도 지원하고, PX Mart에서 아르바이트도 하고 있습니다.</p>
+            <p>시간이 날 때는 대만 교통 요금 검색 앱이나 보드게임 추천 시스템 같은 개인 앱을 만듭니다. 기술이나 교육 분야에서 일하고 계시다면 편하게 연락 주세요.</p>
           </div>
-
-          <div id="skills">
-            <h2 class="skills-head" data-reveal>기술</h2>
-            <div class="skill-groups">
-              <div class="skill-group wide card" data-reveal>
-                <h3><span class="group-icon tint" style="--c: var(--c-blue)" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>언어 및 프레임워크</h3>
-                <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>MySQL</li><li>React</li><li>Vue.js</li><li>Tailwind CSS</li><li>Flutter</li><li>Dart</li><li>C/C++</li></ul>
-              </div>
-              <div class="skill-group card" data-reveal style="--i:1">
-                <h3><span class="group-icon tint" style="--c: var(--c-violet)" aria-hidden="true"><i class="ri-database-2-line"></i></span>데이터·AI 도구</h3>
-                <ul class="chips"><li>Supabase</li><li>Streamlit</li><li>Jupyter</li><li>Kaggle</li></ul>
-              </div>
-              <div class="skill-group card" data-reveal style="--i:2">
-                <h3><span class="group-icon tint" style="--c: var(--c-cyan)" aria-hidden="true"><i class="ri-tools-line"></i></span>개발 도구 및 플랫폼</h3>
-                <ul class="chips"><li>GitHub</li><li>VS Code</li><li>AWS</li><li>Netlify</li></ul>
-              </div>
-              <div class="skill-group card" data-reveal>
-                <h3><span class="group-icon tint" style="--c: var(--c-emerald)" aria-hidden="true"><i class="ri-presentation-line"></i></span>교육·커뮤니케이션 역량</h3>
-                <ul class="chips"><li>문화 간 적응력</li><li>멘토링</li><li>3개 언어 커뮤니케이션</li><li>수업 진행</li><li>대중 연설</li></ul>
-              </div>
-              <div class="skill-group card" data-reveal style="--i:1">
-                <h3><span class="group-icon tint" style="--c: var(--c-pink)" aria-hidden="true"><i class="ri-team-line"></i></span>소프트 스킬</h3>
-                <ul class="chips"><li>시간 관리</li><li>프로젝트 관리</li><li>문제 해결</li><li>팀 리더십</li></ul>
-              </div>
-            </div>
-          </div>
+          <dl class="facts panel">
+            <div><dt>거주지</dt><dd>대만 타이중</dd></div>
+            <div><dt>학력</dt><dd>정보공학 학사<br /><span class="soft">Asia University, 2027년 졸업 예정</span></dd></div>
+            <div><dt>언어</dt><dd>인도네시아어(모국어)<br />영어(고급)<br />중국어(기초)</dd></div>
+            <div><dt>관심사</dt><dd>인공지능, 투자 및 트레이딩, 교육</dd></div>
+          </dl>
+        </div>
+        <div class="skills" id="skills">
+          <h2>기술</h2>
+          <dl>
+            <div><dt>언어 및 프레임워크</dt><dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>MySQL</li><li>React</li><li>Vue.js</li><li>Tailwind CSS</li><li>Flutter</li><li>Dart</li><li>C/C++</li></ul></dd></div>
+            <div><dt>데이터·AI 도구</dt><dd><ul class="chips"><li>Supabase</li><li>Streamlit</li><li>Jupyter</li><li>Kaggle</li></ul></dd></div>
+            <div><dt>개발 도구 및 플랫폼</dt><dd><ul class="chips"><li>GitHub</li><li>VS Code</li><li>AWS</li><li>Netlify</li></ul></dd></div>
+            <div><dt>교육·커뮤니케이션 역량</dt><dd><ul class="chips"><li>문화 간 적응력</li><li>멘토링</li><li>3개 언어 커뮤니케이션</li><li>수업 진행</li><li>대중 연설</li></ul></dd></div>
+            <div><dt>소프트 스킬</dt><dd><ul class="chips"><li>시간 관리</li><li>프로젝트 관리</li><li>문제 해결</li><li>팀 리더십</li></ul></dd></div>
+          </dl>
         </div>
       </section>
 
+      <!-- Loaded here, above the form: Netlify adds a blocking reCAPTCHA script to the form, and nothing should wait for it -->
+      <script type="module" async src="js/main.js"></script>
+
       <!-- ═══════════ CONTACT ═══════════ -->
-      <section id="contact" class="section">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <h2>연락하기</h2>
-            <p>프로젝트나 채용, 이 사이트에 대해 궁금한 점이 있으면 메시지를 보내 주세요.</p>
-          </div>
-
-          <div class="contact-grid">
-            <!-- Message form -->
-            <div class="form-card card" data-reveal>
-              <h3>메시지 보내기</h3>
-              <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" class="form-stack">
-                <input type="hidden" name="form-name" value="contact" />
-                <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
-                <div class="form-row">
-                  <div>
-                    <label for="name" class="field-label">이름</label>
-                    <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required autocomplete="name" class="form-input" />
-                  </div>
-                  <div>
-                    <label for="email" class="field-label">이메일</label>
-                    <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}" class="form-input" />
-                  </div>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="head">
+          <h2 id="contact-title">연락하기</h2>
+          <p>프로젝트나 채용, 이 사이트에 대해 궁금한 점이 있으면 메시지를 보내 주세요.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="form-panel panel">
+            <h3>메시지 보내기</h3>
+            <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-sending="전송 중…" data-error="오류가 발생했습니다. 잠시 후 다시 시도해 주세요." data-success="감사합니다! 메시지가 성공적으로 전송되었습니다.">
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+              <div class="row">
+                <div class="field">
+                  <label for="name">이름</label>
+                  <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required autocomplete="name" />
                 </div>
-                <div>
-                  <label for="subject" class="field-label">제목</label>
-                  <input type="text" id="subject" name="subject" placeholder="무엇에 관한 내용인가요?" required class="form-input" />
+                <div class="field">
+                  <label for="email">이메일</label>
+                  <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}" />
                 </div>
-                <div>
-                  <label for="message" class="field-label">메시지</label>
-                  <textarea id="message" name="message" rows="6" placeholder="메시지를 입력하세요…" required class="form-input resize-y"></textarea>
-                </div>
-                <input type="hidden" name="lang" value="ko" />
-                <div class="flex items-center gap-3 text-sm">
-                  <input type="checkbox" id="privacy" name="privacy" class="custom-checkbox" required />
-                  <label for="privacy"><a href="privacy.html" class="link">개인정보 처리방침</a>에 동의합니다</label>
-                </div>
-                <div data-netlify-recaptcha></div>
-                <div>
-                  <button type="submit" id="contact-submit" class="btn btn-primary">
-                    <i class="ri-loader-4-line animate-spin hidden" id="contact-submit-spinner" aria-hidden="true"></i>
-                    <span id="contact-submit-label">메시지 보내기</span>
-                  </button>
-                </div>
-              </form>
-              <div id="form-response" class="form-response" role="status" aria-live="polite"></div>
-            </div>
-
-            <div class="contact-side">
-              <!-- Contact details -->
-              <div class="info-card card" data-reveal style="--i:1">
-                <h3>연락처 정보</h3>
-                <dl class="info-list">
-                  <div><span class="info-icon tint" style="--c: var(--c-blue)"><i class="ri-mail-line" aria-hidden="true"></i></span><div><dt>이메일</dt><dd><a href="mailto:maxfelix05@gmail.com">maxfelix05@gmail.com</a></dd></div></div>
-                  <div><span class="info-icon tint" style="--c: var(--c-emerald)"><i class="ri-phone-line" aria-hidden="true"></i></span><div><dt>전화</dt><dd><a href="tel:+886987007213">+886 987007213</a></dd></div></div>
-                  <div><span class="info-icon tint" style="--c: var(--c-pink)"><i class="ri-map-pin-line" aria-hidden="true"></i></span><div><dt>위치</dt><dd>대만 타이중</dd></div></div>
-                </dl>
               </div>
-            </div>
+              <div class="field">
+                <label for="subject">제목</label>
+                <input type="text" id="subject" name="subject" placeholder="무엇에 관한 내용인가요?" required />
+              </div>
+              <div class="field">
+                <label for="message">메시지</label>
+                <textarea id="message" name="message" rows="6" placeholder="메시지를 입력하세요…" required></textarea>
+              </div>
+              <input type="hidden" name="lang" value="ko" />
+              <div class="check">
+                <input type="checkbox" id="privacy" name="privacy" required />
+                <label for="privacy"><a href="privacy.html">개인정보 처리방침</a>에 동의합니다</label>
+              </div>
+              <div data-netlify-recaptcha></div>
+              <button type="submit" class="btn btn-main" id="contact-submit"><svg class="icon spinner" aria-hidden="true"><use href="#i-spin" /></svg><span id="contact-submit-label">메시지 보내기</span></button>
+            </form>
+            <p id="form-response" class="form-response" role="status" aria-live="polite"></p>
+          </div>
+          <div class="contact-side">
+            <!-- 日 and 月 meet again here -->
+            <div class="slot" data-slot="contact" aria-hidden="true"></div>
+            <h3>연락처 정보</h3>
+            <dl class="info">
+              <div><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><dt>이메일</dt><dd><a href="mailto:maxfelix05@gmail.com">maxfelix05@gmail.com</a></dd></div>
+              <div><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg><dt>전화</dt><dd><a href="tel:+886987007213">+886 987007213</a></dd></div>
+              <div><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg><dt>위치</dt><dd>대만 타이중</dd></div>
+            </dl>
+            <ul class="socials">
+              <li><a href="https://github.com/FullyMed" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
+              <li><a href="https://wa.me/886987007213" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+              <li><a href="https://line.me/ti/p/~zhongm1ng" target="_blank" rel="noopener noreferrer" aria-label="LINE"><svg class="icon" aria-hidden="true"><use href="#i-line" /></svg></a></li>
+              <li><a href="https://www.instagram.com/max_pelik/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></a></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -1094,272 +549,28 @@
 
     <!-- ═══════════ FOOTER ═══════════ -->
     <footer class="footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a href="#home" class="brand"><img src="Images/maximilliano-felix-portrait.webp" alt="" width="28" height="28" loading="lazy" />Maximilliano Felix</a>
-            <p>컴퓨터공학 전공생 · 웹 개발자</p>
-          </div>
-          <nav aria-label="빠른 링크">
-            <h2>빠른 링크</h2>
-            <ul>
-              <li><a href="#projects">프로젝트</a></li>
-              <li><a href="#experience">경력</a></li>
-              <li><a href="#about">소개</a></li>
-              <li><a href="#contact">연락처</a></li>
-            </ul>
-          </nav>
-          <div>
-            <h2>SNS로 연결하기</h2>
-            <ul>
-              <li><a href="https://github.com/FullyMed" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://wa.me/886987007213" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              <li><a href="https://line.me/ti/p/~zhongm1ng" target="_blank" rel="noopener noreferrer">LINE</a></li>
-              <li><a href="https://www.instagram.com/max_pelik/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>법적 고지</h2>
-            <ul>
-              <li><a href="privacy.html">개인정보 처리방침</a></li>
-              <li><a href="terms.html">이용약관</a></li>
-              <li><a href="privacy.html#cookies">쿠키 정책</a></li>
-            </ul>
-          </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">Maximilliano Felix</a>
+          <p>컴퓨터공학 전공생 · 웹 개발자</p>
         </div>
-        <div class="footer-base">
-          <p>&copy; <span id="current-year"></span> Maximilliano Felix. 모든 권리 보유.</p>
-          <a href="#home" class="text-link">맨 위로 <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+        <nav aria-label="빠른 링크">
+          <h2>빠른 링크</h2>
+          <ul><li><a href="#projects">프로젝트</a></li><li><a href="#experience">경력</a></li><li><a href="#about">소개</a></li><li><a href="#contact">연락처</a></li></ul>
+        </nav>
+        <div>
+          <h2>SNS로 연결하기</h2>
+          <ul><li><a href="https://github.com/FullyMed" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/maximilliano-felix-gunawan-polandouw-064541316/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://wa.me/886987007213" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://line.me/ti/p/~zhongm1ng" target="_blank" rel="noopener noreferrer">LINE</a></li><li><a href="https://www.instagram.com/max_pelik/" target="_blank" rel="noopener noreferrer">Instagram</a></li></ul>
+        </div>
+        <div>
+          <h2>법적 고지</h2>
+          <ul><li><a href="privacy.html">개인정보 처리방침</a></li><li><a href="terms.html">이용약관</a></li><li><a href="privacy.html#cookies">쿠키 정책</a></li></ul>
         </div>
       </div>
+      <div class="footer-base">
+        <p>&copy; <span id="current-year"></span> Maximilliano Felix. 모든 권리 보유.</p>
+        <a class="link-out" href="#home">맨 위로 <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a>
+      </div>
     </footer>
-
-    <a href="#home" id="back-to-top" class="opacity-0 invisible" aria-label="맨 위로">
-      <i class="ri-arrow-up-line ri-lg" aria-hidden="true"></i>
-    </a>
-
-    <!-- ═══ SCRIPTS ═══ -->
-    <script>
-      /* ── Theme toggle (the saved theme is already applied by the <head> script) ── */
-      (function () {
-        const toggle = document.getElementById("theme-toggle");
-        const html = document.documentElement;
-        toggle.checked = html.classList.contains("dark");
-        toggle.addEventListener("change", function () {
-          html.classList.toggle("dark", this.checked);
-          try { localStorage.setItem("theme", this.checked ? "dark" : "light"); } catch (e) {}
-        });
-      })();
-    </script>
-
-    <script>
-      /* ── Header border on scroll + back-to-top + mobile menu ── */
-      (function () {
-        const header = document.getElementById("site-header");
-        const backTop = document.getElementById("back-to-top");
-        const mobileBtn = document.getElementById("mobile-menu-button");
-        const mobileMenu = document.getElementById("mobile-menu");
-
-        function onScroll() {
-          header.classList.toggle("scrolled", window.scrollY > 8);
-          const far = window.scrollY > window.innerHeight * 0.8;
-          backTop.classList.toggle("opacity-0", !far);
-          backTop.classList.toggle("invisible", !far);
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-
-        function setMenu(open) {
-          mobileMenu.setAttribute("data-open", String(open));
-          mobileBtn.querySelector("i").className = open ? "ri-close-line ri-lg" : "ri-menu-line ri-lg";
-          mobileBtn.setAttribute("aria-expanded", String(open));
-        }
-        mobileBtn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          setMenu(mobileMenu.getAttribute("data-open") !== "true");
-        });
-        mobileMenu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-        document.addEventListener("click", function (e) { if (!mobileMenu.contains(e.target)) setMenu(false); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-      })();
-    </script>
-
-    <script>
-      /* ── Language dropdown ── */
-      (function () {
-        const wrap = document.getElementById("lang-dropdown");
-        const btn = document.getElementById("lang-dropdown-btn");
-        const menu = document.getElementById("lang-dropdown-menu");
-        if (!wrap || !btn || !menu) return;
-        function setOpen(open) {
-          menu.setAttribute("data-open", String(open));
-          btn.setAttribute("aria-expanded", String(open));
-        }
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          setOpen(menu.getAttribute("data-open") !== "true");
-        });
-        document.addEventListener("click", function (e) {
-          if (!wrap.contains(e.target)) setOpen(false);
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") setOpen(false);
-        });
-      })();
-
-      /* ── Preserve current section when switching language ── */
-      document.querySelectorAll(".lang-option").forEach(function (a) {
-        a.addEventListener("click", function () {
-          const base = a.getAttribute("href").split("#")[0];
-          a.setAttribute("href", base + window.location.hash);
-        });
-      });
-    </script>
-
-    <script>
-      /* ── Scroll reveal: once per element ── */
-      (function () {
-        const els = document.querySelectorAll("[data-reveal]");
-        if (!("IntersectionObserver" in window)) {
-          els.forEach(function (el) { el.classList.add("visible"); });
-          return;
-        }
-        const obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" });
-        els.forEach(function (el) { obs.observe(el); });
-      })();
-    </script>
-
-    <script>
-      /* ── Active nav link on scroll ── */
-      (function () {
-        const links = document.querySelectorAll(".nav-link");
-        const obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("data-section") === entry.target.id); });
-          });
-        }, { rootMargin: "-40% 0px -55% 0px" });
-        document.querySelectorAll("main section[id]").forEach(function (s) { obs.observe(s); });
-      })();
-    </script>
-
-    <script>
-      /* ── Project filter ── */
-      (function () {
-        const filterBtns = document.querySelectorAll(".filters .filter-btn");
-        const cards = document.querySelectorAll(".project-card");
-        const groups = document.querySelectorAll("[data-filter-group]");
-        filterBtns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            filterBtns.forEach(function (b) {
-              b.classList.toggle("active", b === btn);
-              b.setAttribute("aria-pressed", String(b === btn));
-            });
-            const filter = btn.getAttribute("data-filter");
-            cards.forEach(function (card) {
-              const show = filter === "all" || card.getAttribute("data-category") === filter;
-              card.style.display = show ? "" : "none";
-              if (show) card.classList.add("visible");
-            });
-            // hide a group (and its heading) when the filter leaves it empty
-            groups.forEach(function (g) {
-              const any = Array.prototype.some.call(g.querySelectorAll(".project-card"), function (c) { return c.style.display !== "none"; });
-              g.style.display = any ? "" : "none";
-              if (any) g.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("visible"); });
-            });
-          });
-        });
-      })();
-    </script>
-
-    <script>
-      /* ── Netlify Forms: contact message ── */
-      (function () {
-        const SENDING = "전송 중…";
-        const ERROR = "오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
-
-        function wireForm(formId, prefix, responseId, successText) {
-          const form = document.getElementById(formId);
-          if (!form) return;
-          const box = document.getElementById(responseId);
-          const btn = document.getElementById(prefix + "-submit");
-          const spinner = document.getElementById(prefix + "-submit-spinner");
-          const label = document.getElementById(prefix + "-submit-label");
-          const originalLabel = label.textContent;
-
-          form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            btn.disabled = true;
-            spinner.classList.remove("hidden");
-            label.textContent = SENDING;
-            box.textContent = "";
-            box.classList.remove("is-error");
-
-            fetch("/", {
-              method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: new URLSearchParams(new FormData(form)).toString(),
-            })
-              .then(function (r) {
-                if (!r.ok) throw new Error("Submission failed");
-                box.textContent = successText;
-                form.reset();
-              })
-              .catch(function () {
-                box.textContent = ERROR;
-                box.classList.add("is-error");
-              })
-              .finally(function () {
-                btn.disabled = false;
-                spinner.classList.add("hidden");
-                label.textContent = originalLabel;
-                // reCAPTCHA tokens are single-use, so issue a fresh challenge for the next submit
-                if (form.hasAttribute("data-netlify-recaptcha") && window.grecaptcha && typeof grecaptcha.reset === "function") {
-                  try { grecaptcha.reset(); } catch (err) {}
-                }
-              });
-          });
-        }
-
-        wireForm("contact-form", "contact", "form-response", "감사합니다! 메시지가 성공적으로 전송되었습니다.");
-      })();
-    </script>
-
-    <script>
-      /* ── Resume language toggle ── */
-      (function () {
-        const toggle = document.getElementById("resume-lang-toggle");
-        const link = document.getElementById("resume-download");
-        if (!toggle || !link) return;
-        const resumes = {
-          en: { href: "Maximilliano%20Felix_CV.pdf", download: "Maximilliano Felix_CV.pdf" },
-          zh: { href: "%E5%82%85%E5%BF%A0%E6%98%8E_CV.pdf", download: "傅忠明_CV.pdf" },
-        };
-        toggle.querySelectorAll("button").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            toggle.querySelectorAll("button").forEach(function (b) {
-              b.classList.toggle("active", b === btn);
-              b.setAttribute("aria-pressed", String(b === btn));
-            });
-            const resume = resumes[btn.getAttribute("data-lang")];
-            link.href = resume.href;
-            link.setAttribute("download", resume.download);
-          });
-        });
-      })();
-    </script>
-
-    <script>
-      /* ── Copyright year ── */
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-    </script>
   </body>
 </html>

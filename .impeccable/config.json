@@ -8,6 +8,12 @@
         "value": "geist",
         "createdAt": "2026-12-18T09:57:43.285Z",
         "reason": "Project design notes: Website/CLAUDE.md Design > Type specifies Geist for everything, in the section marked confirmed with the user"
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-21T12:18:27.043Z",
+        "reason": "User confirmed 2026-12-21: approved the Website-next design direction, which named Mona Sans (wide cut) as the typeface"
       }
     ]
   }
