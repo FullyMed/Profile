@@ -228,7 +228,7 @@ const OFFICE = { label: 'OIA office', status: 'busy', from: '13:10', to: '17:00'
 const WEEK = {
   Monday:    { status: 'available', from: '08:10', to: '20:00', plans: [OFFICE] },
   Tuesday:   { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '13:10', to: '16:00' }] },
-  Wednesday: { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }, OFFICE] },
+  Wednesday: { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }, { ...OFFICE, to: '16:00' }] },
   Thursday:  { status: 'available', from: '08:10', to: '20:00', plans: [OFFICE] },
   Friday:    { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }, OFFICE] },
   Saturday:  { status: 'available', from: '08:10', to: '20:00' },
