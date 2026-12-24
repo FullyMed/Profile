@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 import os
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRIMARY = (59, 130, 246, 255)  # #3b82f6 - matches tailwind.config's `primary` color
+PRIMARY = (59, 130, 246, 255)  # #3b82f6, the same blue as favicon.svg
 WHITE = (255, 255, 255, 255)
 FONT_PATH = r"C:\Windows\Fonts\arialbd.ttf"
 

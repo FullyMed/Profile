@@ -1,0 +1,20 @@
+# Runs Website/scripts/check.py on every push that touches the site.
+# It only reports: Netlify deploys on its own and does not wait for this.
+name: Check site
+
+on:
+  push:
+    paths: ['Website/**', '.github/workflows/check.yml']
+  pull_request:
+    paths: ['Website/**', '.github/workflows/check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Website/scripts/check.py

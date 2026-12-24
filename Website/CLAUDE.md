@@ -115,10 +115,10 @@ under the hero says so. That caption is the only sentence the redesign added (5 
 - **Header:** name, section links, language menu (`#lang-dropdown`, the only language switcher).
   Under 760px the links move to `#mobile-menu`.
 - **Projects (the interactive picker):** `#picks` lists the 7 projects as big text buttons. Choosing one
-  shows its `article.project`, changes the page colours and builds that project's glass shape in
+  shows its `section.project`, changes the page colours and builds that project's glass shape in
   `.slot[data-slot=work]`. The script turns the list into ARIA tabs (arrow keys, Home, End). The filter
   pills hide picks of other categories. `#p-talent` style links open that project. Without JavaScript all
-  7 articles show in a row.
+  7 projects show in a row.
 - **Experience:** one panel of `details.job` rows (first open, newest first) and the résumé card.
   Infinity Training wording comes from the user's proof-of-internship letter: keep "helped prepare"; in
   Chinese 協助撰寫, 文件歸檔 and 無限管理顧問有限公司.
@@ -133,14 +133,21 @@ under the hero says so. That caption is the only sentence the redesign added (5 
   behind `(hover: hover) and (pointer: fine)`.
 - **Reduced motion:** no flight, scramble, magnetic pull or drifting. The scene is a still picture that
   is only redrawn on scroll or when another project is chosen.
+- **Spacing variables:** `--flight` is the empty stretch before Projects where the camera flies (0 with
+  reduced motion or without 3D). `--section` is the space above each section; `scroll-margin-top` uses it
+  so that section links stop just above the heading.
+- **Phone address bar:** `main.js` copies `--bg` into `<meta name="theme-color">` after each colour change.
+- **Print:** the `@media print` block at the end of `site.css` prints dark text on white with all
+  projects and jobs open, and leaves out the 3D scene, menus, photos and the form.
 
 ### Adding or changing a project
 
 1. `index.html` and the 4 translations: a `.pick` button in `#picks` (`data-pick`, `data-category`) and an
-   `article.project` with the same id.
+   `section.project` with the same id.
 2. `js/shapes.js`: an entry in `PROJECTS` with a shape builder, `ground` and three `film` colours.
 3. `css/site.css`: the `:root[data-project='p-...']` line. Its `--bg` must equal `ground`.
 4. The counts in the Projects intro sentence ("Four have live demos, ... all seven"), and both résumés.
+5. Run `python scripts/check.py`. It compares steps 1 to 3 across all the files.
 
 ### The 3D scene (`js/scene.js`)
 
@@ -183,7 +190,8 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   pages are not.
 - `netlify.toml` - deploy config (`publish = "."`, no build command) and security headers
   (CSP, X-Frame-Options, HSTS, Permissions-Policy, etc.) scoped to the exact external hosts the
-  site uses.
+  site uses. Its redirects also answer `/CLAUDE.md`, `/README.md` and `/scripts/*` with the 404 page
+  (since 2026-12-24), because Netlify serves everything in this folder. Add new working files there.
 - `Images/maximilliano-felix-portrait.webp` - the portrait (591x767): the About photo, JSON-LD
   `image`, and the link-preview image. Replaced on 2026-10-24 with a photo the user supplied (dark shirt, warm
   lounge background), used as-is (no EXIF/GPS in it). The About `<img>` carries
@@ -211,6 +219,8 @@ The site lives in the repo's `Website/` subfolder next to unrelated personal fil
   `site.webmanifest` - the favicon set (see "Favicons" below). Shared across every page; not
   part of the "5 files move together" or 404/legal-page rules since there's nothing to
   translate.
+- `scripts/check.py` - checks the whole site for mistakes (see "Checking changes").
+- `../.github/workflows/check.yml` - runs that script on GitHub.
 - `scripts/gen_favicon.py` - regenerates the favicon PNG/ICO set from the "MF" monogram design.
   Not part of the deployed site (no build step touches it); a standalone Pillow script to rerun
   by hand if the icon needs to change.
@@ -333,7 +343,8 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 - Icons are an inline SVG `.sprite` (from Remix Icon) at the top of `<body>`, used with
   `<svg class="icon"><use href="#i-..." /></svg>`. To add one, add a `<symbol>` on all 5 pages.
 - Icon-only controls have an `aria-label` translated per language. Menu buttons keep `aria-expanded` in
-  step, filter and résumé buttons keep `aria-pressed`. Escape closes menus and returns focus.
+  step, filter and résumé buttons keep `aria-pressed`. Escape closes menus and returns focus, and tabbing
+  past the last link closes them too.
 - The language menu keeps the current `#section` when switching.
 - The site stores nothing in the browser itself (the old theme setting is gone).
 
@@ -342,8 +353,8 @@ pages, the `og:locale:alternate` lists, and `sitemap.xml`.
 - **Page:** no loader. Text shows at once, and the canvas fades in when the scene is ready.
 - **Form submit:** the button (`#contact-submit`) disables itself, shows a spinner and swaps its label to
   the "Sending" text, then restores itself. The result goes in `#form-response` (`role="status"`), red via
-  `.is-error` on failure. The three messages are per-language attributes on the form
-  (`data-sending`, `data-error`, `data-success`).
+  `.is-error` on failure. The four messages are per-language attributes on the form
+  (`data-sending`, `data-error`, `data-captcha`, `data-success`).
 
 ## Favicons
 
@@ -386,7 +397,9 @@ One Netlify Forms form lives in the Contact section, submitted via `fetch("/")` 
 
 - **`#contact-form`** (`name="contact"`): name, email, subject, message, privacy checkbox,
   hidden `lang`. Uses `data-netlify-recaptcha`; the handler calls `grecaptcha.reset()` after
-  every submit because reCAPTCHA tokens are single-use.
+  every submit because reCAPTCHA tokens are single-use. If the "I'm not a robot" box isn't ticked, the
+  handler shows `data-captcha` and sends nothing, because Netlify may accept such a message and drop it.
+  `dressCaptcha()` asks Google for the dark widget, and the compact one where 304px doesn't fit.
 
 It has `data-netlify="true"`, a hidden `form-name` input, and the `bot-field` honeypot.
 Netlify detects forms from the static HTML at deploy time, so submissions only work when
@@ -395,6 +408,20 @@ expected. Submissions appear in the Netlify dashboard under Forms.
 
 The email `pattern` on the form is `[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}` (no upper bound on TLD
 length, so addresses like `name@studio.photography` are accepted).
+
+## Checking changes
+
+Run this before every commit. It needs only Python:
+
+```bash
+python scripts/check.py
+```
+
+It checks that the 5 language pages still match, that links, images and `#anchors` exist, that titles and
+descriptions agree with their preview tags and JSON-LD, that each project has the same colour in the CSS and in
+`js/shapes.js`, and that no em or en dashes slipped in. It prints "All good" or a list of problems. GitHub
+runs it again on each push that touches `Website/` and marks the commit with a red cross if it fails. That
+does not stop Netlify from deploying.
 
 ## Local preview
 

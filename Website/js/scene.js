@@ -469,11 +469,18 @@ export function startScene(stage, { reduced, onLost }) {
     renderer.render(scene, camera);
   }
 
-  /* Hero layout: beside the text on wide screens, above it on narrow ones */
-  function resize() {
+  /* Hero layout: beside the text on wide screens and on phones held sideways, above it on narrow ones */
+  let ratio = 0;
+  function resize(force) {
+    const dpr = Math.min(devicePixelRatio || 1, q.dpr);
+    // A phone's address bar sliding away also counts as a resize, but the picture keeps its size
+    if (force !== true && width === stage.clientWidth && height === stage.clientHeight && ratio === dpr) {
+      measure();
+      return;
+    }
     width = stage.clientWidth;
     height = stage.clientHeight;
-    const dpr = Math.min(devicePixelRatio || 1, q.dpr);
+    ratio = dpr;
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     renderer.transmissionResolutionScale = q.scale;
@@ -487,6 +494,10 @@ export function startScene(stage, { reduced, onLost }) {
       place.size = Math.min(1.12, (wide * 0.36) / 3.6);
       place.x = wide * 0.255;
       place.y = tall * 0.1;
+    } else if (width > 640 && height < 520) {
+      place.size = Math.min((wide * 0.25) / 3.6, (tall * 0.55) / 3.6);
+      place.x = wide * 0.355;
+      place.y = tall * -0.03;
     } else {
       place.size = Math.min(0.92, (wide * 0.62) / 3.6, (tall * 0.3) / 3.6);
       place.x = width > 640 ? wide * 0.16 : 0;
@@ -514,7 +525,7 @@ export function startScene(stage, { reduced, onLost }) {
     specks = makeSpecks(q.particles);
     scene.add(specks);
     document.documentElement.dataset.tier = name;
-    resize();
+    resize(true);
   }
 
   /* The loop, with a speed check that steps the detail down on slow devices */

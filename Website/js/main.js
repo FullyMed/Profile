@@ -143,6 +143,10 @@ const menus = [['lang-dropdown-btn', 'lang-dropdown-menu'], ['mobile-menu-button
     set(open);
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  // Tabbing past the last link closes the menu
+  menu.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && e.relatedTarget !== button && !menu.contains(e.relatedTarget)) set(false);
+  });
   return { button, menu, set };
 });
 document.addEventListener('click', (e) => {
@@ -175,6 +179,10 @@ for (const tab of picks) {
   panel.setAttribute('role', 'tabpanel');
   panel.setAttribute('aria-labelledby', tab.id);
 }
+// The phone's address bar takes the page colour, once that has finished fading
+const barColour = document.querySelector('meta[name="theme-color"]');
+const paintBar = () => { barColour.content = getComputedStyle(document.documentElement).getPropertyValue('--bg'); };
+document.documentElement.addEventListener('transitionend', (e) => { if (e.propertyName === '--bg') paintBar(); });
 function choose(id, focus = false) {
   for (const tab of picks) {
     const on = tab.dataset.pick === id;
@@ -184,6 +192,7 @@ function choose(id, focus = false) {
     if (on && focus) tab.focus();
   }
   document.documentElement.dataset.project = id;
+  if (reduced.matches) paintBar();
   stage.dataset.pick = id;
   stage.dispatchEvent(new CustomEvent('pick', { detail: id }));
 }
@@ -236,8 +245,21 @@ document.getElementById('resume-lang-toggle').addEventListener('click', (e) => {
   resume.setAttribute('download', file.download);
 });
 
+/* Netlify turns the empty captcha div into Google's widget. Before Google draws it, ask for the dark one,
+   and for the small one where the normal 304px does not fit. */
+function dressCaptcha() {
+  const box = document.querySelector('.g-recaptcha');
+  if (!box) return false;
+  box.dataset.theme = 'dark';
+  if (box.parentElement.clientWidth < 304) box.dataset.size = 'compact';
+  return true;
+}
+const captchaWatch = new MutationObserver(() => { if (dressCaptcha()) captchaWatch.disconnect(); });
+if (!dressCaptcha()) captchaWatch.observe(document.getElementById('main'), { childList: true, subtree: true });
+
 /* The rest needs the whole page */
 function whenRead() {
+  captchaWatch.disconnect();
   document.getElementById('current-year').textContent = new Date().getFullYear();
 
   // Marks the section you are in
@@ -251,7 +273,7 @@ function whenRead() {
       }
     }
   }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section[id]').forEach((s) => seen.observe(s));
+  document.querySelectorAll('main > section[id]').forEach((s) => seen.observe(s));
 
   // Contact form, sent to Netlify Forms without leaving the page
   const form = document.getElementById('contact-form');
@@ -261,10 +283,20 @@ function whenRead() {
   const idle = label.textContent;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    button.disabled = true;
-    label.textContent = form.dataset.sending;
     answer.textContent = '';
     answer.classList.remove('is-error');
+    // Netlify can answer "OK" to a message without a solved captcha and then drop it, so check here first
+    if (form.querySelector('.g-recaptcha')) {
+      let token;
+      try { token = window.grecaptcha.getResponse(); } catch { /* the captcha did not load */ }
+      if (!token) {
+        answer.textContent = token === '' ? form.dataset.captcha : form.dataset.error;
+        answer.classList.add('is-error');
+        return;
+      }
+    }
+    button.disabled = true;
+    label.textContent = form.dataset.sending;
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -296,11 +328,15 @@ function still() {
   const tall = matchMedia('(max-width: 1080px)').matches;
   stage.replaceChildren(Object.assign(new Image(), { src: `Images/hero-still-${tall ? 'tall' : 'wide'}.webp`, alt: '' }));
 }
-const load = () => import('./scene.js')
-  .then(({ startScene }) => startScene(stage, { reduced, onLost: still }))
-  .catch((err) => {
-    console.warn('3D scene unavailable, showing the still image.', err);
-    still();
-  });
+const load = () => {
+  // Three.js is by far the largest part. Asking for it now saves waiting until scene.js has been read.
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: 'vendor/three.min.js' }));
+  import('./scene.js')
+    .then(({ startScene }) => startScene(stage, { reduced, onLost: still }))
+    .catch((err) => {
+      console.warn('3D scene unavailable, showing the still image.', err);
+      still();
+    });
+};
 if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
 else setTimeout(load, 200);

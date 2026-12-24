@@ -24,14 +24,16 @@ written as plain HTML, CSS, and JavaScript with no build step or framework.
   expandable rows with an English/Chinese résumé download; About with grouped skills; and Contact
   with a message form and contact details.
 - Accessibility and speed: works by keyboard, respects reduced motion, and shows its text before the 3D
-  loads. Weaker devices get a lighter scene, and browsers without WebGL get a still picture.
+  loads. Weaker devices get a lighter scene, and browsers without WebGL get a still picture. Printing gives
+  a plain version with all projects and jobs written out.
 - SEO: each language page has its own `<title>` and meta description, written in that language,
   a canonical URL, `hreflang` links to the other four, and structured data (JSON-LD) saying who I
   am. `sitemap.xml` and `robots.txt` sit at the site root; `robots.txt` names the search and AI
   crawlers that are welcome.
 - Link previews: Open Graph and Twitter card tags on every page, so a shared link shows
   the page's title, description, and a 1200x630 preview image (`Images/maximilliano-felix-link-preview.jpg`).
-- Loading states: the contact form's submit button shows a spinner and disables itself while sending.
+- Contact form: the submit button shows a spinner and disables itself while sending, and the form asks for the
+  "I'm not a robot" box before it sends anything.
 - Legal: the footer and the contact form on every language page link to the
   [Privacy Policy](privacy.html) and [Terms of Use](terms.html). The footer's "Cookies" link
   opens the Cookies section of the Privacy Policy.
@@ -70,6 +72,8 @@ sitemap.xml, robots.txt For search engines
 favicon.svg, favicon.ico, favicon-*.png,
 android-chrome-*.png, apple-touch-icon.png,
 site.webmanifest       Favicon / PWA icon set
+scripts/check.py       Checks the site for mistakes (run before committing)
+../.github/workflows/  Runs the same check on GitHub after each push
 scripts/gen_favicon.py Regenerates the favicon PNG/ICO set (Pillow)
 scripts/og-image.html  Template the link-preview image is rendered from
 scripts/*.mjs          How js/glyphs.js and vendor/three.min.js were made
@@ -93,6 +97,15 @@ python -m http.server 8734
 then open `http://localhost:8734`. Add `?tier=lite`, `mid` or `high` to the address to see one level of 3D
 detail.
 
+## Checking changes
+
+```bash
+python scripts/check.py
+```
+
+It compares the five language pages and looks for broken links, mismatched SEO tags and project colours that
+don't agree. It prints "All good" or a list of problems. GitHub runs it on every push too.
+
 ## Deployment
 
 Auto-deployed by Netlify from the `main` branch, so a change goes live when it's pushed to `main`
@@ -100,7 +113,8 @@ Auto-deployed by Netlify from the `main` branch, so a change goes live when it's
 [FullyMed/Profile](https://github.com/FullyMed/Profile) repo, so Netlify's base directory is
 `Website` (`publish = "."`, no build command). Security
 headers, including a strict Content-Security-Policy scoped to the exact external hosts the site
-uses, are defined in [netlify.toml](netlify.toml).
+uses, are defined in [netlify.toml](netlify.toml). The same file keeps `README.md`, `CLAUDE.md` and `scripts/`
+off the public site.
 
 ## Open items
 

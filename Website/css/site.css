@@ -32,6 +32,8 @@
   --cjk: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC';
   --font: 'Mona Sans', var(--cjk), system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --flight: 80vh; /* the empty stretch before Projects, where the camera flies through 明 */
+  --section: clamp(90px, 13vh, 160px);
   transition: --bg 600ms ease, --light 600ms ease;
 }
 :root:lang(ja) { --cjk: 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP'; }
@@ -133,7 +135,11 @@ main:focus { outline: none; }
 
 /* ── Shared pieces ── */
 main { position: relative; z-index: 1; }
-main > section:not(.hero) { padding: clamp(90px, 13vh, 160px) var(--gutter); }
+main > section:not(.hero) {
+  padding: var(--section) var(--gutter);
+  /* Links to a section stop just above its heading, not above the empty space over it */
+  scroll-margin-top: calc(32px - var(--section));
+}
 h1, h2, h3 { font-stretch: 112%; text-wrap: balance; }
 h2 { font-size: clamp(2.5rem, 6.2vw, 6.2rem); font-weight: 640; font-stretch: 116%; line-height: 1; letter-spacing: -0.035em; }
 h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); font-weight: 620; line-height: 1.2; letter-spacing: -0.015em; }
@@ -221,8 +227,7 @@ h1 .han { font-family: 'Mona Sans', 'Noto Name', var(--cjk), sans-serif; font-we
 
 /* ── Projects ── */
 .work .head { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; margin-bottom: clamp(20px, 3vh, 36px); }
-/* The empty stretch above is where the camera flies through 明. */
-.js .work { margin-top: 80vh; }
+.js .work { margin-top: var(--flight); }
 .no-3d .work { margin-top: 0; }
 .work-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.92fr) minmax(0, 1.28fr); gap: clamp(20px, 2.4vw, 44px); align-items: center; }
 .picks { display: grid; justify-items: start; margin-bottom: clamp(18px, 3vh, 30px); }
@@ -287,7 +292,7 @@ html:not(.js) .work-grid { display: block; }
 .facts dt { color: var(--light); font-weight: 600; }
 .facts dd { margin-top: 4px; }
 .soft { color: var(--ink-2); }
-.skills { margin-top: clamp(80px, 12vh, 140px); }
+.skills { margin-top: clamp(80px, 12vh, 140px); scroll-margin-top: 32px; }
 .skills h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); margin-bottom: clamp(22px, 3.4vh, 38px); }
 .skills dl > div { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 12px clamp(28px, 5vw, 96px); padding: 15px 0; }
 .skills dt { font-size: 1.15rem; font-weight: 600; font-stretch: 108%; }
@@ -296,7 +301,7 @@ html:not(.js) .work-grid { display: block; }
 /* ── Contact ── */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
 .form-panel { padding: clamp(22px, 2.8vw, 44px); }
-.form-panel form { display: grid; gap: 18px; margin-top: 22px; }
+.form-panel form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 22px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field { display: grid; gap: 7px; }
 .field label { font-weight: 560; }
@@ -318,7 +323,9 @@ html:not(.js) .work-grid { display: block; }
 .check input:checked { background: var(--light); }
 .check input:checked::before { opacity: 1; }
 .check label { padding: 9px 0; }
-[data-netlify-recaptcha]:not(form) { max-width: 100%; overflow-x: auto; }
+/* Google's widget. In a dark page the browser puts white behind its frame, unless the frame counts as light. */
+.g-recaptcha { color-scheme: light; }
+.form-panel form > div:has(> .g-recaptcha) { overflow: auto hidden; }
 .form-panel .btn { justify-self: start; }
 .spinner { display: none; animation: spin 700ms linear infinite; }
 .btn:disabled .spinner { display: block; }
@@ -392,7 +399,7 @@ html:not(.js) .work-grid { display: block; }
 @media (max-width: 1080px) {
   h1 { font-size: clamp(2.4rem, 11vw, 7.4rem); }
   .caption { position: static; width: auto; max-width: 33rem; margin-top: 28px; }
-  .js .work { margin-top: 60vh; }
+  :root { --flight: 60vh; }
   .work-grid, .no-3d .work-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .picks { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-bottom: 6px; }
   .pick[aria-selected='true'] { translate: none; }
@@ -400,6 +407,8 @@ html:not(.js) .work-grid { display: block; }
   .slot { min-height: 40vh; }
   .work-detail { min-height: 0; }
   .exp-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .footer-brand { grid-column: 1 / -1; }
   .resume { position: static; }
   .resume .btn { width: auto; }
   .about-grid { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); }
@@ -412,8 +421,7 @@ html:not(.js) .work-grid { display: block; }
   .about-grid, .contact-grid, .skills dl > div { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 19rem; width: 82%; margin: 0 auto; }
   .contact-side .slot { min-height: 270px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; justify-content: stretch; }
 }
 @media (max-width: 640px) {
   html { font-size: 100%; }
@@ -428,8 +436,8 @@ html:not(.js) .work-grid { display: block; }
   .pick { font-size: 1.3rem; padding: 7px 0; }
   .slot { min-height: 280px; }
   .job summary { grid-template-columns: minmax(0, 1fr) auto; }
-  .job-date { grid-column: 1; grid-row: 2; }
-  .job-place { grid-row: 3; grid-column: 1; }
+  .job-date { grid-column: 1 / -1; grid-row: 2; }
+  .job-place { grid-row: 3; grid-column: 1 / -1; }
   .job-mark { grid-column: 2; }
   .row, .facts { grid-template-columns: minmax(0, 1fr); }
   .form-panel .btn, .resume .btn { width: 100%; }
@@ -446,8 +454,7 @@ html:not(.js) .work-grid { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .work { margin-top: 0; }
-  :root { transition: none; }
+  :root { --flight: 0px; transition: none; }
   .btn, .seg button, .bar-btn, .socials a { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
   :is(.btn, .seg button, .bar-btn, .socials a):active { scale: none; }
   .nav a::after, .job-mark, .link-out .icon, .job::details-content { transition: none; }
@@ -456,4 +463,25 @@ html:not(.js) .work-grid { display: block; }
   .project { transition: opacity 200ms ease; }
   @starting-style { .project { translate: none; } }
   .spinner { animation-duration: 2s; }
+}
+
+/* On paper: dark ink on white, every project and job written out, nothing that only works on a screen */
+@media print {
+  @page { margin: 14mm; }
+  :root, :root[data-project] { --bg: #fff; --light: #2f3fa8; --ink: #10132a; --ink-2: #3f4560; --panel: transparent; --panel-solid: transparent; --panel-edge: #c9cde0; --flight: 0px; --section: 24px; --gutter: 0px; transition: none; }
+  html { font-size: 11pt; }
+  .stage, .bar, .skip, .slot, .picks, .all, #filters, .actions, .caption, .shot, .portrait, .resume, .form-panel, .job-mark, .footer { display: none !important; }
+  .hero { min-height: 0; padding-top: 0; padding-bottom: 0; }
+  h1 { font-size: 34pt; }
+  h2, .skills h2 { font-size: 20pt; }
+  .head { margin-bottom: 14px; }
+  .work-grid, .work-detail, .exp-grid, .about-grid, .contact-grid { display: block; min-height: 0; }
+  .project[hidden] { display: block !important; }
+  .project, .job, .facts, .skills dl > div, .contact { break-inside: avoid; }
+  .head, .skills h2 { break-after: avoid; }
+  .project + .project { margin-top: 12px; }
+  .panel { border-radius: 10px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .job::details-content { height: auto; content-visibility: visible; }
+  .facts { margin-top: 18px; }
+  .skills { margin-top: 24px; }
 }
