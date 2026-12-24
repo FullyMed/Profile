@@ -1,456 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weekly Schedule</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Schedule</title>
+<meta name="description" content="Weekly Schedule: Academic &amp; Activity Timetable">
+<meta name="theme-color" content="#e3e9ed">
+<link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('fonts/mona-sans-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(160deg, #1c2333 0%, #252e42 55%, #1c2333 100%);
-            color: #334155;
-            min-height: 100vh;
-            padding: 52px 20px;
-        }
+:root {
+  --ground: #e3e9ed;
+  --free: #f1f5f7;
+  --free-today: #ffffff;
+  --band: #cfd9df;
+  --ink: #15212b;
+  --ink-2: #465663;
+  --gap: 4px;
+  --time-w: 118px;
+  --row: clamp(40px, calc((100vh - 396px) / 11), 56px); /* the whole week fits one desktop screen */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
 
-        .page-wrapper {
-            max-width: 1160px;
-            margin: 0 auto;
-        }
+/* One colour per activity, used by both the legend and the timetable */
+.cat-class { --c: #1d5cb8; --on: #fff; }
+.cat-intl  { --c: #6a3d9f; --on: #fff; }
+.cat-teach { --c: #c02750; --on: #fff; }
+.cat-sport { --c: #17784a; --on: #fff; }
+.cat-clean { --c: #6fd0dc; --on: #04262c; }
 
-        /* ── Header ── */
-        .header {
-            text-align: center;
-            margin-bottom: 44px;
-        }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(24px, 3.4vw, 44px) clamp(16px, 3vw, 40px) 40px;
+  color: var(--ink);
+  font: 500 0.9375rem/1.35 'Mona Sans', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-        .header-eyebrow {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #7da9d8;
-            margin-bottom: 14px;
-            opacity: 0.85;
-        }
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.sub { margin-top: 10px; font-size: 1.0625rem; color: var(--ink-2); }
 
-        .header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            color: #e8edf5;
-            letter-spacing: -0.3px;
-            line-height: 1.15;
-            font-weight: 700;
-        }
+/* Legend: press one to pick that activity out of the week */
+.legend { display: flex; flex-wrap: wrap; gap: 2px 6px; max-width: 580px; margin-left: -10px; }
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+}
+.legend button::before {
+  content: '';
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.legend button:active { transform: scale(0.97); }
+.legend button[aria-pressed='true'] { background: var(--c); color: var(--on); }
+.legend button[aria-pressed='true']::before { background: var(--on); }
+@media (hover: hover) and (pointer: fine) {
+  .legend button[aria-pressed='false']:hover { background: var(--band); }
+}
+@media (pointer: coarse) { .legend button { min-height: 44px; } }
 
-        .header-sub {
-            margin-top: 10px;
-            font-size: 0.875rem;
-            font-weight: 400;
-            color: #7b90aa;
-            letter-spacing: 0.4px;
-        }
+/* Timetable */
+.scroller {
+  overflow-x: auto;
+  margin: 0 calc(var(--gap) * -1);
+  scrollbar-color: var(--ink-2) transparent;
+}
+.sheet { position: relative; min-width: 940px; }
+table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: var(--gap); }
+.col-time { width: var(--time-w); }
+tbody tr { height: var(--row); }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 20px auto 0;
-        }
+th { font-weight: 650; text-align: left; }
+thead th { height: 40px; padding: 0 12px; border-radius: 6px; font-size: 1rem; }
+thead th.is-today { background: var(--ink); color: #fff; }
 
-        .divider-line {
-            width: 70px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #5b8fc4);
-        }
+.time-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  padding: 0 8px 0 4px;
+  background: var(--ground);
+  box-shadow: 0 0 0 var(--gap) var(--ground);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  vertical-align: top;
+  padding-top: 5px;
+}
+.time-col b { color: var(--ink); font-weight: 700; }
+thead .time-col { vertical-align: middle; padding-top: 0; }
 
-        .divider-line.right {
-            background: linear-gradient(90deg, #5b8fc4, transparent);
-        }
+tbody td { border-radius: 6px; vertical-align: top; }
+.empty-slot { background: var(--free); }
+.empty-slot.is-today, .is-today .empty-slot { background: var(--free-today); }
 
-        .divider-diamond {
-            width: 7px;
-            height: 7px;
-            background: #5b8fc4;
-            transform: rotate(45deg);
-            border-radius: 1px;
-            opacity: 0.8;
-        }
+.block {
+  padding: 4px 12px;
+  background: var(--c);
+  color: var(--on);
+  font-size: 0.9375rem;
+  line-height: 1.12;
+  font-weight: 650;
+  transition: opacity 200ms ease;
+  animation: draw 520ms var(--ease-out) backwards;
+  animation-delay: calc(var(--day) * 40ms);
+}
+.block.is-dim { opacity: 0.16; }
 
-        /* ── Card ── */
-        .card {
-            background: #f7f8fb;
-            border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(255,255,255,0.06),
-                0 8px 32px rgba(0,0,0,0.22),
-                0 32px 72px rgba(0,0,0,0.28);
-            overflow: hidden;
-        }
+/* Two activities at the same time, side by side */
+.split { position: relative; }
+.lanes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+}
+.lanes > * {
+  grid-column: var(--lane);
+  grid-row: var(--from) / span var(--slots);
+  min-width: 0;
+  border-radius: 6px;
+}
+.lanes .block { padding-inline: 7px; font-size: 0.875rem; word-break: keep-all; }
 
-        /* ── Legend ── */
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 20px 28px;
-            background: #21293b;
-        }
+.lunch-break { background: var(--band); color: var(--ink-2); vertical-align: middle; }
+.lunch-break span { position: sticky; left: calc(var(--time-w) + 20px); display: inline-block; margin-left: 12px; }
+tbody tr.lunch { height: 36px; }
+.lunch .time-col { padding-top: 0; vertical-align: middle; }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: #adbdcf;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px;
-            padding: 5px 13px;
-            letter-spacing: 0.2px;
-        }
+/* Marks the current time on today's column */
+.now {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+  animation: appear 300ms ease 700ms backwards;
+}
 
-        .legend-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            opacity: 0.85;
-        }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 16px; }
+.notes { color: var(--ink-2); }
+.notes h2 { font-size: 1rem; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+.actions { display: flex; gap: 8px; }
+.actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.actions button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .actions button:hover { background: #2d4150; } }
 
-        /* ── Table ── */
-        .table-scroll {
-            overflow-x: auto;
-        }
+/* Blocks start as a strip with the label showing, then extend to their end time, Monday first */
+@keyframes draw { from { clip-path: inset(0 0 calc(100% - 32px) 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
+@keyframes appear { from { opacity: 0; } }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px;
-            background: #f7f8fb;
-        }
+@media (max-width: 760px) {
+  :root { --time-w: 62px; }
+  .sheet { min-width: 850px; }
+  .legend { gap: 0 2px; }
+  .scroller { margin-right: -16px; }
+  .time-col { padding-top: 3px; font-size: 0.8125rem; }
+}
+/* Short laptop screens: tighten up so the week still fits one screenshot */
+@media screen and (min-width: 761px) and (max-height: 860px) {
+  :root { --row: clamp(35px, calc((100vh - 334px) / 11), 48px); }
+  body { padding-top: 24px; padding-bottom: 14px; }
+  .top { margin-bottom: 12px; }
+  h1 { font-size: 2.6rem; }
+  .sub { margin-top: 6px; }
+  thead th { height: 34px; }
+  .block { padding-block: 3px; font-size: 0.875rem; line-height: 1.05; }
+  .time-col { padding-top: 3px; }
+  .foot { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block, .now { animation: none; }
+  .legend button, .actions button { transition: none; }
+  .block { transition: none; }
+}
 
-        thead th {
-            padding: 15px 12px;
-            font-size: 0.67rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.6px;
-            color: #b0bfcf;
-            background: #2a3447;
-            border-right: 1px solid rgba(255,255,255,0.05);
-        }
-
-        thead th:first-child {
-            background: #1e2838;
-            color: #5a6e84;
-            min-width: 120px;
-        }
-
-        tbody td {
-            padding: 13px 11px;
-            font-size: 0.76rem;
-            font-weight: 400;
-            text-align: center;
-            border: 1px solid #eaecf2;
-            vertical-align: middle;
-            line-height: 1.5;
-            transition: filter 0.15s ease;
-        }
-
-        tbody tr:hover td:not(.time-col):not(.lunch-break):not(.empty-slot) {
-            filter: brightness(0.97) saturate(1.05);
-        }
-
-        /* Time column */
-        .time-col {
-            font-size: 0.67rem;
-            font-weight: 600;
-            color: #8fa3b8;
-            background: #f0f3f8 !important;
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-            border-right: 2px solid #dde3ed !important;
-        }
-
-        /* Empty slot */
-        .empty-slot {
-            background-color: #f7f8fb;
-        }
-
-        /* Lunch break */
-        .lunch-break {
-            background: linear-gradient(90deg, #1e2838, #2a3d5c, #1e2838);
-            color: #7da9d8;
-            font-weight: 600;
-            font-size: 0.7rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            padding: 13px;
-            opacity: 0.95;
-        }
-
-        /* ── Activity colour classes — softer, muted tones ── */
-        .cat-class {
-            background-color: #f0f5ff;
-            color: #3460a8;
-            font-weight: 500;
-            border-left: 3px solid #7aa6e0 !important;
-        }
-
-        .cat-intl {
-            background-color: #f5f3ff;
-            color: #6d28d9;
-            font-weight: 500;
-            border-left: 3px solid #8b5cf6 !important;
-        }
-
-        .cat-work {
-            background-color: #fdf8ee;
-            color: #9a6d28;
-            font-weight: 500;
-            border-left: 3px solid #d4a84b !important;
-        }
-
-        .cat-teach {
-            background-color: #fff0f3;
-            color: #a03050;
-            font-weight: 500;
-            border-left: 3px solid #e07090 !important;
-        }
-
-        .cat-sport {
-            background-color: #f1faf3;
-            color: #2d7a4f;
-            font-weight: 500;
-            border-left: 3px solid #6ac48a !important;
-        }
-
-        .cat-clean {
-            background-color: #ecfeff;
-            color: #0e7490;
-            font-weight: 500;
-            border-left: 3px solid #22d3ee !important;
-        }
-
-        /* ── Footer ── */
-        .footer {
-            padding: 22px 28px;
-            background: #21293b;
-        }
-
-        .footer-title {
-            font-size: 0.63rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #445568;
-            margin-bottom: 10px;
-        }
-
-        .footer-notes {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .footer-note {
-            font-size: 0.72rem;
-            color: #617384;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.07);
-            border-radius: 6px;
-            padding: 5px 13px;
-        }
-    </style>
+/* One A4 page, landscape. Leaves out what only matters on screen: today, the current time, a pressed legend item. */
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  :root { --ground: #fff; --free: #eef2f4; --free-today: #eef2f4; --row: 40px; --time-w: 112px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { max-width: none; padding: 0; font-size: 0.875rem; }
+  .top { margin-bottom: 10px; }
+  h1 { font-size: 2.2rem; }
+  .sub { margin-top: 4px; font-size: 0.9375rem; }
+  .scroller { overflow: visible; margin: 0 calc(var(--gap) * -1); }
+  .sheet { min-width: 0; }
+  thead th { height: 32px; }
+  thead th.is-today { background: none; color: inherit; }
+  .time-col, .lunch-break span { position: static; }
+  .time-col { font-size: 0.8125rem; box-shadow: none; }
+  tbody tr.lunch { height: 28px; }
+  .block { animation: none; padding-inline: 9px; font-size: 0.875rem; }
+  .lanes .block { padding-inline: 5px; font-size: 0.8125rem; }
+  .block.is-dim { opacity: 1; }
+  .legend button { min-height: 26px; }
+  .legend button[aria-pressed='true'] { background: none; color: inherit; }
+  .legend button[aria-pressed='true']::before { background: var(--c); }
+  .foot { margin-top: 8px; }
+  .now, .actions { display: none; }
+}
+</style>
 </head>
 <body>
-    <div class="page-wrapper">
 
-        <header class="header">
-            <h1>Weekly Schedule</h1>
-            <p class="header-sub">Academic &amp; Activity Timetable</p>
-            <div class="divider">
-                <div class="divider-line"></div>
-                <div class="divider-diamond"></div>
-                <div class="divider-line right"></div>
-            </div>
-        </header>
+<header class="top">
+  <div>
+    <h1>Weekly Schedule</h1>
+    <p class="sub">Academic &amp; Activity Timetable</p>
+  </div>
+  <div class="legend" role="group" aria-label="Highlight an activity">
+    <button type="button" class="cat-class" data-cat="cat-class" aria-pressed="false">Academic Classes</button>
+    <button type="button" class="cat-intl" data-cat="cat-intl" aria-pressed="false"><span>Work - <span lang="zh-Hant">國際學院</span></span></button>
+    <button type="button" class="cat-teach" data-cat="cat-teach" aria-pressed="false">Teaching</button>
+    <button type="button" class="cat-sport" data-cat="cat-sport" aria-pressed="false">Leisure &amp; Sport</button>
+    <button type="button" class="cat-clean" data-cat="cat-clean" aria-pressed="false">Cleaning &amp; Laundry</button>
+  </div>
+</header>
 
-        <div class="card">
-
-            <div class="legend">
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#7aa6e0;"></div> Academic Classes
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#8b5cf6;"></div> Work - 國際學院
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#e07090;"></div> Teaching
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#d4a84b;"></div> Work - 全聯
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#6ac48a;"></div> Leisure &amp; Sport
-                </div>
-                <div class="legend-item">
-                    <div class="legend-dot" style="background:#22d3ee;"></div> Cleaning &amp; Laundry
-                </div>
-            </div>
-
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Monday</th>
-                            <th>Tuesday</th>
-                            <th>Wednesday</th>
-                            <th>Thursday</th>
-                            <th>Friday</th>
-                            <th>Saturday</th>
-                            <th>Sunday</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="time-col">08:10 – 09:00</td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">09:10 – 10:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">10:10 – 11:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">11:10 – 12:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">12:00 – 13:00</td>
-                            <td colspan="7" class="lunch-break">Lunch Break</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">13:10 – 14:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-intl">國際學院 ✨</td>
-                            <td class="cat-intl">國際學院 ✨</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">14:10 – 15:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-intl">國際學院 ✨</td>
-                            <td class="cat-intl">國際學院 ✨</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">15:10 – 16:00</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-intl">國際學院 ✨</td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="cat-teach">英文老師 🧑‍🏫</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">16:10 – 17:00</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-class">上課 📚</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">17:10 – 18:00</td>
-                            <td class="cat-clean">Laundry 🧺</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-sport">打籃球 🏀</td>
-                            <td class="cat-teach">Online Teaching (Khansa) 🧑‍🏫</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">18:10 – 19:00</td>
-                            <td class="cat-clean">Laundry 🧺</td>
-                            <td class="cat-sport">健身 🏋🏻‍♀️</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-sport">健身 🏋🏻‍♀️</td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                        <tr>
-                            <td class="time-col">19:00 – 22:00</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="empty-slot"></td>
-                            <td class="empty-slot"></td>
-                            <td class="cat-work">全聯 🏪</td>
-                            <td class="cat-work">全聯 🏪</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <footer class="footer">
-                <p class="footer-title">Notes</p>
-                <div class="footer-notes">
-                    <span class="footer-note">* 英文老師 🧑‍🏫 — Tuesday 12:40 – 15:30</span>
-                </div>
-            </footer>
-
-        </div>
+<main>
+  <div class="scroller" tabindex="0" role="region" aria-label="Weekly Schedule">
+    <div class="sheet">
+      <!-- data-day: 0 = Monday to 6 = Sunday. An activity that runs over several slots is one cell with a rowspan.
+           Where two activities overlap, a "split" cell holds both: --lane is left or right, --from the first slot, --slots how many. -->
+      <table>
+        <colgroup><col class="col-time"><col span="7"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="time-col">Time</th>
+            <th scope="col" data-day="0">Monday</th>
+            <th scope="col" data-day="1">Tuesday</th>
+            <th scope="col" data-day="2">Wednesday</th>
+            <th scope="col" data-day="3">Thursday</th>
+            <th scope="col" data-day="4">Friday</th>
+            <th scope="col" data-day="5">Saturday</th>
+            <th scope="col" data-day="6">Sunday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="time-col"><b>08:10</b> – 09:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="block cat-teach" data-day="3" rowspan="4" style="--day:3" lang="zh-Hant">英文老師 🧑‍🏫</td>
+            <td class="empty-slot" data-day="4"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>09:10</b> – 10:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="block cat-teach" data-day="4" rowspan="3" style="--day:4" lang="zh-Hant">英文老師 🧑‍🏫</td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>10:10</b> – 11:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="block cat-class" data-day="1" style="--day:1" lang="zh-Hant">上課 📚</td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>11:10</b> – 12:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr class="lunch">
+            <th scope="row" class="time-col"><b>12:00</b> – 13:00</th>
+            <td colspan="7" class="lunch-break"><span>Lunch Break</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>13:10</b> – 14:00</th>
+            <td class="block cat-intl" data-day="0" rowspan="2" style="--day:0" lang="zh-Hant">國際學院 ✨</td>
+            <td class="split" data-day="1" rowspan="3">
+              <div class="lanes">
+                <div class="block cat-teach" style="--day:1; --lane:1; --from:1; --slots:3" lang="zh-Hant">英文<wbr>老師 🧑‍🏫</div>
+                <div class="block cat-class" style="--day:1; --lane:2; --from:1; --slots:3" lang="zh-Hant">上課 📚</div>
+              </div>
+            </td>
+            <td class="block cat-intl" data-day="2" rowspan="4" style="--day:2" lang="zh-Hant">國際學院 ✨</td>
+            <td class="block cat-teach" data-day="3" rowspan="3" style="--day:3" lang="zh-Hant">英文老師 🧑‍🏫</td>
+            <td class="block cat-teach" data-day="4" rowspan="3" style="--day:4" lang="zh-Hant">英文老師 🧑‍🏫</td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>14:10</b> – 15:00</th>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>15:10</b> – 16:00</th>
+            <td class="block cat-class" data-day="0" rowspan="2" style="--day:0" lang="zh-Hant">上課 📚</td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>16:10</b> – 17:00</th>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="empty-slot" data-day="3"></td>
+            <td class="empty-slot" data-day="4"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>17:10</b> – 18:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="block cat-sport" data-day="2" style="--day:2" lang="zh-Hant">打籃球 🏀</td>
+            <td class="block cat-clean" data-day="3" rowspan="2" style="--day:3">Laundry 🧺</td>
+            <td class="empty-slot" data-day="4"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>18:10</b> – 19:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="block cat-sport" data-day="1" style="--day:1" lang="zh-Hant">健身 🏋🏻‍♀️</td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="block cat-sport" data-day="4" style="--day:4" lang="zh-Hant">健身 🏋🏻‍♀️</td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+          <tr>
+            <th scope="row" class="time-col"><b>19:10</b> – 20:00</th>
+            <td class="empty-slot" data-day="0"></td>
+            <td class="empty-slot" data-day="1"></td>
+            <td class="empty-slot" data-day="2"></td>
+            <td class="empty-slot" data-day="3"></td>
+            <td class="empty-slot" data-day="4"></td>
+            <td class="empty-slot" data-day="5"></td>
+            <td class="empty-slot" data-day="6"></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="notes">
+    <h2>Notes</h2>
+    <p>* <span lang="zh-Hant">英文老師</span> 🧑‍🏫 — Tuesday 12:40 – 15:50</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="print">Print</button>
+    <button type="button" id="save">Save image</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const blocks = [...document.querySelectorAll('.block')];
+  const buttons = [...document.querySelectorAll('.legend button')];
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(on && b === button)));
+    blocks.forEach(b => b.classList.toggle('is-dim', on && !b.classList.contains(button.dataset.cat)));
+  }));
+
+  const scroller = document.querySelector('.scroller');
+  const sheet = document.querySelector('.sheet');
+  const now = document.createElement('div');
+  now.className = 'now';
+  now.setAttribute('aria-hidden', 'true');
+  now.hidden = true;
+  sheet.append(now);
+
+  const minutes = text => { const [h, m] = text.split(':'); return h * 60 + +m; };
+  const slots = [...document.querySelectorAll('tbody .time-col')].map(cell => {
+    const [start, end] = cell.textContent.match(/\d\d:\d\d/g).map(minutes);
+    return { cell, start, end };
+  });
+
+  let shownDay = -1;
+  function update() {
+    const date = new Date();
+    const day = (date.getDay() + 6) % 7;
+    const time = date.getHours() * 60 + date.getMinutes();
+    const head = document.querySelector(`thead [data-day="${day}"]`);
+
+    if (day !== shownDay) {
+      document.querySelectorAll('[data-day]').forEach(el => el.classList.toggle('is-today', +el.dataset.day === day));
+      document.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      head.setAttribute('aria-current', 'date');
+      shownDay = day;
+    }
+
+    // Between two slots, hold the line in the gap above the next one
+    const slot = slots.find(s => time < s.end);
+    now.hidden = !slot || time < slots[0].start;
+    if (now.hidden) return;
+    const top = sheet.getBoundingClientRect().top;
+    const box = slot.cell.getBoundingClientRect();
+    const part = Math.max(0, (time - slot.start) / (slot.end - slot.start));
+    now.style.width = `${head.offsetWidth}px`;
+    now.style.transform = `translate(${head.offsetLeft}px, ${box.top - top + box.height * part - 1.5}px)`;
+  }
+
+  update();
+  // On a narrow screen, start with today next to the times
+  const today = document.querySelector('thead .is-today');
+  scroller.scrollLeft = today.offsetLeft - document.querySelector('thead .time-col').offsetWidth - 8;
+
+  setInterval(update, 30000);
+  new ResizeObserver(update).observe(sheet);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+
+  document.getElementById('print').addEventListener('click', () => window.print());
+
+  // Draws the whole week from the table above, so the picture is the same on a phone and a computer
+  async function drawWeek() {
+    const W = 1600, pad = 48, timeW = 140, gap = 5, rowH = 56, headY = 150, headH = 46;
+    const rows = [...document.querySelectorAll('tbody tr')];
+    const H = headY + headH + gap + rows.length * (rowH + gap) + 100;
+    const canvas = document.createElement('canvas');
+    canvas.width = W * 2;
+    canvas.height = H * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.textBaseline = 'middle';
+
+    const family = getComputedStyle(document.body).fontFamily;
+    await Promise.all([500, 650, 700, 800].map(w => document.fonts.load(`${w} 18px 'Mona Sans'`)));
+    const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const write = (text, x, y, size, weight, colour) => {
+      ctx.font = `${weight} ${size}px ${family}`;
+      ctx.fillStyle = colour;
+      ctx.fillText(text, x, y);
+      return ctx.measureText(text).width;
+    };
+    const box = (x, y, w, h, colour, radius = 7) => {
+      ctx.fillStyle = colour;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, radius);
+      ctx.fill();
+    };
+    const colW = (W - pad * 2 - timeW - gap * 6) / 7;
+    const colX = day => pad + timeW + day * (colW + gap);
+    const rowY = row => headY + headH + gap + row * (rowH + gap);
+
+    // One activity or free slot, with its label wrapped to fit
+    const paint = (el, left, y, width, slots) => {
+      const height = slots * (rowH + gap) - gap;
+      if (!el.classList.contains('block')) return box(left, y, width, height, css('--free'));
+      const style = getComputedStyle(el);
+      const inset = width < colW ? 9 : 14;
+      box(left, y, width, height, style.getPropertyValue('--c'));
+      ctx.font = `650 17px ${family}`;
+      const lines = [''];
+      el.textContent.split(' ').forEach(word => {
+        const longer = `${lines.at(-1)} ${word}`.trim();
+        if (lines.at(-1) && ctx.measureText(longer).width > width - inset * 2) lines.push(word);
+        else lines[lines.length - 1] = longer;
+      });
+      lines.forEach((line, i) => write(line, left + inset, y + 19 + i * 20, 17, 650, style.getPropertyValue('--on')));
+    };
+
+    ctx.fillStyle = css('--ground');
+    ctx.fillRect(0, 0, W, H);
+    ctx.fontStretch = 'expanded';
+    write(document.querySelector('h1').textContent, pad, 70, 54, 800, css('--ink'));
+    ctx.fontStretch = 'normal';
+    write(document.querySelector('.sub').textContent, pad, 116, 19, 500, css('--ink-2'));
+
+    // Legend, right-aligned beside the title
+    ctx.font = `500 17px ${family}`;
+    const items = buttons.map(b => ({ text: b.textContent, colour: getComputedStyle(b).getPropertyValue('--c') }));
+    let x = W - pad - items.reduce((sum, i) => sum + 34 + ctx.measureText(i.text).width, 0) - 22 * (items.length - 1);
+    items.forEach(i => {
+      box(x, 109, 24, 14, i.colour, 4);
+      x += 34 + write(i.text, x + 34, 116, 17, 500, css('--ink')) + 22;
+    });
+
+    write('Time', pad, headY + headH / 2, 16, 500, css('--ink-2'));
+    document.querySelectorAll('thead [data-day]').forEach(th =>
+      write(th.textContent, colX(+th.dataset.day) + 14, headY + headH / 2, 18, 650, css('--ink')));
+
+    rows.forEach((row, r) => {
+      const y = rowY(r);
+      const time = row.querySelector('.time-col');
+      const start = time.querySelector('b').textContent;
+      const startW = write(start, pad, y + 19, 16, 700, css('--ink'));
+      write(time.textContent.slice(start.length), pad + startW, y + 19, 16, 500, css('--ink-2'));
+
+      row.querySelectorAll('td').forEach(td => {
+        if (td.classList.contains('lunch-break')) {
+          box(colX(0), y, W - pad - colX(0), rowH, css('--band'));
+          write(td.textContent, colX(0) + 14, y + rowH / 2, 17, 500, css('--ink-2'));
+          return;
+        }
+        const left = colX(+td.dataset.day);
+        if (!td.classList.contains('split')) return paint(td, left, y, colW, td.rowSpan);
+        td.querySelectorAll('.lanes > *').forEach(part => {
+          const [lane, from, slots] = ['--lane', '--from', '--slots'].map(v => +part.style.getPropertyValue(v));
+          const laneW = (colW - gap) / 2;
+          paint(part, left + (lane - 1) * (laneW + gap), y + (from - 1) * (rowH + gap), laneW, slots);
+        });
+      });
+    });
+
+    const notesY = rowY(rows.length) + 28;
+    write(document.querySelector('.notes h2').textContent, pad, notesY, 17, 650, css('--ink'));
+    write(document.querySelector('.notes p').textContent, pad, notesY + 26, 16, 500, css('--ink-2'));
+    return canvas;
+  }
+
+  document.getElementById('save').addEventListener('click', async () => {
+    const canvas = await drawWeek();
+    canvas.toBlob(blob => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'weekly-schedule.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    }, 'image/png');
+  });
+})();
+</script>
 </body>
 </html>
