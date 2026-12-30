@@ -32,6 +32,7 @@
 .st-busy        { --c: #1d5cb8; --on: #fff; }
 .st-class       { --c: #f3b73e; --on: #15212b; }
 .st-unavailable { --c: #c02750; --on: #fff; }
+.st-day         { --c: var(--band); --on: var(--ink); } /* a day with an agenda */
 .st-tbc         { --c: #b3c1ca; --on: #15212b; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,7 +105,7 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px;
 /* Class and work times: a strip in their own colour inside the day */
 .plan { display: block; margin: 4px -4px 0; padding: 2px 4px; border-radius: 4px; background: var(--c); color: var(--on); }
 .week .plan { margin-inline: -6px; padding-inline: 6px; }
-.st-busy > .plan.st-busy { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6); }
+.week .plan:first-child { margin-top: -3px; }
 
 /* Month calendars */
 .months { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px; align-items: start; margin-top: 32px; }
@@ -167,7 +168,7 @@ td.block time { display: block; margin-bottom: 3px; font-size: 1.0625rem; font-w
 @media print {
   :root { --ground: #fff; --cell: 54px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { max-width: none; padding: 0; font-size: 0.875rem; zoom: 0.84; }
+  body { max-width: none; padding: 0; font-size: 0.875rem; zoom: 0.86; }
   .top { margin-bottom: 10px; }
   h1 { font-size: 2.2rem; }
   .sub { margin-top: 4px; font-size: 0.9375rem; }
@@ -220,7 +221,7 @@ td.block time { display: block; margin-bottom: 3px; font-size: 1.0625rem; font-w
    Add from and to for the hours (for 'busy', the hours you are at work), for example:
    Monday: { status: 'wfh', from: '13:00', to: '21:00' }
    In WEEK, plans lists weekly classes and work inside those hours. Their status is 'busy' (work) or 'class'.
-   Days off do not show them. */
+   A day with plans shows only those, without the available hours. Days off do not show them. */
 const MONTHS = ['2027-01', '2027-02'];
 
 const OFFICE = { label: 'OIA office', status: 'busy', from: '13:10', to: '17:00' };
@@ -242,6 +243,8 @@ const EXCEPTIONS = [
   { dates: ['2027-01-01'], status: 'unavailable', label: "New Year's Day" },
   { first: '2027-02-04', last: '2027-02-10', status: 'unavailable', label: 'Lunar New Year' },
   { dates: ['2027-02-28'], status: 'unavailable', label: 'Peace Memorial Day' },
+
+  { dates: ['2027-01-09'], status: 'unavailable', label: 'Out with my boss' },
 
   // Changing dormitories, all day
   { dates: ['2027-01-11', '2027-02-20'], status: 'unavailable', label: 'Moving dorms' },
@@ -302,9 +305,10 @@ const EXCEPTIONS = [
   days.forEach(name => {
     const item = make('li');
     const box = make('div');
-    colour(box, WEEK[name].status);
-    box.append(make('b', '', STATUS[WEEK[name].status]), make('span', '', hours(WEEK[name])));
-    (WEEK[name].plans || []).forEach(plan => addPlan(box, plan, `${plan.label} ${hours(plan).replace(' ', '\u00a0')}`));
+    const { status, plans } = WEEK[name];
+    colour(box, plans ? 'day' : status);
+    if (plans) plans.forEach(plan => addPlan(box, plan, `${plan.label} ${hours(plan).replace(' ', '\u00a0')}`));
+    else box.append(make('b', '', STATUS[status]), make('span', '', hours(WEEK[name])));
     item.append(make('h3', '', name), box);
     $('week').append(item);
   });
@@ -338,17 +342,18 @@ const EXCEPTIONS = [
       const usual = WEEK[days[i % 7]];
       const special = EXCEPTIONS.findLast(e => e.dates ? e.dates.includes(date) : date >= e.first && date <= e.last);
       const day = special || usual;
-      // Weekly plans show on days with known hours, not on days off
-      const extra = special?.plans || [];
-      const taken = special?.from ? [special, ...extra] : extra;
-      const weekly = (day.from && usual.plans || []).filter(plan => !taken.some(t => plan.from < t.to && t.from < plan.to));
-      const plans = [...extra, ...weekly].sort((a, b) => a.from.localeCompare(b.from));
-      colour(cell, day.status);
+      // The day's agenda in time order: its own entry, then the weekly plans that do not clash with it
+      const own = [...(special?.status === 'busy' && special.from ? [special] : []), ...(special?.plans || [])];
+      const weekly = (day.from && usual.plans || []).filter(plan => !own.some(t => plan.from < t.to && t.from < plan.to));
+      const agenda = [...own, ...weekly].sort((a, b) => a.from.localeCompare(b.from));
+
+      colour(cell, agenda.length ? 'day' : day.status);
       cell.style.setProperty('--row', Math.floor(i / 7));
       const number = make('time', '', d);
       number.dateTime = date;
-      cell.append(number, make('span', 'sr', `${STATUS[day.status]}. `), make('div', '', day.label), make('div', '', hours(day) || (day.status === 'busy' ? 'Time TBC' : '')));
-      plans.forEach(plan => addPlan(cell, plan, make('div', '', plan.label), make('div', '', hours(plan))));
+      cell.append(number);
+      if (agenda.length) agenda.forEach(plan => addPlan(cell, plan, make('div', '', plan.label), make('div', '', hours(plan))));
+      else cell.append(make('span', 'sr', `${STATUS[day.status]}. `), make('div', '', day.label), make('div', '', hours(day) || (day.status === 'busy' ? 'Time TBC' : '')));
       if (date === today) {
         cell.classList.add('is-today');
         cell.setAttribute('aria-current', 'date');
@@ -420,17 +425,14 @@ const EXCEPTIONS = [
       if (g.strip) {
         const h = g.lines.length * line + 5;
         box(x + inset, y + 4, w - inset * 2, h, css('--c', g.strip), 5);
-        if (g.strip.matches('.st-busy > .st-busy')) {
-          ctx.strokeStyle = 'rgb(255 255 255 / 0.6)';
-          ctx.stroke();
-        }
         y += 7;
       }
       g.lines.forEach(text => { write(text, x + inset + 6, y + line / 2, size, 500, colour); y += line; });
       if (g.strip) y += 2;
     });
     ctx.font = `500 17px ${family}`;
-    const weekH = 42 + Math.max(...[...document.querySelectorAll('.week .block')].map(b => groupsH(groups(b, dayW - 24), 22)));
+    const weekTop = block => block.querySelector('b') ? 33 : 3; // below the status, if there is one
+    const weekH = 9 + Math.max(...[...document.querySelectorAll('.week .block')].map(b => weekTop(b) + groupsH(groups(b, dayW - 24), 22)));
     ctx.font = `500 15px ${family}`;
     const cellH = Math.max(106, 38 + Math.max(...[...document.querySelectorAll('td.block')].map(c => groupsH(groups(c, cellW - 16), 17))));
     const monthsY = weekY + weekH + 44;
@@ -461,9 +463,10 @@ const EXCEPTIONS = [
       const block = item.querySelector('.block');
       write(item.querySelector('h3').textContent, left + 14, weekY - 16, 17, 650, css('--ink'));
       box(left, weekY, dayW, weekH, css('--c', block));
-      write(block.children[0].textContent, left + 14, weekY + 22, 17, 650, css('--on', block));
+      const title = block.querySelector('b');
+      if (title) write(title.textContent, left + 14, weekY + 22, 17, 650, css('--on', block));
       ctx.font = `500 17px ${family}`;
-      drawGroups(groups(block, dayW - 24), left, weekY + 33, dayW, 17, 22, 8, css('--on', block));
+      drawGroups(groups(block, dayW - 24), left, weekY + weekTop(block), dayW, 17, 22, 8, css('--on', block));
     });
 
     let top = monthsY;
