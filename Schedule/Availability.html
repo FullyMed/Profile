@@ -236,7 +236,7 @@ const WEEK = {
 };
 
 /* Days that differ from the usual week. Use first and last for a run of days, or dates for a list.
-   If two entries overlap, the lower one wins.
+   If two entries overlap, the lower one wins. A weekly class or work time that clashes with an entry is hidden that day.
    Holidays: Taiwan's official 2027 calendar, https://www.dgpa.gov.tw/information?uid=30&pid=12982 */
 const EXCEPTIONS = [
   { dates: ['2027-01-01'], status: 'unavailable', label: "New Year's Day" },
@@ -247,11 +247,14 @@ const EXCEPTIONS = [
   { dates: ['2027-01-11', '2027-02-20'], status: 'unavailable', label: 'Moving dorms' },
 
   // PX Mart: Wednesdays, then weekends
-  { dates: ['2027-01-06', '2027-01-27', '2027-02-03', '2027-02-17'], status: 'busy', label: 'PX Mart', from: '18:00', to: '22:00' },
+  { dates: ['2027-01-06', '2027-02-03', '2027-02-17'], status: 'busy', label: 'PX Mart', from: '18:00', to: '22:00' },
   { dates: ['2027-01-02', '2027-01-03', '2027-01-30', '2027-01-31', '2027-02-13', '2027-02-14'], status: 'busy', label: 'PX Mart', from: '13:00', to: '22:00' },
 
-  // Time not known yet. When it is, add from and to, as above
-  { dates: ['2027-01-21', '2027-01-22'], status: 'busy', label: 'English winter camp' }
+  // English winter camp. January 27 also has a PX Mart shift, so the camp goes in plans
+  { dates: ['2027-01-21', '2027-01-25', '2027-01-26'], status: 'busy', label: 'English winter camp', from: '08:00', to: '12:00' },
+  { dates: ['2027-01-22'], status: 'busy', label: 'English winter camp', from: '08:00', to: '17:00' },
+  { dates: ['2027-01-27'], status: 'busy', label: 'PX Mart', from: '18:00', to: '22:00',
+    plans: [{ label: 'English winter camp', status: 'busy', from: '08:00', to: '12:00' }] }
 ];
 /* ---------- End of the part to edit ---------- */
 
@@ -332,9 +335,14 @@ const EXCEPTIONS = [
       if (d < 1 || d > count) continue;
 
       const date = key(y, m, d);
-      const day = EXCEPTIONS.findLast(e => e.dates ? e.dates.includes(date) : date >= e.first && date <= e.last) || WEEK[days[i % 7]];
+      const usual = WEEK[days[i % 7]];
+      const special = EXCEPTIONS.findLast(e => e.dates ? e.dates.includes(date) : date >= e.first && date <= e.last);
+      const day = special || usual;
       // Weekly plans show on days with known hours, not on days off
-      const plans = day.from && WEEK[days[i % 7]].plans || [];
+      const extra = special?.plans || [];
+      const taken = special?.from ? [special, ...extra] : extra;
+      const weekly = (day.from && usual.plans || []).filter(plan => !taken.some(t => plan.from < t.to && t.from < plan.to));
+      const plans = [...extra, ...weekly].sort((a, b) => a.from.localeCompare(b.from));
       colour(cell, day.status);
       cell.style.setProperty('--row', Math.floor(i / 7));
       const number = make('time', '', d);
