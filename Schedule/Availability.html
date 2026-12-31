@@ -218,21 +218,21 @@ td.block time { display: block; margin-bottom: 3px; font-size: 1.0625rem; font-w
 <script>
 /* ---------- Edit this part to update the page ----------
    status: 'available' (on-site), 'wfh', 'busy' (at work), 'unavailable', 'tbc' (to be confirmed)
-   or 'day' (grey, only shows its label).
+   or 'day' (grey, shows its label and any plans).
    Add from and to for the hours (for 'busy', the hours you are at work), for example:
    Monday: { status: 'wfh', from: '13:00', to: '21:00' }
    In WEEK, plans lists weekly classes and work inside those hours. Their status is 'busy' (work) or 'class'.
    A day with plans shows only those, without the available hours. Days off do not show them. */
 const MONTHS = ['2027-01', '2027-02'];
 
-const OFFICE = { label: 'OIA office', status: 'busy', from: '13:10', to: '17:00' };
+const OFFICE = { label: 'OIA office', status: 'busy', from: '09:00', to: '16:00' };
 
 const WEEK = {
-  Monday:    { status: 'available', from: '08:10', to: '20:00', plans: [OFFICE] },
+  Monday:    { status: 'available', from: '08:10', to: '20:00' },
   Tuesday:   { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '13:10', to: '16:00' }] },
-  Wednesday: { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }, { ...OFFICE, to: '16:00' }] },
-  Thursday:  { status: 'available', from: '08:10', to: '20:00', plans: [OFFICE] },
-  Friday:    { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }, OFFICE] },
+  Wednesday: { status: 'available', from: '08:10', to: '20:00', plans: [{ label: 'Chinese class', status: 'class', from: '10:10', to: '12:00' }] },
+  Thursday:  { status: 'available', from: '08:10', to: '20:00' },
+  Friday:    { status: 'available', from: '08:10', to: '20:00', plans: [OFFICE] },
   Saturday:  { status: 'available', from: '08:10', to: '20:00' },
   Sunday:    { status: 'available', from: '08:10', to: '20:00' }
 };
@@ -245,9 +245,14 @@ const EXCEPTIONS = [
   { first: '2027-02-04', last: '2027-02-10', status: 'unavailable', label: 'Lunar New Year' },
   // The new semester starts February 22
   { first: '2027-02-22', last: '2027-02-27', status: 'day', label: 'Normal classes and work' },
+  { dates: ['2027-02-22', '2027-02-23', '2027-02-26'], status: 'day', label: 'Normal classes and work', plans: [OFFICE] },
   { dates: ['2027-02-28'], status: 'unavailable', label: 'Peace Memorial Day' },
 
   { dates: ['2027-01-09'], status: 'unavailable', label: 'Out with my boss' },
+  { dates: ['2027-02-09'], status: 'unavailable', label: "Day trip with PX Mart's boss" },
+
+  // OIA office in February: also Mondays and Tuesdays (Fridays are in WEEK), until February 26
+  { dates: ['2027-02-01', '2027-02-02', '2027-02-15', '2027-02-16'], ...OFFICE },
 
   // Changing dormitories, all day
   { dates: ['2027-01-11', '2027-02-20'], status: 'unavailable', label: 'Moving dorms' },
@@ -355,6 +360,7 @@ const EXCEPTIONS = [
       const number = make('time', '', d);
       number.dateTime = date;
       cell.append(number);
+      if (agenda.length && special?.status === 'day') cell.append(make('div', '', special.label));
       if (agenda.length) agenda.forEach(plan => addPlan(cell, plan, make('div', '', plan.label), make('div', '', hours(plan))));
       else cell.append(make('span', 'sr', STATUS[day.status] ? `${STATUS[day.status]}. ` : ''), make('div', '', day.label), make('div', '', hours(day) || (day.status === 'busy' ? 'Time TBC' : '')));
       if (date === today) {
