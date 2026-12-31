@@ -217,7 +217,8 @@ td.block time { display: block; margin-bottom: 3px; font-size: 1.0625rem; font-w
 
 <script>
 /* ---------- Edit this part to update the page ----------
-   status: 'available' (on-site), 'wfh', 'busy' (at work), 'unavailable' or 'tbc' (to be confirmed).
+   status: 'available' (on-site), 'wfh', 'busy' (at work), 'unavailable', 'tbc' (to be confirmed)
+   or 'day' (grey, only shows its label).
    Add from and to for the hours (for 'busy', the hours you are at work), for example:
    Monday: { status: 'wfh', from: '13:00', to: '21:00' }
    In WEEK, plans lists weekly classes and work inside those hours. Their status is 'busy' (work) or 'class'.
@@ -243,7 +244,7 @@ const EXCEPTIONS = [
   { dates: ['2027-01-01'], status: 'unavailable', label: "New Year's Day" },
   { first: '2027-02-04', last: '2027-02-10', status: 'unavailable', label: 'Lunar New Year' },
   // The new semester starts February 22
-  { first: '2027-02-22', last: '2027-02-28', status: 'unavailable', label: 'Classes and work' },
+  { first: '2027-02-22', last: '2027-02-27', status: 'day', label: 'Normal classes and work' },
   { dates: ['2027-02-28'], status: 'unavailable', label: 'Peace Memorial Day' },
 
   { dates: ['2027-01-09'], status: 'unavailable', label: 'Out with my boss' },
@@ -355,7 +356,7 @@ const EXCEPTIONS = [
       number.dateTime = date;
       cell.append(number);
       if (agenda.length) agenda.forEach(plan => addPlan(cell, plan, make('div', '', plan.label), make('div', '', hours(plan))));
-      else cell.append(make('span', 'sr', `${STATUS[day.status]}. `), make('div', '', day.label), make('div', '', hours(day) || (day.status === 'busy' ? 'Time TBC' : '')));
+      else cell.append(make('span', 'sr', STATUS[day.status] ? `${STATUS[day.status]}. ` : ''), make('div', '', day.label), make('div', '', hours(day) || (day.status === 'busy' ? 'Time TBC' : '')));
       if (date === today) {
         cell.classList.add('is-today');
         cell.setAttribute('aria-current', 'date');
