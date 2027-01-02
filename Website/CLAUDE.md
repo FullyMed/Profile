@@ -56,7 +56,7 @@ offer to commit ("want me to commit this?") unless the user explicitly asks in t
 finished changes in the working tree and summarize what changed so they can review and commit.
 Pushing to `main` auto-deploys to Netlify (see "Deployment"), so deploys are the user's call too.
 
-## Open items (as of 2026-12-18)
+## Open items (as of 2027-01-02)
 
 Done on the user's word, 2026-12-18: the contact form was tested on the live site with email alerts
 on, and Google indexing is finished for all language pages. These are left. Raise them with the user
@@ -71,6 +71,9 @@ section.
    real certification to list. Don't invent certifications.
 3. **Commit messages are all "New".** Suggestion only (the user commits themselves): short
    descriptive messages would make history easier to search and undo.
+4. **"Netlify" as the site name in Google (2027-01-02).** After the `alternateName` change is live, the
+   user asks Google to recrawl the homepage in Search Console. If "Netlify" is still there some weeks
+   later, the next step is a custom domain.
 
 Dropped by the user on 2026-12-18, don't raise again: the LinkedIn preview check, deleting the unused
 `Images/Profile_Picture.jpg`, and the Three Frogs demo link (still restore it if asked).
@@ -306,6 +309,10 @@ are `/index-xx.html`.
   `ProfilePage` and `Person`. The `Person` description is the page's hero paragraph (`.lead`)
   and `jobTitle` is its tagline. Only facts shown on the site go in here. There are no project
   pages, so there is no project schema.
+- **Site name in Google (2027-01-02):** Google showed "Netlify" above the result although the homepage
+  already gave "Maximilliano Felix" in `WebSite`, `og:site_name`, title and `h1`. Google picks this name
+  itself. `WebSite.alternateName` now lists 傅忠明, then `maxfelix.netlify.app` as the backup Google's
+  docs recommend (all lowercase). Keep both, on all 5 pages.
 - **Search Console and Bing:** the `google-site-verification` and `msvalidate.01` tags are on
   `index.html` only, so that file has three more lines than the other four. Removing a tag
   un-verifies the site there.

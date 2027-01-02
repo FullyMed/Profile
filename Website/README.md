@@ -118,9 +118,11 @@ off the public site.
 
 ## Open items
 
-Left to do as of 2026-12-18 (details in `CLAUDE.md`, "Open items"):
+Left to do as of 2027-01-02 (details in `CLAUDE.md`, "Open items"):
 
 - Delete the old `meeting` form from the Netlify dashboard if it is still listed.
+- Get Google to show "Maximilliano Felix" instead of "Netlify" above the search result: ask for a
+  recrawl in Search Console once the January 2 change is live.
 
 ## Contact
 
